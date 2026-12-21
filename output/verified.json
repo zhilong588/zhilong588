@@ -34,33 +34,33 @@
       "outbounds": [
         "♻️ Auto",
         "其他",
-        "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
-        "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
-        "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
-        "[124.5ms +/-3ms] ss-45.86.229.170",
-        "[135.7ms +/-1ms] ss-91.219.23.181",
-        "[159.1ms +/-1ms] ss-46.246.98.155",
-        "[152.0ms +/-19ms] ss-213.109.147.121",
-        "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
-        "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
-        "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4"
+        "[ 58.1ms +/-0ms] 🇲🇽 墨西哥 | MEX #1",
+        "[ 59.0ms +/-0ms] 🇨🇦 加拿大 | CAN #2",
+        "[ 60.2ms +/-1ms] 🇨🇦 加拿大 | CAN #1",
+        "[ 58.6ms +/-2ms] 🇲🇽 墨西哥 | MEX",
+        "[ 14.6ms +/-3ms] 🇬🇧 英国 | GBR #5",
+        "[181.8ms +/-11ms] 🇯🇵 日本 | JPN",
+        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
       ],
-      "default": "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX"
+      "default": "[ 58.1ms +/-0ms] 🇲🇽 墨西哥 | MEX #1"
     },
     {
       "type": "urltest",
       "tag": "♻️ Auto",
       "outbounds": [
-        "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
-        "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
-        "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
-        "[124.5ms +/-3ms] ss-45.86.229.170",
-        "[135.7ms +/-1ms] ss-91.219.23.181",
-        "[159.1ms +/-1ms] ss-46.246.98.155",
-        "[152.0ms +/-19ms] ss-213.109.147.121",
-        "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
-        "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
-        "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4"
+        "[ 58.1ms +/-0ms] 🇲🇽 墨西哥 | MEX #1",
+        "[ 59.0ms +/-0ms] 🇨🇦 加拿大 | CAN #2",
+        "[ 60.2ms +/-1ms] 🇨🇦 加拿大 | CAN #1",
+        "[ 58.6ms +/-2ms] 🇲🇽 墨西哥 | MEX",
+        "[ 14.6ms +/-3ms] 🇬🇧 英国 | GBR #5",
+        "[181.8ms +/-11ms] 🇯🇵 日本 | JPN",
+        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
@@ -69,16 +69,16 @@
       "type": "urltest",
       "tag": "其他",
       "outbounds": [
-        "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
-        "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
-        "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
-        "[124.5ms +/-3ms] ss-45.86.229.170",
-        "[135.7ms +/-1ms] ss-91.219.23.181",
-        "[159.1ms +/-1ms] ss-46.246.98.155",
-        "[152.0ms +/-19ms] ss-213.109.147.121",
-        "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
-        "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
-        "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4"
+        "[ 58.1ms +/-0ms] 🇲🇽 墨西哥 | MEX #1",
+        "[ 59.0ms +/-0ms] 🇨🇦 加拿大 | CAN #2",
+        "[ 60.2ms +/-1ms] 🇨🇦 加拿大 | CAN #1",
+        "[ 58.6ms +/-2ms] 🇲🇽 墨西哥 | MEX",
+        "[ 14.6ms +/-3ms] 🇬🇧 英国 | GBR #5",
+        "[181.8ms +/-11ms] 🇯🇵 日本 | JPN",
+        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
@@ -87,7 +87,31 @@
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "type": "shadowsocks",
-      "tag": "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
+      "tag": "[ 58.1ms +/-0ms] 🇲🇽 墨西哥 | MEX #1",
+      "server": "151.242.20.27",
+      "server_port": 19999
+    },
+    {
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "type": "shadowsocks",
+      "tag": "[ 59.0ms +/-0ms] 🇨🇦 加拿大 | CAN #2",
+      "server": "178.93.212.198",
+      "server_port": 19999
+    },
+    {
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "type": "shadowsocks",
+      "tag": "[ 60.2ms +/-1ms] 🇨🇦 加拿大 | CAN #1",
+      "server": "178.93.212.63",
+      "server_port": 19999
+    },
+    {
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "type": "shadowsocks",
+      "tag": "[ 58.6ms +/-2ms] 🇲🇽 墨西哥 | MEX",
       "server": "151.242.20.9",
       "server_port": 19999
     },
@@ -95,70 +119,8 @@
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "type": "shadowsocks",
-      "tag": "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
-      "server": "185.122.130.18",
-      "server_port": 19999
-    },
-    {
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": false,
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        }
-      },
-      "type": "vless",
-      "tag": "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
-      "server": "202.50.253.52",
-      "server_port": 52014
-    },
-    {
-      "method": "chacha20-ietf-poly1305",
-      "password": "ObtKsL3n3IqPZqXC1G8FmR",
-      "type": "shadowsocks",
-      "tag": "[124.5ms +/-3ms] ss-45.86.229.170",
-      "server": "45.86.229.170",
-      "server_port": 56019
-    },
-    {
-      "method": "chacha20-ietf-poly1305",
-      "password": "DADe5wu9773K2MRAFuJ61C",
-      "type": "shadowsocks",
-      "tag": "[135.7ms +/-1ms] ss-91.219.23.181",
-      "server": "91.219.23.181",
-      "server_port": 34011
-    },
-    {
-      "method": "chacha20-ietf-poly1305",
-      "password": "C18xZzLLidINcA02DYVMgH",
-      "type": "shadowsocks",
-      "tag": "[159.1ms +/-1ms] ss-46.246.98.155",
-      "server": "46.246.98.155",
-      "server_port": 44013
-    },
-    {
-      "method": "chacha20-ietf-poly1305",
-      "password": "bAXUAxdMDugtgSGpm2JAzD",
-      "type": "shadowsocks",
-      "tag": "[152.0ms +/-19ms] ss-213.109.147.121",
-      "server": "213.109.147.121",
-      "server_port": 21853
-    },
-    {
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "type": "shadowsocks",
-      "tag": "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
-      "server": "202.50.253.137",
+      "tag": "[ 14.6ms +/-3ms] 🇬🇧 英国 | GBR #5",
+      "server": "185.122.130.27",
       "server_port": 19999
     },
     {
@@ -169,21 +131,61 @@
         "insecure": true
       },
       "type": "anytls",
-      "tag": "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
+      "tag": "[181.8ms +/-11ms] 🇯🇵 日本 | JPN",
       "server": "taiji.lol",
       "server_port": 51299
     },
     {
-      "password": "df63cdeb-953c-48ee-acb6-9b090e9f19d0",
+      "username": "mrwdfNTD8M79LCukCieldrqZWqs=",
+      "password": "exaxgqkKkd0TAMrCxeonWg==",
       "tls": {
         "enabled": true,
-        "server_name": "see.dongliyun.click",
-        "insecure": true
+        "server_name": "twmoon1-cdn-route.couldflare-cdn.com",
+        "insecure": false
       },
-      "type": "anytls",
-      "tag": "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4",
-      "server": "see.dongliyun.click",
-      "server_port": 26558
+      "type": "http",
+      "tag": "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+      "server": "twmoon1-cdn-route.couldflare-cdn.com",
+      "server_port": 1443
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "fr012.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+      "server": "fr012.freeconnect.link",
+      "server_port": 9251
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "fr007.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+      "server": "fr007.freeconnect.link",
+      "server_port": 9251
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "nl228.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys",
+      "server": "nl228.freeconnect.link",
+      "server_port": 9251
     },
     {
       "type": "direct",

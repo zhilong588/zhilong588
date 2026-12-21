@@ -1,0 +1,169 @@
+{
+  "log": {
+    "level": "info"
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "dns-proxy",
+        "server": "1.1.1.1",
+        "detour": "proxy"
+      },
+      {
+        "type": "https",
+        "tag": "dns-direct",
+        "server": "223.5.5.5"
+      }
+    ],
+    "final": "dns-proxy",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "proxy",
+      "outbounds": [
+        "♻️ Auto",
+        "其他",
+        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
+      ],
+      "default": "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)"
+    },
+    {
+      "type": "urltest",
+      "tag": "♻️ Auto",
+      "outbounds": [
+        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "600s"
+    },
+    {
+      "type": "urltest",
+      "tag": "其他",
+      "outbounds": [
+        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "600s"
+    },
+    {
+      "username": "mrwdfNTD8M79LCukCieldrqZWqs=",
+      "password": "exaxgqkKkd0TAMrCxeonWg==",
+      "tls": {
+        "enabled": true,
+        "server_name": "twmoon1-cdn-route.couldflare-cdn.com",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
+      "server": "twmoon1-cdn-route.couldflare-cdn.com",
+      "server_port": 1443
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "fr012.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
+      "server": "fr012.freeconnect.link",
+      "server_port": 9251
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "fr007.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+      "server": "fr007.freeconnect.link",
+      "server_port": 9251
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "nl228.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys",
+      "server": "nl228.freeconnect.link",
+      "server_port": 9251
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "rule_set": "geosite-cn",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geoip-cn",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite-geolocation-!cn",
+        "outbound": "proxy"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@rule-set/geosite-cn.srs",
+        "download_detour": "direct"
+      },
+      {
+        "tag": "geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geoip@rule-set/geoip-cn.srs",
+        "download_detour": "direct"
+      },
+      {
+        "tag": "geosite-geolocation-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@rule-set/geosite-geolocation-!cn.srs",
+        "download_detour": "direct"
+      }
+    ],
+    "final": "proxy",
+    "auto_detect_interface": true,
+    "default_domain_resolver": {
+      "server": "dns-direct"
+    }
+  }
+}
