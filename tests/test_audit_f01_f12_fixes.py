@@ -205,7 +205,7 @@ class F01CnBlockMergeTests(unittest.TestCase):
         self.assertIn("retry-only", global_urls)
 
     def test_retry_only_plaintext_success_keeps_global_degraded_protection(self):
-        retry_node = Node("http", "plain-retry", "8.8.4.9", 8080, {})
+        retry_node = Node("socks", "plain-retry", "8.8.4.9", 1080, {"version": "5"})
         prev_urls, global_urls, _, stats = self._run_retry_only(
             retry_node=retry_node, prefix="global"
         )
