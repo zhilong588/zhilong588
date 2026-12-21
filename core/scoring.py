@@ -15,21 +15,22 @@ import yaml
 @dataclass(frozen=True)
 class ScoringConfig:
     weights: dict[str, float] = field(default_factory=lambda: {
-        "latency": 25.0,
+        "latency": 20.0,
         "jitter": 15.0,
         "tcp": 10.0,
-        "speed": 10.0,
+        "speed": 25.0,
         "fingerprint_resistance": 5.0,
-        "protocol_history": 15.0,
-        "source_history": 20.0,
+        "protocol_history": 10.0,
+        "source_history": 15.0,
     })
     excellent_latency_ms: float = 120.0
     bad_latency_ms: float = 1200.0
     bad_jitter_ms: float = 400.0
     excellent_tcp_latency_ms: float = 100.0
     bad_tcp_latency_ms: float = 1000.0
-    excellent_speed_kbps: float = 500.0
-    bad_speed_kbps: float = 10.0
+    excellent_speed_kbps: float = 10240.0
+    bad_speed_kbps: float = 128.0
+    missing_jitter_score: float = 0.25
     missing_tcp_score: float = 0.5
     missing_history_score: float = 0.5
     missing_fingerprint_score: float = 0.3
@@ -38,13 +39,14 @@ class ScoringConfig:
 @dataclass(frozen=True)
 class ScoreInput:
     latency_ms: float
-    jitter_ms: float
+    jitter_ms: float | None
     tcp_latency_ms: float
     protocol: str
     source: str
     protocol_rates: dict[str, float]
     source_rates: dict[str, float]
     speed_kbps: float = 0.0
+    speed_confidence: float = 1.0
     fingerprint_resistance: float = 0.0
 
 
@@ -96,6 +98,7 @@ def load_scoring_config(path: str = "config/scoring.yaml") -> ScoringConfig:
         excellent_speed_kbps=max(1.0, _float_value(thresholds.get("excellent_speed_kbps"), default.excellent_speed_kbps)),
         bad_speed_kbps=max(0.0, _float_value(thresholds.get("bad_speed_kbps"), default.bad_speed_kbps)),
         missing_tcp_score=clamp(_float_value(defaults.get("missing_tcp_score"), default.missing_tcp_score)),
+        missing_jitter_score=clamp(_float_value(defaults.get("missing_jitter_score"), default.missing_jitter_score)),
         missing_history_score=clamp(_float_value(defaults.get("missing_history_score"), default.missing_history_score)),
         missing_fingerprint_score=clamp(_float_value(defaults.get("missing_fingerprint_score"), default.missing_fingerprint_score)),
     )
@@ -113,8 +116,10 @@ def latency_score(latency_ms: float, cfg: ScoringConfig | None = None) -> float:
     return clamp(1 - (latency_ms - cfg.excellent_latency_ms) / span)
 
 
-def jitter_score(jitter_ms: float, cfg: ScoringConfig | None = None) -> float:
+def jitter_score(jitter_ms: float | None, cfg: ScoringConfig | None = None) -> float:
     cfg = cfg or ScoringConfig()
+    if jitter_ms is None:
+        return cfg.missing_jitter_score
     if jitter_ms <= 0:
         return 1.0
     if jitter_ms >= cfg.bad_jitter_ms:
@@ -135,7 +140,9 @@ def tcp_score(tcp_latency_ms: float, cfg: ScoringConfig | None = None) -> float:
 
 
 def speed_score(speed_kbps: float, cfg: ScoringConfig | None = None) -> float:
-    """下载速度评分：speed_kbps 越高越好。"""
+    """下载速度按对数曲线评分，避免 500KB/s 过早封顶。"""
+    import math
+
     cfg = cfg or ScoringConfig()
     if speed_kbps <= 0:
         return 0.0
@@ -143,8 +150,14 @@ def speed_score(speed_kbps: float, cfg: ScoringConfig | None = None) -> float:
         return 1.0
     if speed_kbps <= cfg.bad_speed_kbps:
         return 0.0
-    span = max(cfg.excellent_speed_kbps - cfg.bad_speed_kbps, 1.0)
-    return clamp((speed_kbps - cfg.bad_speed_kbps) / span)
+    low = max(cfg.bad_speed_kbps, 1.0)
+    high = max(cfg.excellent_speed_kbps, low + 1.0)
+    return clamp(math.log(speed_kbps / low) / math.log(high / low))
+
+
+def speed_confidence_for_stages(stage_count: int) -> float:
+    """Only completed download stages count; short samples have deliberately lower confidence."""
+    return {0: 0.0, 1: 0.35, 2: 0.75}.get(max(0, min(stage_count, 3)), 1.0)
 
 
 def historical_rate_score(name: str, rates: dict[str, float], default: float = 0.5) -> float:
@@ -169,7 +182,7 @@ def calculate_score_breakdown(data: ScoreInput, config: ScoringConfig | None = N
         "latency": latency_score(data.latency_ms, cfg),
         "jitter": jitter_score(data.jitter_ms, cfg),
         "tcp": tcp_score(data.tcp_latency_ms, cfg),
-        "speed": speed_score(data.speed_kbps, cfg),
+        "speed": speed_score(data.speed_kbps, cfg) * clamp(data.speed_confidence),
         "fingerprint_resistance": data.fingerprint_resistance if data.fingerprint_resistance > 0 else cfg.missing_fingerprint_score,
         "protocol_history": historical_rate_score(data.protocol, data.protocol_rates, cfg.missing_history_score),
         "source_history": historical_rate_score(data.source, data.source_rates, cfg.missing_history_score),

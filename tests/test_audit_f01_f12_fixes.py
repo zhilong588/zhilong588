@@ -205,7 +205,7 @@ class F01CnBlockMergeTests(unittest.TestCase):
         self.assertIn("retry-only", global_urls)
 
     def test_retry_only_plaintext_success_keeps_global_degraded_protection(self):
-        retry_node = Node("http", "plain-retry", "8.8.4.9", 8080, {})
+        retry_node = Node("socks", "plain-retry", "8.8.4.9", 1080, {"version": "5"})
         prev_urls, global_urls, _, stats = self._run_retry_only(
             retry_node=retry_node, prefix="global"
         )
@@ -1504,10 +1504,10 @@ class Round9ReviewFixesTests(unittest.TestCase):
             config = yaml.safe_load(src.read_text(encoding="utf-8"))
         self.assertTrue(config["sources"][0]["enabled"])
 
-    def test_main_plaintext_dropped_counts_unique_nodes(self):
+    def test_main_http_proxy_is_not_dropped_from_scored_output(self):
         import main as m
 
-        plain = Node("http", "plain-only", "93.184.216.40", 8080, {})
+        plain = Node("http", "http-proxy", "93.184.216.40", 8080, {})
         source = Source(url="https://plain.example/sub", name="plain-src")
         fetched = FetchResult(source=source, success=True, nodes=[plain])
 
@@ -1533,7 +1533,8 @@ class Round9ReviewFixesTests(unittest.TestCase):
                  patch("core.tester.SingBoxTester", FakeTester):
                 asyncio.run(m.run(args))
             stats = json.loads((Path(d) / "stats.json").read_text(encoding="utf-8"))
-        self.assertEqual(stats["nodes_plaintext_dropped"], 1)
+        self.assertEqual(stats["nodes_plaintext_dropped"], 0)
+        self.assertGreaterEqual(stats["nodes_global_output"], 1)
 
 
 class Round10ReviewFixesTests(unittest.TestCase):

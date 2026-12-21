@@ -204,7 +204,7 @@ def validate_scoring_rules(path: str) -> list[str]:
     if not isinstance(defaults, dict):
         _add(errors, "scoring.defaults 必须是映射")
     else:
-        allowed_defaults = {"missing_tcp_score", "missing_history_score", "missing_fingerprint_score"}
+        allowed_defaults = {"missing_tcp_score", "missing_jitter_score", "missing_history_score", "missing_fingerprint_score"}
         for key in defaults:
             if key not in allowed_defaults:
                 _add(errors, f"scoring.defaults 包含未知字段：{key}")

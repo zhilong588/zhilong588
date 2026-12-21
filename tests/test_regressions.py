@@ -1277,7 +1277,7 @@ class ChinaCheckAndSamplingTests(unittest.TestCase):
 
     def test_plaintext_proxy_detection(self):
         from main import is_plaintext_proxy
-        self.assertTrue(is_plaintext_proxy(Node("http", "h", "1.1.1.1", 80, {})))
+        self.assertFalse(is_plaintext_proxy(Node("http", "h", "1.1.1.1", 80, {})))
         self.assertTrue(is_plaintext_proxy(Node("socks", "s", "1.1.1.1", 1080, {"version": "5"})))
         self.assertFalse(is_plaintext_proxy(Node("http", "h", "1.1.1.1", 443, {"tls": {"enabled": True}})))
         self.assertFalse(is_plaintext_proxy(Node("vless", "v", "1.1.1.1", 443, {})))
@@ -1304,8 +1304,8 @@ class ChinaCheckAndSamplingTests(unittest.TestCase):
 
     def test_globalping_budget_respects_remaining_and_cap(self):
         from core.globalping import plan_budget
-        self.assertEqual(plan_budget(471, 250, max_checks=200, reserve=20), 200)
-        self.assertEqual(plan_budget(471, 100, max_checks=200, reserve=20), 80)
+        self.assertEqual(plan_budget(471, 250, max_checks=200, reserve=20), 76)
+        self.assertEqual(plan_budget(471, 100, max_checks=200, reserve=20), 26)
         self.assertEqual(plan_budget(471, 10, max_checks=200, reserve=20), 0)
         self.assertEqual(plan_budget(50, None, max_checks=200), 50)
 

@@ -2,10 +2,10 @@
 # Prioritizes current real-test latency. Useful when you want the fastest nodes first.
 
 weights:
-  latency: 45
+  latency: 35
   jitter: 15
   tcp: 10
-  speed: 15
+  speed: 25
   fingerprint_resistance: 5
   protocol_history: 5
   source_history: 5
@@ -16,10 +16,11 @@ thresholds:
   bad_jitter_ms: 400
   excellent_tcp_latency_ms: 100
   bad_tcp_latency_ms: 1000
-  excellent_speed_kbps: 500
-  bad_speed_kbps: 10
+  excellent_speed_kbps: 10240
+  bad_speed_kbps: 128
 
 defaults:
   missing_tcp_score: 0.5
+  missing_jitter_score: 0.25
   missing_history_score: 0.5
   missing_fingerprint_score: 0.3

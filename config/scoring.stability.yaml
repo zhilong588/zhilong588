@@ -5,10 +5,10 @@ weights:
   latency: 18
   jitter: 22
   tcp: 10
-  speed: 5
+  speed: 15
   fingerprint_resistance: 5
-  protocol_history: 18
-  source_history: 22
+  protocol_history: 15
+  source_history: 15
 
 thresholds:
   excellent_latency_ms: 150
@@ -16,10 +16,11 @@ thresholds:
   bad_jitter_ms: 300
   excellent_tcp_latency_ms: 100
   bad_tcp_latency_ms: 1000
-  excellent_speed_kbps: 500
-  bad_speed_kbps: 10
+  excellent_speed_kbps: 10240
+  bad_speed_kbps: 128
 
 defaults:
   missing_tcp_score: 0.5
+  missing_jitter_score: 0.25
   missing_history_score: 0.5
   missing_fingerprint_score: 0.3

@@ -266,7 +266,7 @@ class CR33AndA1MetadataMatchingTests(unittest.TestCase):
 
 BEIJING_OFFSET_MINUTES = 8 * 60
 
-# README 里「北京时间 02:23、08:23、14:23、20:23」这种列表：标记后面紧跟至少两个 HH:MM。
+# README 里「北京时间 06:00、18:00」这种列表：标记后面紧跟至少两个 HH:MM。
 # 只认列表（两个以上），单个时间往往只是「更新时间」，不该被当成调度表来校验。
 _BEIJING_SCHEDULE_RE = re.compile(
     r"北京时间\s*[：:]?\s*(\d{1,2}[:：]\d{2}(?:\s*[、，,/／]\s*\d{1,2}[:：]\d{2})+)"
@@ -358,7 +358,7 @@ class CR34ReadmeScheduleTests(unittest.TestCase):
 
     def test_update_workflow_has_parseable_cron(self) -> None:
         self.assertTrue(self.crons, "update.yml 里没找到 - cron: 调度")
-        self.assertEqual(_cron_beijing_times(self.crons[0]), {"02:23", "08:23", "14:23", "20:23"})
+        self.assertEqual(_cron_beijing_times(self.crons[0]), {"06:00", "18:00"})
 
     def test_readme_beijing_schedule_matches_utc_cron(self) -> None:
         """README 写了北京时间调度表就必须和 cron 换算一致；用户精简删掉整段也不算错。"""
@@ -377,15 +377,15 @@ class CR34ReadmeScheduleTests(unittest.TestCase):
         self.assertEqual(_readme_schedule_problems(readme, self.crons), [])
 
     def test_correct_schedule_list_still_passes(self) -> None:
-        readme = "- **时间**：cron 配置为每 6 小时一次（北京时间 02:23、08:23、14:23、20:23），但…\n"
+        readme = "- **时间**：cron 配置为每 6 小时一次（北京时间 06:00、18:00），但…\n"
         self.assertEqual(_readme_schedule_problems(readme, self.crons), [])
 
     def test_wrong_schedule_list_still_fails(self) -> None:
         """写错（比如 03:23 那组）必须报错，放宽不能变成不校验。"""
-        readme = "- **时间**：cron 配置为每 6 小时一次（北京时间 03:23、09:23、15:23、21:23），但…\n"
+        readme = "- **时间**：cron 配置为每 6 小时一次（北京时间 07:00、19:00），但…\n"
         problems = _readme_schedule_problems(readme, self.crons)
         self.assertEqual(len(problems), 1, problems)
-        self.assertIn("03:23", problems[0])
+        self.assertIn("07:00", problems[0])
 
     def test_old_utc_23_schedule_is_reported(self) -> None:
         """cron 从 `23 23 */6` 改成 `23 */6` 后残留的旧时间也要被抓住。"""

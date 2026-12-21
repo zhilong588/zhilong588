@@ -1,10 +1,10 @@
-# AutoMergePublicNodes-Optimized
+# ruomeinode
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](requirements.txt)
-[![节点更新](https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized/actions/workflows/update.yml/badge.svg)](https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized/actions/workflows/update.yml)
+[![节点更新](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml)
 
-定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。cron 设为每 6 小时一次，但 GitHub Actions 定时调度存在平台延迟，实测中位间隔约 13 小时，通常每天更新 1 到 2 次。
+定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**北京时间每天 06:00、18:00（约每 12 小时）**；GitHub Actions 可能延迟启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
 
 > 仅供学习研究。公开节点来源不明、随时失效，可能记录流量，请勿用于登录重要账号或传输敏感信息，并自行评估合规风险。
 
@@ -20,38 +20,40 @@
 
 每个档位都有四种格式：`.yaml`（Clash / mihomo）、`.txt`（Base64，v2rayN / v2rayNG / Shadowrocket）、`.json`（sing-box 1.12+ / Karing）、`.urls`（明文链接，每行一个）。发布前会过一遍真实客户端校验：`sing-box check` + `run` 启动冒烟与 `mihomo -t`（CI 固定 sing-box v1.14.9、mihomo v1.19.35）。低于 1.12 的 sing-box 内核无法导入 `.json`，请改用 `.yaml` 或 `.txt`。
 
+速度采用 100KB 初筛、1MB 复测、5MB 持续测速三级流程。最终速度分优先采用**最长成功阶段**（5MB 优先，其次 1MB），100KB 只做初筛；若测速服务中断，只保留已完成阶段并降低速度置信度，不把测速端故障当作节点断线。速度测量是海外 runner 经代理访问测速服务的吞吐，不等同于中国大陆用户的端到端下载速度。
+
 ### 订阅地址
 
 jsDelivr（海内通常更快）：
 
 ```text
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/verified.yaml
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/verified.txt
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/verified.json
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/global.yaml
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/global.txt
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/global.json
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@data/output/all.yaml
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@data/output/all.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.json
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.json
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@data/output/all.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@data/output/all.txt
 ```
 
 GitHub Raw（jsDelivr 不可用时）：
 
 ```text
-https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml
-https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml
-https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/output/all.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/main/output/verified.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/main/output/global.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 ```
 
 > 文件名把 `verified` / `global` 换掉、扩展名换成需要的格式即可。另有按协议（`by_protocol/`）、按地区（`by_region/`）和每 100 个一块（`chunks/`）的拆分订阅，见 [输出文件](#输出文件)。订阅转换链接在 `output/*.converter.md`，第三方转换服务可能失效或记录订阅地址，能直接用本仓库文件就别转换。
 
 ### 在线筛选
 
-👉 **[节点筛选页](https://leilaomi.github.io/AutoMergePublicNodes-Optimized/)**：在浏览器里按地区、协议、关键词筛选全量池（可设数量上限），标出每个节点的 CI 实测结果（国内可达 / 海外可用 + 延迟），可以只看 CI 实测通过或只看国内可达、按延迟排序，然后导出 Clash YAML、Base64 或 sing-box JSON，也能复制内容或 `data:` 链接。全量池依次从 jsDelivr / Statically / GitHub Raw 加载，CI 实测结果从 jsDelivr / GitHub Raw 加载，全部在本地计算，不经过任何服务器。
+👉 **节点筛选页**：独立仓库目前未部署上游的 GitHub Pages 筛选器；可直接使用下方 verified / global 订阅，或下载 all.* 全量池后在客户端筛选。
 
 > 浏览器无法直接连接代理协议，所以页面不做测速，延迟数据来自最近一轮 CI。网页导出的 sing-box JSON 是精简配置（节点 + 选择器，`route.final` 指向选择器，流量默认走代理）；需要完整 DNS 与分流规则请用订阅文件。
 
-👉 **[订阅源健康面板](https://leilaomi.github.io/AutoMergePublicNodes-Optimized/sources.html)**：各订阅源的抓取状态（节点数、大小、耗时、连续死亡计数）、健康概览和死源清单（连续死亡 ≥ 3 次），支持关键词 / 状态筛选与排序，并可一键复制建议禁用的源名称。数据来自 `output/source_audit.json`。
+👉 **订阅源健康数据**：本仓库通过 `output/source_audit.json` 记录订阅源抓取状态、节点数、耗时和连续失败情况；暂未部署独立网页面板。
 
 ---
 
@@ -106,7 +108,7 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
   → 质量预过滤（`config/filter_rules.yaml`）、TCP 预筛（DNS 解析后拦截内网与云元数据地址，连接时固定到已验证 IP）
   → 按协议与来源的历史通过率加权抽样，最多 3000 个送测（15% 名额留给历史数据少的来源）
   → 轻量探活：100 并发，只测 YouTube generate_204，4 秒超时
-  → 完整真测：75 并发，每个请求 6 秒、每个节点总计 15 秒；cn-block 失败的节点跳过百度复测一次，通过只进 global
+  → 完整真测：75 并发，每个请求 6 秒、每个节点总计 15 秒；YouTube / Google 至少一个 204 探测成功即可继续，百度 / GeoIP / 测速端故障单独记录，不因单个诊断服务异常误杀节点
   → 综合评分排序                                  ──→ global（默认最多 300 个）
   → 海内检查：GlobalPing 探针 TCP 握手（带缓存）──→ verified（同样取 top_n）
 ```
@@ -117,19 +119,19 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 
 | 目标 | 作用 | 不通过的后果 |
 |---|---|---|
-| YouTube / Google `generate_204` | 基本连通，3 次采样取中位数同时得到延迟和抖动（探活阶段只测一次 YouTube） | 淘汰 |
-| `baidu.com/robots.txt` | 出口能否访问海内站点 | 不进 verified；会跳过该项复测一次，其余项通过则只进 global |
-| Cloudflare `cdn-cgi/trace` | 出口国家 | 出口在海内（CN）或请求失败则淘汰 |
-| Cloudflare 约 100 KB 下载 | 测速，8 秒内必须完整下载（至少 100,000 字节） | 淘汰 |
+| YouTube / Google `generate_204` | 基本连通，每个目标 5 次采样，分别记录 P50/P90；抖动按热连接相邻采样差计算（探活阶段只测一次 YouTube） | 两个目标都不可用才淘汰 |
+| `baidu.com/robots.txt` | 记录出口访问海内站点的能力 | 单独记录，不因百度端点故障误杀节点 |
+| Cloudflare `cdn-cgi/trace` | 出口国家 | 确认出口在海内（CN）则淘汰；服务不可用时记为未知，不单独淘汰 |
+| Cloudflare 100 KB / 1 MB / 5 MB 下载 | 三级递进测速：100 KB 初筛，100 KB 达到 128 KB/s 后做 1 MB 复测，1 MB 达到 512 KB/s 后做 5 MB 精选复测；测速服务故障不单独判节点失效 | 速度评分 |
 | Netflix / ChatGPT | 解锁情况，**只记录、不影响去留** | — |
 
-延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。明文 HTTP / SOCKS 代理（无 TLS）不进入 verified 和 global，all 里仍保留。
+测速速度反映节点出口到 Cloudflare 测速端的吞吐，不等于某一大陆运营商用户到节点的端到端带宽；中国探针负责补充大陆到节点的 TCP 可达性。\n\n延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。无 TLS 的 SOCKS 代理不进入 verified 和 global；HTTP 类型节点不再因协议类型被排除，仍须通过真实测试。
 
 ### 海内检查
 
-海外 CI 测不出"从当地能不能连上"，所以对真测通过的节点，再让 [GlobalPing](https://globalping.io) 的探针向节点的 IP 和端口发起 TCP 握手（3 次，任一次成功即算可达）。
+海外 CI 测不出"从当地能不能连上"，所以对真测通过的节点，再让 [GlobalPing](https://globalping.io) 的最多使用 3 个中国探针向节点的 IP 和端口发起 TCP 握手；任一探针完成握手即可记为可达，旧版单探针缓存会自动失效。
 
-- **额度**：匿名每小时 250 次，GitHub Runner 的出口 IP 是共享的，额度可能已被别人用掉。程序先查 `/v1/limits` 剩余额度并预留 20 次，每轮最多新检查 200 个。
+- **额度**：匿名每小时 250 次，GitHub Runner 的出口 IP 是共享的，额度可能已被别人用掉。程序先查 `/v1/limits` 剩余额度并预留 20 次，每轮最多检查 200 个节点；每节点最多使用 3 个中国探针，实际数量受 GlobalPing 剩余额度约束。
 - **缓存**：结果存在 `data` 分支的 `china_cache.json`。可达结果 12 小时内复用，不可达 24 小时内复用，省下的额度用来检查排名更靠后的节点，几轮之后基本能覆盖全部真测通过的节点。
 - **三种结果**：可达进 verified；不可达和未检查（未知）的都只进 global，未知不等于坏。
 - **局限**：TCP 握手成功只说明 IP 和端口没被封，不能保证代理协议本身不被识别（比如按 SNI 或流量特征封锁）。
@@ -140,15 +142,15 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 
 | 因子 | 权重 | 说明 |
 |---|---:|---|
-| 延迟 | 25 | 真测延迟 |
-| 来源历史 | 20 | 上一轮 `stats.json` 的来源综合评分 `source_scores[name].score`（平滑通过率按测试量置信度加权 + 解析节点奖励 − 连续死亡惩罚）；缺少来源评分时回退到平滑通过率 |
+| 延迟 | 20 | 真测延迟 |
+| 来源历史 | 15 | 上一轮 `stats.json` 的来源综合评分 `source_scores[name].score`（平滑通过率按测试量置信度加权 + 解析节点奖励 − 连续死亡惩罚）；缺少来源评分时回退到平滑通过率 |
 | 抖动 | 15 | 同一节点多次采样的波动 |
-| 协议历史 | 15 | 协议历史通过率（带平滑） |
+| 协议历史 | 10 | 协议历史通过率（带平滑） |
 | TCP | 10 | TCP 预筛延迟 |
-| 速度 | 10 | 100 KB 下载速度 |
+| 速度 | 25 | 100 KB / 1 MB / 5 MB 递进测速中位吞吐，对数曲线评分；10 MB/s 达到速度满分 |
 | 抗识别 | 5 | REALITY / uTLS / WS+TLS、443 端口等加分 |
 
-连续通过 2 轮及以上的节点额外加分，加分等于连续轮数，最多 +5。另有三个预设模板可在本地用 `--scoring-rules` 切换：`scoring.low_latency.yaml`（偏速度）、`scoring.stability.yaml`（偏稳定）、`scoring.source_quality.yaml`（偏来源质量）。
+连续通过 2 轮及以上的节点额外加分，加分等于连续轮数，最多 +5，最终总分封顶 100。另有三个预设模板可在本地用 `--scoring-rules` 切换：`scoring.low_latency.yaml`（偏速度）、`scoring.stability.yaml`（偏稳定）、`scoring.source_quality.yaml`（偏来源质量）。
 
 ### 防止输出突然缩水
 
@@ -206,8 +208,8 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 ## 本地运行
 
 ```bash
-git clone https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized.git
-cd AutoMergePublicNodes-Optimized
+git clone https://github.com/ruomei9521/ruomeinode.git
+cd ruomeinode
 pip install -r requirements.txt   # 依赖按哈希锁定，面向 Python 3.12 / Linux x86_64
 # 把 sing-box（1.12+，CI 固定 v1.14.9）可执行文件放到仓库根目录，然后：
 python main.py --top-n 100 --test-limit 500
@@ -271,7 +273,7 @@ python tools/discover_new_sources.py --singbox ./sing-box
 
 确认结果后再加 `--apply` 才会写 `config/sources.yaml` 和长期日志 `output/source_discovery_log.json`。路径不在命令行传入：工具只读写这三个仓库内文件。
 
-> `--repo` 默认是 `LeilaoMi/AutoMergePublicNodes-Optimized`。在 fork 或本地副本里跑时要显式传 `--repo <owner>/<repo>`，否则历史黑名单读的是上游仓库的提交历史，你自己删掉的源可能被重新加回来。
+> `--repo` 默认是 `ruomei9521/ruomeinode`。如果部署到其他仓库，请显式传 `--repo <owner>/<repo>`，让生成的订阅链接和历史数据都指向自己的仓库。
 
 两类记录别混：
 

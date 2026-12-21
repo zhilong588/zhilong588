@@ -35,7 +35,14 @@ from core.path_safety import UnsafePathError, confine_child_file, confine_path
 from core.readme_updater import update_readme_stats
 from core.report import write_health_report
 from core.sampling import protocol_priority, sample_for_real_test_weighted
-from core.scoring import ScoreInput, ScoringConfig, calculate_score, calculate_score_breakdown, load_scoring_config
+from core.scoring import (
+    ScoreInput,
+    ScoringConfig,
+    calculate_score,
+    calculate_score_breakdown,
+    load_scoring_config,
+    speed_confidence_for_stages,
+)
 from core.stats import (
     build_source_scores,
     derived_source_identity,
@@ -127,8 +134,8 @@ def apply_flag_prefixes(nodes: list[Node], flag_map: dict[str, str]) -> list[Nod
 
 
 def is_plaintext_proxy(node: Node) -> bool:
-    """明文 HTTP/SOCKS 代理：凭据与目标地址明文传输，且在国内极易被识别封锁。"""
-    if node.type not in ("http", "socks"):
+    """仅排除无 TLS 的 SOCKS 代理；HTTP 类型节点不因协议类型或是否启用 TLS 被预先排除。"""
+    if node.type != "socks":
         return False
     tls = (node.raw or {}).get("tls") or {}
     return not (isinstance(tls, dict) and tls.get("enabled"))
@@ -293,13 +300,14 @@ def score_test_results(
         src_name = node_source_map.get(fp, "unknown")
         score_input = ScoreInput(
             latency_ms=r.latency_ms,
-            jitter_ms=r.jitter_ms,
+            jitter_ms=r.jitter_ms if getattr(r, "jitter_measured", False) else None,
             tcp_latency_ms=tcp_latency.get(fp, 0),
             protocol=r.node.type,
             source=src_name,
             protocol_rates=protocol_rates,
             source_rates=source_rates,
             speed_kbps=getattr(r, "speed_kbps", 0),
+            speed_confidence=speed_confidence_for_stages(len(getattr(r, "speed_stage_kbps", []))),
             fingerprint_resistance=getattr(r, "fingerprint_resistance_score", 0.0),
         )
         score = calculate_score(score_input, scoring_config)
@@ -311,7 +319,7 @@ def score_test_results(
             raw_count = stability_data.get(fp, {}).get("consecutive_pass", 0) if stability_data else 0
             stability_count = int(raw_count) if isinstance(raw_count, (int, float, str)) else 0
             stability_bonus = min(5.0, float(stability_count))
-            score = round(score + stability_bonus, 2)
+            score = round(min(100.0, score + stability_bonus), 2)
         scored.append((r.node, r.latency_ms, r.jitter_ms, score, src_name, breakdown, r, stability_bonus))
     scored.sort(key=lambda x: (-x[3], x[1]))
     return scored
@@ -576,6 +584,10 @@ async def run(args):
                     "jitter_ms": jit,
                     "tcp_latency_ms": tcp_latency.get(n.fingerprint(), 0),
                     "speed_kbps": getattr(r, "speed_kbps", 0),
+                    "speed_stage_kbps": getattr(r, "speed_stage_kbps", []),
+                    "speed_confidence": speed_confidence_for_stages(len(getattr(r, "speed_stage_kbps", []))),
+                    "target_latency_ms": getattr(r, "target_latency_ms", {}),
+                    "target_status": getattr(r, "target_status", {}),
                     "score": score,
                     "stability_bonus": sbonus,
                     "breakdown": bd,
@@ -597,7 +609,7 @@ async def run(args):
         stage_durations["real_test"] = 0.0
         stage_start = time.time()
 
-    # 明文 HTTP/SOCKS 不进入 verified/global（all.* 仍保留完整池）；按唯一节点累计，
+    # 明文 SOCKS 不进入 verified/global（all.* 仍保留完整池）；按唯一节点累计，
     # 避免同一节点在真测通过集与降级 TCP 集里各计一次
     plaintext_dropped_fps: set[str] = set()
     if scored_valid:
@@ -608,7 +620,7 @@ async def run(args):
         plaintext_dropped_fps.update(n.fingerprint() for n, _, _ in valid if is_plaintext_proxy(n))
         valid = [v for v in valid if not is_plaintext_proxy(v[0])]
     if args.real_test and nodes:
-        # 剔除明文代理后重新判定通过状态：若唯一通过的是明文 HTTP/SOCKS，两个输出都按
+        # 剔除明文 SOCKS 代理后重新判定通过状态：若唯一通过的是明文 SOCKS，两个输出都按
         # 零通过走降级保护，避免 global 的 degraded 保护被已剔除的复测结果解除。
         real_test_passed = bool(valid)
         global_real_test_passed = bool(scored_valid)
@@ -657,7 +669,7 @@ async def run(args):
     plaintext_dropped = len(plaintext_dropped_fps)
     verified_degraded = degraded_mode or verified_degraded_mode
     if plaintext_dropped:
-        print(f"      剔除明文 HTTP/SOCKS 代理: {plaintext_dropped} 个")
+        print(f"      剔除明文 SOCKS 代理: {plaintext_dropped} 个")
 
     # 真实测试失败原因统计 — 让 stats.json 自带诊断
     from core.tester import build_error_detail
@@ -932,6 +944,10 @@ async def run(args):
                 "score_breakdown": breakdown,
                 "stability_bonus": stability_bonus,
                 "speed_kbps": getattr(r, "speed_kbps", 0) if r else 0,
+                "speed_stage_kbps": getattr(r, "speed_stage_kbps", []) if r else [],
+                "speed_confidence": speed_confidence_for_stages(len(getattr(r, "speed_stage_kbps", []))) if r else 0.0,
+                "target_latency_ms": getattr(r, "target_latency_ms", {}) if r else {},
+                "target_status": getattr(r, "target_status", {}) if r else {},
                 "fingerprint_resistance": getattr(r, "fingerprint_resistance", "") if r else "",
                 "netflix": getattr(r, "netflix_ok", False) if r else False,
                 "chatgpt": getattr(r, "chatgpt_ok", False) if r else False,
@@ -1006,7 +1022,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="verified/global 本轮数量低于上一轮该比例时保留上一轮输出；设为 0 可关闭（默认 0.5）")
     p.add_argument("--all-output-mode", choices=("full", "light"), default=os.environ.get("AUTONODES_ALL_OUTPUT_MODE", "full"),
                    help="all.* 输出模式: full=全格式兼容旧 URL; light=只保留 txt/urls/converter, 降低大文件成本")
-    p.add_argument("--repo", default="LeilaoMi/AutoMergePublicNodes-Optimized",
+    p.add_argument("--repo", default="ruomei9521/ruomeinode",
                    help="用于生成 jsDelivr 订阅转换链接的 owner/repo")
     p.add_argument("--branch", default=os.environ.get("AUTONODES_BRANCH", "main"),
                    help="用于生成 jsDelivr 订阅转换链接的分支名 (默认 main; CI 传入 ${{ github.event.repository.default_branch }})")

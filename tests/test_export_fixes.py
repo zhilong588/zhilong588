@@ -15,7 +15,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from core.generator import node_to_clash, node_to_url, write_outputs
+from core.generator import node_to_clash, node_to_singbox, node_to_url, write_outputs
 from core.parser import Node, parse_clash_proxy, parse_content
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -467,6 +467,73 @@ class ClashYamlClientValidationTests(unittest.TestCase):
             os.makedirs(home, exist_ok=True)
             rc, out = _run_mihomo_check(yaml_path, home)
         self.assertEqual(rc, 0, out)
+
+
+class HttpProxyExportCompatibilityTests(unittest.TestCase):
+    def test_authenticated_https_http_proxy_survives_all_exports(self):
+        node = Node(
+            "http", "authenticated-http", "proxy.example.com", 8443,
+            {
+                "username": "user/name",
+                "password": "p@ss:/?#&",
+                "tls": {"enabled": True, "server_name": "proxy.example.com", "insecure": True},
+            },
+        )
+
+        # URL / Base64 订阅使用 https://，且凭据经过百分号编码后可完整回读。
+        url = node_to_url(node)
+        self.assertTrue(url.startswith("https://"))
+        parsed = parse_content(url)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].raw["username"], "user/name")
+        self.assertEqual(parsed[0].raw["password"], "p@ss:/?#&")
+        self.assertTrue(parsed[0].raw["tls"]["enabled"])
+        self.assertTrue(parsed[0].raw["tls"]["insecure"])
+
+        # Clash 和 sing-box 均保留 HTTP outbound 及认证/TLS 字段。
+        clash = node_to_clash(node)
+        self.assertIsNotNone(clash)
+        assert clash is not None
+        self.assertEqual(clash["type"], "http")
+        self.assertEqual(clash["username"], "user/name")
+        self.assertEqual(clash["password"], "p@ss:/?#&")
+        self.assertTrue(clash["tls"])
+        self.assertTrue(clash["skip-cert-verify"])
+
+        singbox = node_to_singbox(node)
+        self.assertIsNotNone(singbox)
+        assert singbox is not None
+        self.assertEqual(singbox["type"], "http")
+        self.assertEqual(singbox["username"], "user/name")
+        self.assertEqual(singbox["password"], "p@ss:/?#&")
+        self.assertTrue(singbox["tls"]["enabled"])
+        self.assertTrue(singbox["tls"]["insecure"])
+
+    def test_http_proxy_is_present_in_full_subscription_outputs(self):
+        node = Node(
+            "http", "http-output", "proxy.example.com", 8080,
+            {"username": "alice", "password": "secret"},
+        )
+        with tempfile.TemporaryDirectory() as d:
+            count = write_outputs([node], d, prefix="http", repo_path="owner/repo")
+            self.assertEqual(count, 1)
+
+            urls = (Path(d) / "http.urls").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(urls), 1)
+            self.assertEqual(parse_content(urls[0])[0].type, "http")
+
+            encoded = (Path(d) / "http.txt").read_text(encoding="utf-8")
+            decoded = base64.b64decode(encoded).decode("utf-8")
+            self.assertEqual(parse_content(decoded)[0].type, "http")
+
+            clash = yaml.safe_load((Path(d) / "http.yaml").read_text(encoding="utf-8"))
+            self.assertEqual(len(clash["proxies"]), 1)
+            self.assertEqual(clash["proxies"][0]["type"], "http")
+
+            singbox = json.loads((Path(d) / "http.json").read_text(encoding="utf-8"))
+            outbounds = [o for o in singbox["outbounds"] if o.get("tag") == "http-output"]
+            self.assertEqual(len(outbounds), 1)
+            self.assertEqual(outbounds[0]["type"], "http")
 
 
 if __name__ == "__main__":

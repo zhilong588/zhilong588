@@ -36,14 +36,14 @@ from core.parser import Node
 # - geo: 出口 IP 不能是中国, 否则就是"挂在中国机房的出口", 没意义
 # 第 4 层为带宽测试，能下完才算"真用得起来"
 TEST_TARGETS = [
-    ("https://www.youtube.com/generate_204",   "204"),
-    ("https://www.google.com/generate_204",    "204"),
+    ("https://www.youtube.com/generate_204",   "204-youtube"),
+    ("https://www.google.com/generate_204",    "204-google"),
     ("https://www.baidu.com/robots.txt",       "cn-block"),
     ("https://www.cloudflare.com/cdn-cgi/trace", "geo"),
     ("https://speed.cloudflare.com/__down?bytes=102400", "speed"),
 ]
-SPEED_REQUIRED_BYTES = 100_000
-SPEED_TIMEOUT_SEC = 8
+SPEED_STAGES = ((102_400, 8.0), (1_048_576, 15.0), (5_242_880, 30.0))
+SPEED_STAGE_GATES_KBPS = (0.0, 128.0, 512.0)
 
 # 可选的解锁检测（不影响 pass/fail，只记录能力）
 UNLOCK_TARGETS = [
@@ -65,14 +65,23 @@ class TestResult:
     node: Node
     success: bool = False
     latency_ms: float = 0.0
-    jitter_ms: float = 0.0  # 延迟抖动（max deviation from avg）
+    jitter_ms: float = 0.0  # 同一目标连续采样的相邻 RTT 差中位数
+    jitter_measured: bool = False  # 区分真实测得 0ms 与没有可用抖动样本
+    target_latency_ms: dict[str, dict[str, float]] = field(default_factory=dict)  # 各目标独立 P50/P90
+    target_status: dict[str, str] = field(default_factory=dict)  # 目标级状态；服务故障不等于节点失联
     error: str = ""
     error_detail: dict[str, Any] = field(default_factory=dict)
-    speed_kbps: float = 0.0  # 下载速度 KB/s
+    speed_kbps: float = 0.0  # 最长成功下载阶段的持续吞吐 KB/s
+    speed_stage_kbps: list[float] = field(default_factory=list)  # 100KB / 1MB / 5MB 分段实测
     fingerprint_resistance: str = ""  # high/medium/low/none
     fingerprint_resistance_score: float = 0.0  # 0~1 数值，供评分系统直接使用
     netflix_ok: bool = False  # Netflix 解锁
     chatgpt_ok: bool = False  # ChatGPT 可访问
+
+
+def has_required_204_probe(latencies: list[tuple[str, float]]) -> bool:
+    """至少一个独立 204 目标成功即可证明基本代理连通。"""
+    return any(kind.startswith("204-") for kind, _ in latencies)
 
 
 def build_error_detail(error: str) -> dict[str, Any]:
@@ -385,10 +394,9 @@ class SingBoxTester:
             async with aiohttp.ClientSession(connector=connector) as session:
                 # 严格测试: 必须每个目标都通过
                 latencies = []
-                sample_spreads: list[float] = []
+                sample_jitters: list[float] = []
                 failed_target = None
-                speed_download_bytes = 0
-                speed_download_time = 0.0
+                speed_stage_rates: list[float] = []
 
                 # probe 模式: 只测 204 快速探活, geo 检测留给完整真测阶段(超时更宽裕)
                 probe_targets = TEST_TARGETS[:1] if self.probe_only else TEST_TARGETS
@@ -396,50 +404,62 @@ class SingBoxTester:
                     if target_kind in self.skip_target_kinds:
                         continue
 
-                    if target_kind == "204":
-                        # 多采样：对 204 目标做 3 次取中位数；probe_only 模式下只做 1 次（过滤器不需要精度）
-                        sample_count = 1 if self.probe_only else 3
+                    if target_kind.startswith("204-"):
+                        # 多采样：对 204 目标做 5 次；probe_only 模式下只做 1 次（过滤器不需要精度）
+                        sample_count = 1 if self.probe_only else 5
                         samples = []
+                        target_error = ""
                         for _ in range(sample_count):
                             tstart = time.monotonic()
                             try:
                                 timeout = aiohttp.ClientTimeout(total=self.request_timeout)
                                 async with session.get(target_url, timeout=timeout) as resp:
                                     if resp.status != 204:
-                                        failed_target = f"{target_kind}:status={resp.status}"
+                                        target_error = f"status={resp.status}"
                                         break
                                     body = await resp.read()
                                     if body:
-                                        failed_target = f"{target_kind}:non-empty-body"
+                                        target_error = "non-empty-body"
                                         break
                                     samples.append((time.monotonic() - tstart) * 1000)
                             except Exception as e:
-                                failed_target = f"{target_kind}:{type(e).__name__}"
+                                target_error = type(e).__name__
                                 break
-                        if failed_target:
-                            break
+                        if target_error:
+                            result.target_status[target_kind] = f"unavailable:{target_error}"
+                            continue
+                        result.target_status[target_kind] = "ok"
                         if samples:
-                            # 抖动 = 同一目标"热连接"采样的极差。第 1 次含握手（冷启动），不计入；
-                            # 之前用不同目标之间的偏差，测到的是距离差而非抖动，评分恒为 0
+                            # 每个目标单独记录 P50/P90；首个冷连接样本不参与抖动。
                             warm = samples[1:] if len(samples) >= 3 else samples
                             if len(warm) >= 2:
-                                sample_spreads.append(max(warm) - min(warm))
-                            samples.sort()
-                            latencies.append((target_kind, samples[len(samples) // 2]))  # 中位数
+                                sample_jitters.extend(
+                                    abs(warm[index] - warm[index - 1])
+                                    for index in range(1, len(warm))
+                                )
+                            ordered = sorted(samples)
+                            p50 = ordered[len(ordered) // 2]
+                            p90 = ordered[min(len(ordered) - 1, int(len(ordered) * 0.9))]
+                            result.target_latency_ms[target_kind] = {
+                                "p50": round(p50, 2),
+                                "p90": round(p90, 2),
+                            }
+                            latencies.append((target_kind, p50))
                         continue
 
                     tstart = time.monotonic()
                     try:
-                        timeout = aiohttp.ClientTimeout(total=SPEED_TIMEOUT_SEC if target_kind == "speed" else self.request_timeout)
+                        timeout = aiohttp.ClientTimeout(total=8.0 if target_kind == "speed" else self.request_timeout)
                         async with session.get(target_url, timeout=timeout) as resp:
                             if target_kind == "cn-block":
                                 if resp.status != 200:
-                                    failed_target = f"{target_kind}:status={resp.status}"
-                                    break
+                                    result.target_status[target_kind] = f"unavailable:status={resp.status}"
+                                    continue
+                                result.target_status[target_kind] = "ok"
                             elif target_kind == "geo":
                                 if resp.status != 200:
-                                    failed_target = f"{target_kind}:status={resp.status}"
-                                    break
+                                    result.target_status[target_kind] = f"unavailable:status={resp.status}"
+                                    continue
                                 try:
                                     text = (await resp.text()) or ""
                                     cc = ""
@@ -448,43 +468,91 @@ class SingBoxTester:
                                             cc = line[4:].strip().upper()
                                             break
                                 except Exception as e:
-                                    failed_target = f"{target_kind}:parse={type(e).__name__}"
-                                    break
+                                    result.target_status[target_kind] = f"unavailable:parse={type(e).__name__}"
+                                    continue
+                                if not cc:
+                                    result.target_status[target_kind] = "unavailable:country-missing"
+                                    continue
                                 if cc == GEO_BLOCKED_COUNTRY:
                                     failed_target = f"{target_kind}:exit-country={cc}"
                                     break
+                                result.target_status[target_kind] = "ok"
                             elif target_kind == "speed":
-                                # 必须真的下载完 100KB
-                                if resp.status != 200:
-                                    failed_target = f"{target_kind}:status={resp.status}"
-                                    break
+                                # 第一段直接复用当前 100KB 请求，避免额外重复下载。
+                                expected_bytes = SPEED_STAGES[0][0]
                                 total = 0
-                                async for chunk in resp.content.iter_chunked(8192):
-                                    total += len(chunk)
-                                if total < SPEED_REQUIRED_BYTES:
-                                    failed_target = f"{target_kind}:only-{total}B"
-                                    break
-                                speed_download_bytes = total
-                                speed_download_time = time.monotonic() - tstart
+                                if resp.status == 200:
+                                    async for chunk in resp.content.iter_chunked(16384):
+                                        total += len(chunk)
+                                        if total >= expected_bytes:
+                                            break
+                                elapsed = time.monotonic() - tstart
+                                if resp.status == 200 and total >= expected_bytes and elapsed > 0:
+                                    speed_stage_rates.append(total / 1024 / elapsed)
+                                    result.target_status[target_kind] = "ok"
+                                    # 通过 100KB 初筛后复测 1MB；吞吐达标再做 5MB 精选。
+                                    for stage_index in (1, 2):
+                                        if speed_stage_rates[-1] < SPEED_STAGE_GATES_KBPS[stage_index]:
+                                            break
+                                        expected_bytes, stage_timeout = SPEED_STAGES[stage_index]
+                                        stage_url = (
+                                            "https://speed.cloudflare.com/__down"
+                                            f"?bytes={expected_bytes}"
+                                        )
+                                        stage_start = time.monotonic()
+                                        try:
+                                            stage_client_timeout = aiohttp.ClientTimeout(total=stage_timeout)
+                                            async with session.get(stage_url, timeout=stage_client_timeout) as stage_resp:
+                                                if stage_resp.status != 200:
+                                                    result.target_status[target_kind] = "partial"
+                                                    break
+                                                stage_total = 0
+                                                async for chunk in stage_resp.content.iter_chunked(16384):
+                                                    stage_total += len(chunk)
+                                                    if stage_total >= expected_bytes:
+                                                        break
+                                                stage_elapsed = time.monotonic() - stage_start
+                                                if stage_total < expected_bytes or stage_elapsed <= 0:
+                                                    result.target_status[target_kind] = "partial"
+                                                    break
+                                                speed_stage_rates.append(stage_total / 1024 / stage_elapsed)
+                                        except (aiohttp.ClientError, TimeoutError, OSError):
+                                            result.target_status[target_kind] = "partial"
+                                            break
+                                else:
+                                    result.target_status[target_kind] = "unavailable:download"
                         latencies.append((target_kind, (time.monotonic() - tstart) * 1000))
                     except Exception as e:
-                        failed_target = f"{target_kind}:{type(e).__name__}"
-                        break
+                        # 非核心诊断目标（百度、出口地理信息、测速端）异常不等于节点失联。
+                        result.target_status[target_kind] = f"unavailable:{type(e).__name__}"
+                        continue
+
+                if failed_target is None and not has_required_204_probe(latencies):
+                    failed_target = "204:all-targets-unavailable"
 
                 if failed_target is None and latencies:
-                    # 取非下载目标的平均延迟（不算下载耗时）
-                    latency_targets = [lat for kind, lat in latencies if kind != "speed"]
-                    avg_latency = sum(latency_targets) / len(latency_targets) if latency_targets else latencies[0][1]
-                    jitter = max(sample_spreads) if sample_spreads else 0.0
+                    # 只用 204 目标计算延迟；百度/出口地理信息/下载服务耗时不混入 RTT。
+                    latency_targets = [lat for kind, lat in latencies if kind.startswith("204-")]
+                    ordered_latencies = sorted(latency_targets)
+                    if len(ordered_latencies) == 2:
+                        avg_latency = sum(ordered_latencies) / 2
+                    else:
+                        avg_latency = ordered_latencies[len(ordered_latencies) // 2] if ordered_latencies else latencies[0][1]
+                    ordered_jitters = sorted(sample_jitters)
+                    jitter = ordered_jitters[len(ordered_jitters) // 2] if ordered_jitters else 0.0
                     if self.min_latency_ms > 0 and avg_latency < self.min_latency_ms:
                         result.error = f"latency-too-low:{avg_latency:.1f}ms"
                     else:
                         result.success = True
                         result.latency_ms = avg_latency
                         result.jitter_ms = jitter
+                        result.jitter_measured = bool(sample_jitters)
                         # 量化下载速度
-                        if speed_download_bytes > 0 and speed_download_time > 0:
-                            result.speed_kbps = round(speed_download_bytes / 1024 / speed_download_time, 1)
+                        if speed_stage_rates:
+                            # 评分只采用最长成功阶段（优先5MB，其次1MB），100KB只负责初筛；
+                            # 不用短样本中位数抬高突发节点的最终速度分。
+                            result.speed_stage_kbps = [round(rate, 1) for rate in speed_stage_rates]
+                            result.speed_kbps = round(speed_stage_rates[-1], 1)
                         # 协议指纹抗检测评分（REALITY/uTLS/WS+TLS 等）
                         try:
                             from core._fingerprint_test import analyze_fingerprint_resistance
