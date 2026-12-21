@@ -377,7 +377,7 @@ class CR34ReadmeScheduleTests(unittest.TestCase):
         self.assertEqual(_readme_schedule_problems(readme, self.crons), [])
 
     def test_correct_schedule_list_still_passes(self) -> None:
-        readme = "- **时间**：cron 配置为每 6 小时一次（北京时间 02:23、08:23、14:23、20:23），但…\n"
+        readme = "- **时间**：cron 配置为每 6 小时一次（北京时间 06:00、18:00），但…\n"
         self.assertEqual(_readme_schedule_problems(readme, self.crons), [])
 
     def test_wrong_schedule_list_still_fails(self) -> None:
