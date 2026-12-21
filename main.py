@@ -134,8 +134,8 @@ def apply_flag_prefixes(nodes: list[Node], flag_map: dict[str, str]) -> list[Nod
 
 
 def is_plaintext_proxy(node: Node) -> bool:
-    """仅排除无 TLS 的 SOCKS 代理；HTTP 类型节点不因协议类型或是否启用 TLS 被预先排除。"""
-    if node.type != "socks":
+    """排除无 TLS 的 HTTP/SOCKS 明文代理；启用 TLS 的节点仍可参与 verified/global。"""
+    if node.type not in ("http", "socks"):
         return False
     tls = (node.raw or {}).get("tls") or {}
     return not (isinstance(tls, dict) and tls.get("enabled"))
