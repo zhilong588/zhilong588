@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from core.parser import Node
+from core.tester import has_required_204_probe, select_probe_targets
 from main import MAX_PRESERVED_STREAK, decide_output_action, is_plaintext_proxy
 
 
@@ -34,6 +35,14 @@ class OutputGuardPolicyTests(unittest.TestCase):
             ),
             ("empty", "china_check_failed"),
         )
+
+    def test_lightweight_probe_has_independent_fallback_204_targets(self) -> None:
+        self.assertEqual(
+            [kind for _, kind in select_probe_targets()],
+            ["204-youtube", "204-google"],
+        )
+        self.assertTrue(has_required_204_probe([("204-google", 42.0)]))
+        self.assertFalse(has_required_204_probe([("cn-block", 42.0)]))
 
     def test_plaintext_http_and_socks_are_excluded_but_tls_is_kept(self) -> None:
         self.assertTrue(is_plaintext_proxy(Node("http", "plain-http", "example.com", 8080, {})))
