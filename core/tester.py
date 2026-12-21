@@ -42,8 +42,8 @@ TEST_TARGETS = [
     ("https://www.cloudflare.com/cdn-cgi/trace", "geo"),
     ("https://speed.cloudflare.com/__down?bytes=102400", "speed"),
 ]
-SPEED_REQUIRED_BYTES = 100_000
-SPEED_TIMEOUT_SEC = 8
+SPEED_STAGES = ((102_400, 8.0), (1_048_576, 15.0), (5_242_880, 30.0))
+SPEED_STAGE_GATES_KBPS = (0.0, 128.0, 512.0)
 
 # 可选的解锁检测（不影响 pass/fail，只记录能力）
 UNLOCK_TARGETS = [
@@ -68,7 +68,8 @@ class TestResult:
     jitter_ms: float = 0.0  # 延迟抖动（max deviation from avg）
     error: str = ""
     error_detail: dict[str, Any] = field(default_factory=dict)
-    speed_kbps: float = 0.0  # 下载速度 KB/s
+    speed_kbps: float = 0.0  # 分阶段下载速度中位数 KB/s
+    speed_stage_kbps: list[float] = field(default_factory=list)  # 100KB / 1MB / 5MB 分段实测
     fingerprint_resistance: str = ""  # high/medium/low/none
     fingerprint_resistance_score: float = 0.0  # 0~1 数值，供评分系统直接使用
     netflix_ok: bool = False  # Netflix 解锁
@@ -387,8 +388,7 @@ class SingBoxTester:
                 latencies = []
                 sample_spreads: list[float] = []
                 failed_target = None
-                speed_download_bytes = 0
-                speed_download_time = 0.0
+                speed_stage_rates: list[float] = []
 
                 # probe 模式: 只测 204 快速探活, geo 检测留给完整真测阶段(超时更宽裕)
                 probe_targets = TEST_TARGETS[:1] if self.probe_only else TEST_TARGETS
@@ -454,18 +454,33 @@ class SingBoxTester:
                                     failed_target = f"{target_kind}:exit-country={cc}"
                                     break
                             elif target_kind == "speed":
-                                # 必须真的下载完 100KB
-                                if resp.status != 200:
-                                    failed_target = f"{target_kind}:status={resp.status}"
-                                    break
-                                total = 0
-                                async for chunk in resp.content.iter_chunked(8192):
-                                    total += len(chunk)
-                                if total < SPEED_REQUIRED_BYTES:
-                                    failed_target = f"{target_kind}:only-{total}B"
-                                    break
-                                speed_download_bytes = total
-                                speed_download_time = time.monotonic() - tstart
+                                # 三段递进测速：100KB 初筛、1MB 复测、5MB 精选复测。
+                                # 后一阶段只对前一阶段达到最低吞吐门槛的节点执行；
+                                # CDN/测速端异常只记为测速缺失，不误判节点连接失败。
+                                for stage_index, (expected_bytes, stage_timeout) in enumerate(SPEED_STAGES):
+                                    if stage_index > 0 and speed_stage_rates[-1] < SPEED_STAGE_GATES_KBPS[stage_index]:
+                                        break
+                                    stage_url = (
+                                        "https://speed.cloudflare.com/__down"
+                                        f"?bytes={expected_bytes}"
+                                    )
+                                    stage_start = time.monotonic()
+                                    try:
+                                        stage_client_timeout = aiohttp.ClientTimeout(total=stage_timeout)
+                                        async with session.get(stage_url, timeout=stage_client_timeout) as stage_resp:
+                                            if stage_resp.status != 200:
+                                                break
+                                            total = 0
+                                            async for chunk in stage_resp.content.iter_chunked(16384):
+                                                total += len(chunk)
+                                                if total >= expected_bytes:
+                                                    break
+                                            elapsed = time.monotonic() - stage_start
+                                            if total < expected_bytes or elapsed <= 0:
+                                                break
+                                            speed_stage_rates.append(total / 1024 / elapsed)
+                                    except (aiohttp.ClientError, TimeoutError, OSError):
+                                        break
                         latencies.append((target_kind, (time.monotonic() - tstart) * 1000))
                     except Exception as e:
                         failed_target = f"{target_kind}:{type(e).__name__}"
@@ -473,7 +488,7 @@ class SingBoxTester:
 
                 if failed_target is None and latencies:
                     # 取非下载目标的平均延迟（不算下载耗时）
-                    latency_targets = [lat for kind, lat in latencies if kind != "speed"]
+                    latency_targets = [lat for kind, lat in latencies if kind == "204"]
                     avg_latency = sum(latency_targets) / len(latency_targets) if latency_targets else latencies[0][1]
                     jitter = max(sample_spreads) if sample_spreads else 0.0
                     if self.min_latency_ms > 0 and avg_latency < self.min_latency_ms:
@@ -483,8 +498,10 @@ class SingBoxTester:
                         result.latency_ms = avg_latency
                         result.jitter_ms = jitter
                         # 量化下载速度
-                        if speed_download_bytes > 0 and speed_download_time > 0:
-                            result.speed_kbps = round(speed_download_bytes / 1024 / speed_download_time, 1)
+                        if speed_stage_rates:
+                            ordered_rates = sorted(speed_stage_rates)
+                            result.speed_stage_kbps = [round(rate, 1) for rate in speed_stage_rates]
+                            result.speed_kbps = round(ordered_rates[len(ordered_rates) // 2], 1)
                         # 协议指纹抗检测评分（REALITY/uTLS/WS+TLS 等）
                         try:
                             from core._fingerprint_test import analyze_fingerprint_resistance
