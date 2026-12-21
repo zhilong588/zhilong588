@@ -123,7 +123,7 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 | Cloudflare 100 KB / 1 MB / 5 MB 下载 | 三级递进测速：100 KB 初筛，100 KB 达到 128 KB/s 后做 1 MB 复测，1 MB 达到 512 KB/s 后做 5 MB 精选复测；测速服务故障不单独判节点失效 | 速度评分 |
 | Netflix / ChatGPT | 解锁情况，**只记录、不影响去留** | — |
 
-延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。无 TLS 的 SOCKS 代理不进入 verified 和 global；HTTP 类型节点不再因协议类型被排除，仍须通过真实测试。
+测速速度反映节点出口到 Cloudflare 测速端的吞吐，不等于某一大陆运营商用户到节点的端到端带宽；中国探针负责补充大陆到节点的 TCP 可达性。\n\n延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。无 TLS 的 SOCKS 代理不进入 verified 和 global；HTTP 类型节点不再因协议类型被排除，仍须通过真实测试。
 
 ### 海内检查
 
