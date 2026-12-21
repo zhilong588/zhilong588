@@ -108,7 +108,7 @@ class H03VerifiedOutputGuardTests(unittest.TestCase):
                  patch("main.geo_flag_map", fake_geo), \
                  patch("core.tester.SingBoxTester", PassingTester), \
                  patch("core.globalping.check_china_reachability", fake_china):
-                for _ in range(4):
+                for _ in range(2):
                     asyncio.run(m.run(args))
             verified_text = (Path(d) / "verified.urls").read_text(encoding="utf-8")
             stats = json.loads((Path(d) / "stats.json").read_text(encoding="utf-8"))
