@@ -354,8 +354,8 @@ class Arch5WorkflowValidationIsolationTests(unittest.TestCase):
         steps = workflow["jobs"]["update"]["steps"]
         validate_steps = [s for s in steps if "validate_outputs.py" in str(s.get("run", ""))]
         runs = [str(s.get("run", "")) for s in validate_steps]
-        self.assertTrue(any("PREFIXES=(verified global)" in run for run in runs), runs)
-        self.assertTrue(any("PREFIXES=(global)" in run for run in runs), runs)
+        self.assertTrue(any("PREFIXES=(verified global candidate)" in run for run in runs), runs)
+        self.assertTrue(any("PREFIXES=(global candidate)" in run for run in runs), runs)
         self.assertTrue(any('--prefixes "${PREFIXES[@]}"' in run for run in runs), runs)
         self.assertTrue(any("--prefixes all" in run for run in runs), runs)
         self.assertTrue(all("--prefixes verified global all" not in run for run in runs))
