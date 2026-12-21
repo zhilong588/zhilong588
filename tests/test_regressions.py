@@ -162,10 +162,12 @@ class RegressionTests(unittest.TestCase):
         self.assertTrue(report["ok"])
         self.assertEqual(report["prefixes"]["verified"]["json_node_count"], 1)
 
-    def test_min_latency_can_be_disabled(self):
+    def test_min_latency_defaults_to_disabled_and_can_be_enabled_explicitly(self):
         with tempfile.NamedTemporaryFile() as f:
-            tester = SingBoxTester(sb_path=f.name, min_latency_ms=0)
-        self.assertEqual(tester.min_latency_ms, 0)
+            tester = SingBoxTester(sb_path=f.name)
+            self.assertEqual(tester.min_latency_ms, 0)
+            strict_tester = SingBoxTester(sb_path=f.name, min_latency_ms=30)
+        self.assertEqual(strict_tester.min_latency_ms, 30)
 
     def test_singbox_config_compatible_with_1_13(self):
         """§1.6 紧急修复 — sing-box 1.11+ 移除了 inbound 上的 sniff 字段
