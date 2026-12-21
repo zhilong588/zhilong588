@@ -46,6 +46,7 @@ class ScoreInput:
     protocol_rates: dict[str, float]
     source_rates: dict[str, float]
     speed_kbps: float = 0.0
+    speed_confidence: float = 1.0
     fingerprint_resistance: float = 0.0
 
 
@@ -154,6 +155,11 @@ def speed_score(speed_kbps: float, cfg: ScoringConfig | None = None) -> float:
     return clamp(math.log(speed_kbps / low) / math.log(high / low))
 
 
+def speed_confidence_for_stages(stage_count: int) -> float:
+    \"\"\"Only completed download stages count; short samples have deliberately lower confidence.\"\"\"
+    return {0: 0.0, 1: 0.35, 2: 0.75}.get(max(0, min(stage_count, 3)), 1.0)
+
+
 def historical_rate_score(name: str, rates: dict[str, float], default: float = 0.5) -> float:
     if not name:
         return default
@@ -176,7 +182,7 @@ def calculate_score_breakdown(data: ScoreInput, config: ScoringConfig | None = N
         "latency": latency_score(data.latency_ms, cfg),
         "jitter": jitter_score(data.jitter_ms, cfg),
         "tcp": tcp_score(data.tcp_latency_ms, cfg),
-        "speed": speed_score(data.speed_kbps, cfg),
+        "speed": speed_score(data.speed_kbps, cfg) * clamp(data.speed_confidence),
         "fingerprint_resistance": data.fingerprint_resistance if data.fingerprint_resistance > 0 else cfg.missing_fingerprint_score,
         "protocol_history": historical_rate_score(data.protocol, data.protocol_rates, cfg.missing_history_score),
         "source_history": historical_rate_score(data.source, data.source_rates, cfg.missing_history_score),
