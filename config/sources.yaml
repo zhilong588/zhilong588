@@ -332,3 +332,11 @@ sources:
   name: SoliSpirit-all_configs
   kind: url
   discovered: 2026-12-21
+
+# Additional public sources for parser and client-compatibility comparison.
+- url: https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt
+  name: 0xRadikal-all
+  kind: url
+- url: https://735754647.github.io/Free-Nodes/clash.yaml
+  name: Free-Nodes-clash
+  kind: url
