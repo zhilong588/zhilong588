@@ -36,8 +36,8 @@ from core.parser import Node
 # - geo: 出口 IP 不能是中国, 否则就是"挂在中国机房的出口", 没意义
 # 第 4 层为带宽测试，能下完才算"真用得起来"
 TEST_TARGETS = [
-    ("https://www.youtube.com/generate_204",   "204"),
-    ("https://www.google.com/generate_204",    "204"),
+    ("https://www.youtube.com/generate_204",   "204-youtube"),
+    ("https://www.google.com/generate_204",    "204-google"),
     ("https://www.baidu.com/robots.txt",       "cn-block"),
     ("https://www.cloudflare.com/cdn-cgi/trace", "geo"),
     ("https://speed.cloudflare.com/__down?bytes=102400", "speed"),
@@ -65,7 +65,8 @@ class TestResult:
     node: Node
     success: bool = False
     latency_ms: float = 0.0
-    jitter_ms: float = 0.0  # 延迟抖动（max deviation from avg）
+    jitter_ms: float = 0.0  # 同一目标连续采样的相邻 RTT 差中位数
+    target_latency_ms: dict[str, dict[str, float]] = field(default_factory=dict)  # 各目标独立 P50/P90
     error: str = ""
     error_detail: dict[str, Any] = field(default_factory=dict)
     speed_kbps: float = 0.0  # 分阶段下载速度中位数 KB/s
@@ -386,7 +387,7 @@ class SingBoxTester:
             async with aiohttp.ClientSession(connector=connector) as session:
                 # 严格测试: 必须每个目标都通过
                 latencies = []
-                sample_spreads: list[float] = []
+                sample_jitters: list[float] = []
                 failed_target = None
                 speed_stage_rates: list[float] = []
 
@@ -396,9 +397,9 @@ class SingBoxTester:
                     if target_kind in self.skip_target_kinds:
                         continue
 
-                    if target_kind == "204":
+                    if target_kind.startswith("204-"):
                         # 多采样：对 204 目标做 3 次取中位数；probe_only 模式下只做 1 次（过滤器不需要精度）
-                        sample_count = 1 if self.probe_only else 3
+                        sample_count = 1 if self.probe_only else 5
                         samples = []
                         for _ in range(sample_count):
                             tstart = time.monotonic()
@@ -419,13 +420,21 @@ class SingBoxTester:
                         if failed_target:
                             break
                         if samples:
-                            # 抖动 = 同一目标"热连接"采样的极差。第 1 次含握手（冷启动），不计入；
-                            # 之前用不同目标之间的偏差，测到的是距离差而非抖动，评分恒为 0
+                            # 每个目标单独记录 P50/P90；首个冷连接样本不参与抖动。
                             warm = samples[1:] if len(samples) >= 3 else samples
                             if len(warm) >= 2:
-                                sample_spreads.append(max(warm) - min(warm))
-                            samples.sort()
-                            latencies.append((target_kind, samples[len(samples) // 2]))  # 中位数
+                                sample_jitters.extend(
+                                    abs(warm[index] - warm[index - 1])
+                                    for index in range(1, len(warm))
+                                )
+                            ordered = sorted(samples)
+                            p50 = ordered[len(ordered) // 2]
+                            p90 = ordered[min(len(ordered) - 1, int(len(ordered) * 0.9))]
+                            result.target_latency_ms[target_kind] = {
+                                "p50": round(p50, 2),
+                                "p90": round(p90, 2),
+                            }
+                            latencies.append((target_kind, p50))
                         continue
 
                     tstart = time.monotonic()
@@ -501,9 +510,11 @@ class SingBoxTester:
 
                 if failed_target is None and latencies:
                     # 只用 204 目标计算延迟；百度/出口地理信息/下载服务耗时不混入 RTT。
-                    latency_targets = [lat for kind, lat in latencies if kind == "204"]
-                    avg_latency = sum(latency_targets) / len(latency_targets) if latency_targets else latencies[0][1]
-                    jitter = max(sample_spreads) if sample_spreads else 0.0
+                    latency_targets = [lat for kind, lat in latencies if kind.startswith("204-")]
+                    ordered_latencies = sorted(latency_targets)
+                    avg_latency = ordered_latencies[len(ordered_latencies) // 2] if ordered_latencies else latencies[0][1]
+                    ordered_jitters = sorted(sample_jitters)
+                    jitter = ordered_jitters[len(ordered_jitters) // 2] if ordered_jitters else 0.0
                     if self.min_latency_ms > 0 and avg_latency < self.min_latency_ms:
                         result.error = f"latency-too-low:{avg_latency:.1f}ms"
                     else:
