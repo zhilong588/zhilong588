@@ -364,8 +364,8 @@ class UpdateWorkflowHealthReportTests(unittest.TestCase):
             item for item in workflow["jobs"]["update"]["steps"]
             if item.get("name") == "Validate generated outputs with real clients"
         )
-        self.assertIn("PREFIXES=(verified global)", step["run"])
-        self.assertIn("PREFIXES=(global)", step["run"])
+        self.assertIn("PREFIXES=(verified global candidate)", step["run"])
+        self.assertIn("PREFIXES=(global candidate)", step["run"])
         self.assertIn("verified.urls is missing", step["run"])
 
 
