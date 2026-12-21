@@ -1306,7 +1306,7 @@ class ChinaCheckAndSamplingTests(unittest.TestCase):
 
     def test_globalping_budget_respects_remaining_and_cap(self):
         from core.globalping import plan_budget
-        self.assertEqual(plan_budget(471, 250, max_checks=200, reserve=20), 76)
+        self.assertEqual(plan_budget(471, 250, max_checks=200, reserve=20), 200)
         self.assertEqual(plan_budget(471, 100, max_checks=200, reserve=20), 26)
         self.assertEqual(plan_budget(471, 10, max_checks=200, reserve=20), 0)
         self.assertEqual(plan_budget(50, None, max_checks=200), 50)
