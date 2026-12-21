@@ -2,8 +2,8 @@
 import unittest
 
 from core.scoring import (
-    ScoringConfig,
     ScoreInput,
+    ScoringConfig,
     calculate_score_breakdown,
     jitter_score,
     speed_confidence_for_stages,
