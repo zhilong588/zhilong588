@@ -133,6 +133,19 @@ def build_candidate_nodes(
     return build_output_nodes(unknown, flag_map, top_n)
 
 
+def build_http_nodes(
+    scored_valid: list[tuple],
+    flag_map: dict[str, str],
+) -> list[Node]:
+    """独立输出 sing-box 真实测试通过的 HTTP 代理，不受 verified/global 的明文代理策略影响。"""
+    http_valid = [
+        (n, lat, jit)
+        for n, lat, jit, *_ in scored_valid
+        if n.type == "http"
+    ]
+    return build_output_nodes(http_valid, flag_map, len(http_valid))
+
+
 def apply_flag_prefixes(nodes: list[Node], flag_map: dict[str, str]) -> list[Node]:
     """给全量池节点名补国旗前缀（已有国旗的保持原名），供前端按地区筛选。"""
     out: list[Node] = []
@@ -784,6 +797,8 @@ async def run(args):
     global_nodes = build_output_nodes(global_valid, flag_map, args.top_n)
     # candidate 只收录国内结果未知的海外真测通过节点；明确不可达与已 verified 节点均不重复收录。
     candidate_nodes = build_candidate_nodes(overseas_valid, china_map, flag_map, max(1000, args.top_n))
+    # HTTP 独立池只收录 sing-box 真实测试通过项；不受普通 verified/global 的明文代理限制。
+    http_nodes = build_http_nodes(scored_valid, flag_map)
 
     # 6) 生成输出
     print("[6/6] 生成订阅文件...")
@@ -832,6 +847,14 @@ async def run(args):
     write_protocol_outputs(candidate_nodes, args.output_dir, prefix="candidate",
                           repo_path=args.repo, branch=args.branch, flag_map=flag_map)
     print(f"      candidate.* 国内结果未知候选: {_candidate_count}")
+
+    _http_count = write_outputs(
+        http_nodes, args.output_dir, prefix="http", repo_path=args.repo, branch=args.branch
+    )
+    write_protocol_outputs(
+        http_nodes, args.output_dir, prefix="http", repo_path=args.repo, branch=args.branch, flag_map=flag_map
+    )
+    print(f"      http.* HTTP 真实测试通过: {_http_count}")
 
     global_extra_from_cn_block = 0
     if args.global_output:
@@ -950,6 +973,7 @@ async def run(args):
         "nodes_verified_output": n_top,
         "nodes_global_output": n_global,
         "nodes_candidate_output": _candidate_count,
+        "nodes_http_output": _http_count,
         "output_guard": output_guard,
         "nodes_global_extra_from_cn_block": global_extra_from_cn_block,
         "global_skip_target_kinds": ["cn-block"] if args.global_output else [],
