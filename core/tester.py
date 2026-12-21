@@ -499,6 +499,7 @@ class SingBoxTester:
                                             stage_client_timeout = aiohttp.ClientTimeout(total=stage_timeout)
                                             async with session.get(stage_url, timeout=stage_client_timeout) as stage_resp:
                                                 if stage_resp.status != 200:
+                                                    result.target_status[target_kind] = "partial"
                                                     break
                                                 stage_total = 0
                                                 async for chunk in stage_resp.content.iter_chunked(16384):
@@ -507,6 +508,7 @@ class SingBoxTester:
                                                         break
                                                 stage_elapsed = time.monotonic() - stage_start
                                                 if stage_total < expected_bytes or stage_elapsed <= 0:
+                                                    result.target_status[target_kind] = "partial"
                                                     break
                                                 speed_stage_rates.append(stage_total / 1024 / stage_elapsed)
                                         except (aiohttp.ClientError, TimeoutError, OSError):
@@ -516,11 +518,9 @@ class SingBoxTester:
                                     result.target_status[target_kind] = "unavailable:download"
                         latencies.append((target_kind, (time.monotonic() - tstart) * 1000))
                     except Exception as e:
-                        if target_kind == "speed":
-                            # 测速服务异常不等于节点连接失败。
-                            continue
-                        failed_target = f"{target_kind}:{type(e).__name__}"
-                        break
+                        # 非核心诊断目标（百度、出口地理信息、测速端）异常不等于节点失联。
+                        result.target_status[target_kind] = f"unavailable:{type(e).__name__}"
+                        continue
 
                 if failed_target is None and not any(kind.startswith("204-") for kind, _ in latencies):
                     failed_target = "204:all-targets-unavailable"
