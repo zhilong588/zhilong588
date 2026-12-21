@@ -293,7 +293,7 @@ def score_test_results(
         src_name = node_source_map.get(fp, "unknown")
         score_input = ScoreInput(
             latency_ms=r.latency_ms,
-            jitter_ms=r.jitter_ms,
+            jitter_ms=r.jitter_ms if getattr(r, "jitter_measured", False) else None,
             tcp_latency_ms=tcp_latency.get(fp, 0),
             protocol=r.node.type,
             source=src_name,
