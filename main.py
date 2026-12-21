@@ -640,6 +640,9 @@ async def run(args):
         stage_durations["real_test"] = 0.0
         stage_start = time.time()
 
+    # 单独保留 HTTP 真测通过项；后续 verified/global 的明文代理过滤不影响 http.*。
+    http_scored_valid = [item for item in scored_valid if item[0].type == "http"]
+
     # 明文 SOCKS 不进入 verified/global（all.* 仍保留完整池）；按唯一节点累计，
     # 避免同一节点在真测通过集与降级 TCP 集里各计一次
     plaintext_dropped_fps: set[str] = set()
@@ -798,7 +801,7 @@ async def run(args):
     # candidate 只收录国内结果未知的海外真测通过节点；明确不可达与已 verified 节点均不重复收录。
     candidate_nodes = build_candidate_nodes(overseas_valid, china_map, flag_map, max(1000, args.top_n))
     # HTTP 独立池只收录 sing-box 真实测试通过项；不受普通 verified/global 的明文代理限制。
-    http_nodes = build_http_nodes(scored_valid, flag_map)
+    http_nodes = build_http_nodes(http_scored_valid, flag_map)
 
     # 6) 生成输出
     print("[6/6] 生成订阅文件...")
