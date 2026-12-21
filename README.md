@@ -117,10 +117,10 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 
 | 目标 | 作用 | 不通过的后果 |
 |---|---|---|
-| YouTube / Google `generate_204` | 基本连通，3 次采样取中位数同时得到延迟和抖动（探活阶段只测一次 YouTube） | 淘汰 |
+| YouTube / Google `generate_204` | 基本连通，每个目标 5 次采样，分别记录 P50/P90；抖动按热连接相邻采样差计算（探活阶段只测一次 YouTube） | 淘汰 |
 | `baidu.com/robots.txt` | 出口能否访问海内站点 | 不进 verified；会跳过该项复测一次，其余项通过则只进 global |
 | Cloudflare `cdn-cgi/trace` | 出口国家 | 出口在海内（CN）或请求失败则淘汰 |
-| Cloudflare 100 KB / 1 MB / 5 MB 下载 | 三级递进测速：100 KB 初筛，吞吐达标后 1 MB 复测，再达标后 5 MB 精选复测；测速服务故障不单独判节点失效 | 速度评分 |
+| Cloudflare 100 KB / 1 MB / 5 MB 下载 | 三级递进测速：100 KB 初筛，100 KB 达到 128 KB/s 后做 1 MB 复测，1 MB 达到 512 KB/s 后做 5 MB 精选复测；测速服务故障不单独判节点失效 | 速度评分 |
 | Netflix / ChatGPT | 解锁情况，**只记录、不影响去留** | — |
 
 延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。无 TLS 的 SOCKS 代理不进入 verified 和 global；HTTP 类型节点不再因协议类型被排除，仍须通过真实测试。
@@ -129,7 +129,7 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 
 海外 CI 测不出"从当地能不能连上"，所以对真测通过的节点，再让 [GlobalPing](https://globalping.io) 的最多使用 3 个中国探针向节点的 IP 和端口发起 TCP 握手；任一探针完成握手即可记为可达，旧版单探针缓存会自动失效。
 
-- **额度**：匿名每小时 250 次，GitHub Runner 的出口 IP 是共享的，额度可能已被别人用掉。程序先查 `/v1/limits` 剩余额度并预留 20 次，每轮最多新检查 200 个。
+- **额度**：匿名每小时 250 次，GitHub Runner 的出口 IP 是共享的，额度可能已被别人用掉。程序先查 `/v1/limits` 剩余额度并预留 20 次，每轮最多检查 200 个节点；每节点最多使用 3 个中国探针，实际数量受 GlobalPing 剩余额度约束。
 - **缓存**：结果存在 `data` 分支的 `china_cache.json`。可达结果 12 小时内复用，不可达 24 小时内复用，省下的额度用来检查排名更靠后的节点，几轮之后基本能覆盖全部真测通过的节点。
 - **三种结果**：可达进 verified；不可达和未检查（未知）的都只进 global，未知不等于坏。
 - **局限**：TCP 握手成功只说明 IP 和端口没被封，不能保证代理协议本身不被识别（比如按 SNI 或流量特征封锁）。
@@ -141,9 +141,9 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 | 因子 | 权重 | 说明 |
 |---|---:|---|
 | 延迟 | 20 | 真测延迟 |
-| 来源历史 | 20 | 上一轮 `stats.json` 的来源综合评分 `source_scores[name].score`（平滑通过率按测试量置信度加权 + 解析节点奖励 − 连续死亡惩罚）；缺少来源评分时回退到平滑通过率 |
+| 来源历史 | 15 | 上一轮 `stats.json` 的来源综合评分 `source_scores[name].score`（平滑通过率按测试量置信度加权 + 解析节点奖励 − 连续死亡惩罚）；缺少来源评分时回退到平滑通过率 |
 | 抖动 | 15 | 同一节点多次采样的波动 |
-| 协议历史 | 15 | 协议历史通过率（带平滑） |
+| 协议历史 | 10 | 协议历史通过率（带平滑） |
 | TCP | 10 | TCP 预筛延迟 |
 | 速度 | 25 | 100 KB / 1 MB / 5 MB 递进测速中位吞吐，对数曲线评分；10 MB/s 达到速度满分 |
 | 抗识别 | 5 | REALITY / uTLS / WS+TLS、443 端口等加分 |
