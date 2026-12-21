@@ -66,6 +66,7 @@ class TestResult:
     success: bool = False
     latency_ms: float = 0.0
     jitter_ms: float = 0.0  # 同一目标连续采样的相邻 RTT 差中位数
+    jitter_measured: bool = False  # 区分真实测得 0ms 与没有可用抖动样本
     target_latency_ms: dict[str, dict[str, float]] = field(default_factory=dict)  # 各目标独立 P50/P90
     error: str = ""
     error_detail: dict[str, Any] = field(default_factory=dict)
@@ -398,7 +399,7 @@ class SingBoxTester:
                         continue
 
                     if target_kind.startswith("204-"):
-                        # 多采样：对 204 目标做 3 次取中位数；probe_only 模式下只做 1 次（过滤器不需要精度）
+                        # 多采样：对 204 目标做 5 次；probe_only 模式下只做 1 次（过滤器不需要精度）
                         sample_count = 1 if self.probe_only else 5
                         samples = []
                         for _ in range(sample_count):
@@ -512,7 +513,10 @@ class SingBoxTester:
                     # 只用 204 目标计算延迟；百度/出口地理信息/下载服务耗时不混入 RTT。
                     latency_targets = [lat for kind, lat in latencies if kind.startswith("204-")]
                     ordered_latencies = sorted(latency_targets)
-                    avg_latency = ordered_latencies[len(ordered_latencies) // 2] if ordered_latencies else latencies[0][1]
+                    if len(ordered_latencies) == 2:
+                        avg_latency = sum(ordered_latencies) / 2
+                    else:
+                        avg_latency = ordered_latencies[len(ordered_latencies) // 2] if ordered_latencies else latencies[0][1]
                     ordered_jitters = sorted(sample_jitters)
                     jitter = ordered_jitters[len(ordered_jitters) // 2] if ordered_jitters else 0.0
                     if self.min_latency_ms > 0 and avg_latency < self.min_latency_ms:
@@ -521,6 +525,7 @@ class SingBoxTester:
                         result.success = True
                         result.latency_ms = avg_latency
                         result.jitter_ms = jitter
+                        result.jitter_measured = bool(sample_jitters)
                         # 量化下载速度
                         if speed_stage_rates:
                             ordered_rates = sorted(speed_stage_rates)
