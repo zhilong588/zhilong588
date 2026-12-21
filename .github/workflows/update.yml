@@ -185,7 +185,15 @@ jobs:
           python tools/source_scores_report.py --output-dir output --output output/source_scores.md
           python tools/scoring_profiles_report.py --profiles 'config/scoring*.yaml' --output output/scoring_profiles.md
           python tools/suggest_source_cleanup.py --output-dir output --sources config/sources.yaml --output output/source_cleanup_suggestions.md --json-output output/source_cleanup_suggestions.json
+          set +e
           python tools/health_report.py --output-dir output --verified-prefix verified --output output/health_report.json
+          health_status=$?
+          set -e
+          if [ "$health_status" -eq 2 ]; then
+            echo "::warning::verified output is empty after repeated China probe failures; publishing the explicit empty state instead of stale nodes"
+          elif [ "$health_status" -ne 0 ]; then
+            exit "$health_status"
+          fi
           python tools/daily_report.py --output-dir output --output output/daily_report.md
 
       - name: Source discovery (scan other projects)
