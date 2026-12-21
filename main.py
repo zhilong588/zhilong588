@@ -725,8 +725,22 @@ async def run(args):
         print(f"[5.5/6] 国内可达性检查（GlobalPing）: {len(valid)} 个候选...")
         try:
             from core.globalping import check_china_reachability
+            # 真测结果按总分排序容易被少数高分来源占满；大陆探针额度有限，
+            # 先按协议/来源做分散抽样，避免只检查同一批来源的节点。
+            china_check_max = max(1, int(getattr(args, "china_check_max", 200)))
+            china_probe_nodes = sample_for_real_test_weighted(
+                [n for n, _, _ in valid],
+                tcp_latency,
+                min(len(valid), china_check_max),
+                node_source_map,
+                protocol_rates,
+                source_rates,
+            )
+            valid_by_fp = {n.fingerprint(): (n, lat, jit) for n, lat, jit in valid}
+            china_candidates = [valid_by_fp[n.fingerprint()] for n in china_probe_nodes]
+            print(f"      大陆探针候选按来源/协议分散抽样: {len(china_candidates)} 个")
             china_map = await check_china_reachability(
-                valid, max_checks=getattr(args, "china_check_max", 200),
+                china_candidates, max_checks=china_check_max,
                 cache_path=os.path.join(args.output_dir, "china_cache.json"))
             china_valid = [(n, lat, jit) for n, lat, jit in valid if china_map.get(n.fingerprint()) is True]
             china_reachable_count = len(china_valid)
