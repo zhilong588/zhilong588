@@ -186,7 +186,7 @@ jobs:
             --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"; then
             touch "$ALL_VALID_FLAG"
           else
-            echo "::warning::all pool output failed client validation; publishing verified/global only"
+            echo "::warning::all pool output failed client validation; publishing verified/global/candidate only"
           fi
 
       - name: Build health report
