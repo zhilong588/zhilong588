@@ -106,7 +106,7 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
   → 质量预过滤（`config/filter_rules.yaml`）、TCP 预筛（DNS 解析后拦截内网与云元数据地址，连接时固定到已验证 IP）
   → 按协议与来源的历史通过率加权抽样，最多 3000 个送测（15% 名额留给历史数据少的来源）
   → 轻量探活：100 并发，只测 YouTube generate_204，4 秒超时
-  → 完整真测：75 并发，每个请求 6 秒、每个节点总计 15 秒；cn-block 失败的节点跳过百度复测一次，通过只进 global
+  → 完整真测：75 并发，每个请求 6 秒、每个节点总计 15 秒；YouTube / Google 至少一个 204 探测成功即可继续，百度 / GeoIP / 测速端故障单独记录，不因单个诊断服务异常误杀节点
   → 综合评分排序                                  ──→ global（默认最多 300 个）
   → 海内检查：GlobalPing 探针 TCP 握手（带缓存）──→ verified（同样取 top_n）
 ```
@@ -117,9 +117,9 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 
 | 目标 | 作用 | 不通过的后果 |
 |---|---|---|
-| YouTube / Google `generate_204` | 基本连通，每个目标 5 次采样，分别记录 P50/P90；抖动按热连接相邻采样差计算（探活阶段只测一次 YouTube） | 淘汰 |
-| `baidu.com/robots.txt` | 出口能否访问海内站点 | 不进 verified；会跳过该项复测一次，其余项通过则只进 global |
-| Cloudflare `cdn-cgi/trace` | 出口国家 | 出口在海内（CN）或请求失败则淘汰 |
+| YouTube / Google `generate_204` | 基本连通，每个目标 5 次采样，分别记录 P50/P90；抖动按热连接相邻采样差计算（探活阶段只测一次 YouTube） | 两个目标都不可用才淘汰 |
+| `baidu.com/robots.txt` | 记录出口访问海内站点的能力 | 单独记录，不因百度端点故障误杀节点 |
+| Cloudflare `cdn-cgi/trace` | 出口国家 | 确认出口在海内（CN）则淘汰；服务不可用时记为未知，不单独淘汰 |
 | Cloudflare 100 KB / 1 MB / 5 MB 下载 | 三级递进测速：100 KB 初筛，100 KB 达到 128 KB/s 后做 1 MB 复测，1 MB 达到 512 KB/s 后做 5 MB 精选复测；测速服务故障不单独判节点失效 | 速度评分 |
 | Netflix / ChatGPT | 解锁情况，**只记录、不影响去留** | — |
 
