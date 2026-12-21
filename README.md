@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](requirements.txt)
 [![节点更新](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml)
 
-定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**北京时间每天 06:00、18:00（约每 12 小时）**；GitHub Actions 可能延迟启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
+定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**每 6 小时一次（北京时间 02:00、08:00、14:00、20:00）**；GitHub Actions 可能受平台延迟影响而晚于计划时间启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
 
 > 仅供学习研究。公开节点来源不明、随时失效，可能记录流量，请勿用于登录重要账号或传输敏感信息，并自行评估合规风险。
 
@@ -125,7 +125,7 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 | Cloudflare 100 KB / 1 MB / 5 MB 下载 | 三级递进测速：100 KB 初筛，100 KB 达到 128 KB/s 后做 1 MB 复测，1 MB 达到 512 KB/s 后做 5 MB 精选复测；测速服务故障不单独判节点失效 | 速度评分 |
 | Netflix / ChatGPT | 解锁情况，**只记录、不影响去留** | — |
 
-测速速度反映节点出口到 Cloudflare 测速端的吞吐，不等于某一大陆运营商用户到节点的端到端带宽；中国探针负责补充大陆到节点的 TCP 可达性。\n\n默认不再因延迟低于 30 ms 而剔除节点：低延迟也可能是真实优质线路。只有显式设置 `--min-latency` 时才启用最低延迟门槛。无 TLS 的 SOCKS 代理不进入 verified 和 global；HTTP 类型节点不再因协议类型被排除，仍须通过真实测试。
+测速速度反映节点出口到 Cloudflare 测速端的吞吐，不等于某一大陆运营商用户到节点的端到端带宽；中国探针负责补充大陆到节点的 TCP 可达性。\n\n默认不再因延迟低于 30 ms 而剔除节点：低延迟也可能是真实优质线路。只有显式设置 `--min-latency` 时才启用最低延迟门槛。无 TLS 的 SOCKS 代理不进入 verified 和 global；启用 TLS 的 HTTP 节点可参与筛选；无 TLS 的 HTTP / SOCKS 明文代理不进入 verified 和 global。
 
 ### 海内检查
 
@@ -195,7 +195,7 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 
 ## 自动运行
 
-- **时间**：workflow `Update Nodes` 的 cron 配置为每 6 小时一次，但 GitHub Actions 的定时调度存在平台延迟，实测中位间隔约 13 小时，通常每天更新 1 到 2 次。一轮约 5 到 8 分钟。
+- **时间**：workflow `Update Nodes` 计划每 6 小时触发一次（UTC 00:00 / 06:00 / 12:00 / 18:00）；GitHub Actions 定时任务可能因平台负载延迟启动，不能保证准点。一轮通常约 5 到 8 分钟。
 - **手动运行**：`Actions → Update Nodes → Run workflow`，可调 `top_n`（默认 300，上限 1000）、`test_limit`（默认 3000，上限 5000）、`min_retain_ratio`（默认 0.5，0 为关闭缩水保护）。
 - **每周自动发现新源**：`Actions → Discover Sources`，定时每周日 20:00 UTC（北京时间周一 04:00）运行。搜索 → 信誉 → 白名单 → 试抓净增量 → 抽样真测，全过才直推默认分支，单次最多 3 个、活跃源封顶 120 个。手动运行时 `dry_run` 默认开启，只评估不写盘。
 - **只有 main 分支的运行会提交结果**，在其他分支手动运行只做测试，不会推送。

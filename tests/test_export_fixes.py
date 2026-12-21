@@ -216,6 +216,41 @@ class SingboxConfigGenerationTests(unittest.TestCase):
             rc, out = _run_singbox_check(cfg_path)
             self.assertEqual(rc, 0, out)
 
+    def test_blank_node_tags_get_stable_fallback_names_in_all_exports(self):
+        nodes = [
+            Node("vless", "", "blank.example", 443, {
+                "uuid": "11111111-1111-1111-1111-111111111111",
+            }),
+            Node("shadowsocks", "   ", "blank-ss.example", 8388, {
+                "method": "aes-256-gcm",
+                "password": "test-password",
+            }),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(nodes, d, prefix="blank", repo_path="o/r")
+            singbox = json.loads((Path(d) / "blank.json").read_text(encoding="utf-8"))
+            clash = yaml.safe_load((Path(d) / "blank.yaml").read_text(encoding="utf-8"))
+
+        node_outbounds = [
+            ob for ob in singbox["outbounds"]
+            if ob.get("type") in {"vless", "shadowsocks"}
+        ]
+        self.assertEqual(len(node_outbounds), 2)
+        self.assertTrue(all(ob.get("tag", "").strip() for ob in node_outbounds))
+        self.assertEqual(len({ob["tag"] for ob in node_outbounds}), 2)
+
+        proxies = clash["proxies"]
+        self.assertEqual(len(proxies), 2)
+        self.assertTrue(all(proxy.get("name", "").strip() for proxy in proxies))
+        self.assertEqual(len({proxy["name"] for proxy in proxies}), 2)
+
+        # 备用名称确定性生成，且不会修改调用方持有的 Node。
+        self.assertEqual([node.tag for node in nodes], ["", "   "])
+        self.assertEqual(
+            [ob["tag"] for ob in node_outbounds],
+            ["vless-blank.example:443", "shadowsocks-blank-ss.example:8388"],
+        )
+
     def test_health_report_generated_outputs_ignore_urltest_groups(self):
         from tools.health_report import build_health_report
 

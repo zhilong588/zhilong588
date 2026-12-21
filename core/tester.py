@@ -84,6 +84,11 @@ def has_required_204_probe(latencies: list[tuple[str, float]]) -> bool:
     return any(kind.startswith("204-") for kind, _ in latencies)
 
 
+def select_probe_targets() -> list[tuple[str, str]]:
+    """轻量探活检查所有独立 204 目标，避免单个站点故障误杀可用节点。"""
+    return [target for target in TEST_TARGETS if target[1].startswith("204-")]
+
+
 def build_error_detail(error: str) -> dict[str, Any]:
     """Parse tester error strings into a stable diagnostic shape."""
     if not error:
@@ -399,7 +404,7 @@ class SingBoxTester:
                 speed_stage_rates: list[float] = []
 
                 # probe 模式: 只测 204 快速探活, geo 检测留给完整真测阶段(超时更宽裕)
-                probe_targets = TEST_TARGETS[:1] if self.probe_only else TEST_TARGETS
+                probe_targets = select_probe_targets() if self.probe_only else TEST_TARGETS
                 for target_url, target_kind in probe_targets:
                     if target_kind in self.skip_target_kinds:
                         continue

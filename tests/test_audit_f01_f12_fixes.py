@@ -1504,10 +1504,10 @@ class Round9ReviewFixesTests(unittest.TestCase):
             config = yaml.safe_load(src.read_text(encoding="utf-8"))
         self.assertTrue(config["sources"][0]["enabled"])
 
-    def test_main_http_proxy_is_not_dropped_from_scored_output(self):
+    def test_tls_http_proxy_is_not_dropped_from_scored_output(self):
         import main as m
 
-        plain = Node("http", "http-proxy", "93.184.216.40", 8080, {})
+        plain = Node("http", "http-proxy", "93.184.216.40", 8080, {"tls": {"enabled": True}})
         source = Source(url="https://plain.example/sub", name="plain-src")
         fetched = FetchResult(source=source, success=True, nodes=[plain])
 

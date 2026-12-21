@@ -1279,7 +1279,7 @@ class ChinaCheckAndSamplingTests(unittest.TestCase):
 
     def test_plaintext_proxy_detection(self):
         from main import is_plaintext_proxy
-        self.assertFalse(is_plaintext_proxy(Node("http", "h", "1.1.1.1", 80, {})))
+        self.assertTrue(is_plaintext_proxy(Node("http", "h", "1.1.1.1", 80, {})))
         self.assertTrue(is_plaintext_proxy(Node("socks", "s", "1.1.1.1", 1080, {"version": "5"})))
         self.assertFalse(is_plaintext_proxy(Node("http", "h", "1.1.1.1", 443, {"tls": {"enabled": True}})))
         self.assertFalse(is_plaintext_proxy(Node("vless", "v", "1.1.1.1", 443, {})))
