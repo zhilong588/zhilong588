@@ -68,6 +68,7 @@ class TestResult:
     jitter_ms: float = 0.0  # 同一目标连续采样的相邻 RTT 差中位数
     jitter_measured: bool = False  # 区分真实测得 0ms 与没有可用抖动样本
     target_latency_ms: dict[str, dict[str, float]] = field(default_factory=dict)  # 各目标独立 P50/P90
+    target_status: dict[str, str] = field(default_factory=dict)  # 目标级状态；服务故障不等于节点失联
     error: str = ""
     error_detail: dict[str, Any] = field(default_factory=dict)
     speed_kbps: float = 0.0  # 分阶段下载速度中位数 KB/s
@@ -402,24 +403,27 @@ class SingBoxTester:
                         # 多采样：对 204 目标做 5 次；probe_only 模式下只做 1 次（过滤器不需要精度）
                         sample_count = 1 if self.probe_only else 5
                         samples = []
+                        target_error = ""
                         for _ in range(sample_count):
                             tstart = time.monotonic()
                             try:
                                 timeout = aiohttp.ClientTimeout(total=self.request_timeout)
                                 async with session.get(target_url, timeout=timeout) as resp:
                                     if resp.status != 204:
-                                        failed_target = f"{target_kind}:status={resp.status}"
+                                        target_error = f"status={resp.status}"
                                         break
                                     body = await resp.read()
                                     if body:
-                                        failed_target = f"{target_kind}:non-empty-body"
+                                        target_error = "non-empty-body"
                                         break
                                     samples.append((time.monotonic() - tstart) * 1000)
                             except Exception as e:
-                                failed_target = f"{target_kind}:{type(e).__name__}"
+                                target_error = type(e).__name__
                                 break
-                        if failed_target:
-                            break
+                        if target_error:
+                            result.target_status[target_kind] = f"unavailable:{target_error}"
+                            continue
+                        result.target_status[target_kind] = "ok"
                         if samples:
                             # 每个目标单独记录 P50/P90；首个冷连接样本不参与抖动。
                             warm = samples[1:] if len(samples) >= 3 else samples
@@ -444,12 +448,13 @@ class SingBoxTester:
                         async with session.get(target_url, timeout=timeout) as resp:
                             if target_kind == "cn-block":
                                 if resp.status != 200:
-                                    failed_target = f"{target_kind}:status={resp.status}"
-                                    break
+                                    result.target_status[target_kind] = f"unavailable:status={resp.status}"
+                                    continue
+                                result.target_status[target_kind] = "ok"
                             elif target_kind == "geo":
                                 if resp.status != 200:
-                                    failed_target = f"{target_kind}:status={resp.status}"
-                                    break
+                                    result.target_status[target_kind] = f"unavailable:status={resp.status}"
+                                    continue
                                 try:
                                     text = (await resp.text()) or ""
                                     cc = ""
@@ -458,11 +463,15 @@ class SingBoxTester:
                                             cc = line[4:].strip().upper()
                                             break
                                 except Exception as e:
-                                    failed_target = f"{target_kind}:parse={type(e).__name__}"
-                                    break
+                                    result.target_status[target_kind] = f"unavailable:parse={type(e).__name__}"
+                                    continue
+                                if not cc:
+                                    result.target_status[target_kind] = "unavailable:country-missing"
+                                    continue
                                 if cc == GEO_BLOCKED_COUNTRY:
                                     failed_target = f"{target_kind}:exit-country={cc}"
                                     break
+                                result.target_status[target_kind] = "ok"
                             elif target_kind == "speed":
                                 # 第一段直接复用当前 100KB 请求，避免额外重复下载。
                                 expected_bytes = SPEED_STAGES[0][0]
@@ -475,6 +484,7 @@ class SingBoxTester:
                                 elapsed = time.monotonic() - tstart
                                 if resp.status == 200 and total >= expected_bytes and elapsed > 0:
                                     speed_stage_rates.append(total / 1024 / elapsed)
+                                    result.target_status[target_kind] = "ok"
                                     # 通过 100KB 初筛后复测 1MB；吞吐达标再做 5MB 精选。
                                     for stage_index in (1, 2):
                                         if speed_stage_rates[-1] < SPEED_STAGE_GATES_KBPS[stage_index]:
@@ -500,7 +510,10 @@ class SingBoxTester:
                                                     break
                                                 speed_stage_rates.append(stage_total / 1024 / stage_elapsed)
                                         except (aiohttp.ClientError, TimeoutError, OSError):
+                                            result.target_status[target_kind] = "partial"
                                             break
+                                else:
+                                    result.target_status[target_kind] = "unavailable:download"
                         latencies.append((target_kind, (time.monotonic() - tstart) * 1000))
                     except Exception as e:
                         if target_kind == "speed":
@@ -508,6 +521,9 @@ class SingBoxTester:
                             continue
                         failed_target = f"{target_kind}:{type(e).__name__}"
                         break
+
+                if failed_target is None and not any(kind.startswith("204-") for kind, _ in latencies):
+                    failed_target = "204:all-targets-unavailable"
 
                 if failed_target is None and latencies:
                     # 只用 204 目标计算延迟；百度/出口地理信息/下载服务耗时不混入 RTT。
