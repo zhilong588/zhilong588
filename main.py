@@ -142,7 +142,7 @@ def is_plaintext_proxy(node: Node) -> bool:
 
 
 # 连续保留上一轮的上限：超过后强制写入本轮结果，避免真实缩水时永远发布旧节点
-MAX_PRESERVED_STREAK = 3
+MAX_PRESERVED_STREAK = 1
 
 
 def previous_preserved_streak(output_dir: str, prefix: str) -> int:
@@ -183,7 +183,11 @@ def decide_output_action(
     if degraded_mode:
         return ("preserve", "degraded_mode") if previous_count > 0 else ("empty", "degraded_mode")
     if china_check_failed:
-        return ("preserve", "china_check_failed") if previous_count > 0 else ("empty", "china_check_failed")
+        if previous_count <= 0:
+            return "empty", "china_check_failed"
+        if preserved_streak < MAX_PRESERVED_STREAK:
+            return "preserve", "china_check_failed"
+        return "empty", "china_check_failed_streak_exceeded"
     if previous_count > 0 and preserved_streak < MAX_PRESERVED_STREAK and should_preserve_previous_output(
         proposed_count, previous_count, min_retain_ratio
     ):
@@ -1014,7 +1018,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="节点评分权重配置文件；不存在时使用内置默认权重")
     p.add_argument("--max-per-server", type=int, default=0,
                    help="§2.2 同 server IP 最多保留的节点数 (0=不限, 默认; 1/2=严格, 但可能误杀 AWS/Hetzner 上不同用户的节点)")
-    p.add_argument("--min-latency", type=float, default=30.0,
+    p.add_argument("--min-latency", type=float, default=0.0,
                    help="真实测试最低延迟阈值(ms)，低于此值视为可疑；设为 0 可关闭")
     p.add_argument("--global-output", action=argparse.BooleanOptionalAction, default=True,
                    help="额外生成 global.*：严格 verified + 仅跳过 cn-block 复测通过的节点")
