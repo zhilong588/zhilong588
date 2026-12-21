@@ -71,7 +71,7 @@ class TestResult:
     target_status: dict[str, str] = field(default_factory=dict)  # 目标级状态；服务故障不等于节点失联
     error: str = ""
     error_detail: dict[str, Any] = field(default_factory=dict)
-    speed_kbps: float = 0.0  # 分阶段下载速度中位数 KB/s
+    speed_kbps: float = 0.0  # 最长成功下载阶段的持续吞吐 KB/s
     speed_stage_kbps: list[float] = field(default_factory=list)  # 100KB / 1MB / 5MB 分段实测
     fingerprint_resistance: str = ""  # high/medium/low/none
     fingerprint_resistance_score: float = 0.0  # 0~1 数值，供评分系统直接使用
@@ -549,9 +549,10 @@ class SingBoxTester:
                         result.jitter_measured = bool(sample_jitters)
                         # 量化下载速度
                         if speed_stage_rates:
-                            ordered_rates = sorted(speed_stage_rates)
+                            # 评分只采用最长成功阶段（优先5MB，其次1MB），100KB只负责初筛；
+                            # 不用短样本中位数抬高突发节点的最终速度分。
                             result.speed_stage_kbps = [round(rate, 1) for rate in speed_stage_rates]
-                            result.speed_kbps = round(ordered_rates[len(ordered_rates) // 2], 1)
+                            result.speed_kbps = round(speed_stage_rates[-1], 1)
                         # 协议指纹抗检测评分（REALITY/uTLS/WS+TLS 等）
                         try:
                             from core._fingerprint_test import analyze_fingerprint_resistance
