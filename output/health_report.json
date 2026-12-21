@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 09:03:56",
+  "generated_at": "2026-12-21 09:05:22",
   "ok": true,
   "status": "warning",
   "prefixes": {
@@ -37,29 +37,29 @@
       "missing_files": [],
       "ok": true,
       "files": {
-        "json": 10702472,
-        "yaml": 10360344,
-        "urls": 6459549,
-        "txt": 8612732,
-        "converter.md": 4840
+        "json": 10466447,
+        "yaml": 10136313,
+        "urls": 6294657,
+        "txt": 8392876,
+        "converter.md": 5434
       },
-      "url_count": 29661,
-      "txt_url_count": 29661,
-      "json_node_count": 29575,
-      "yaml_proxy_count": 29661,
+      "url_count": 29064,
+      "txt_url_count": 29064,
+      "json_node_count": 28978,
+      "yaml_proxy_count": 29064,
       "protocol_dist": {
-        "hysteria2": 427,
-        "shadowsocks": 4764,
-        "trojan": 2076,
-        "vless": 15276,
-        "vmess": 6800,
-        "hysteria": 27,
+        "hysteria2": 435,
+        "shadowsocks": 4639,
+        "trojan": 2077,
+        "vless": 15140,
+        "vmess": 6551,
+        "hysteria": 19,
         "tuic": 10,
-        "socks": 32,
-        "anytls": 18,
-        "http": 145
+        "socks": 31,
+        "anytls": 16,
+        "http": 60
       },
-      "region_group_count": 83,
+      "region_group_count": 80,
       "region_groups": [
         "其他",
         "🇦🇪 其他",
@@ -73,7 +73,6 @@
         "🇧🇪 其他",
         "🇧🇬 其他",
         "🇧🇷 巴西",
-        "🇧🇿 其他",
         "🇨🇦 加拿大",
         "🇨🇭 其他",
         "🇨🇱 智利",
@@ -81,7 +80,6 @@
         "🇨🇴 其他",
         "🇨🇵 其他",
         "🇨🇷 其他",
-        "🇨🇼 其他",
         "🇨🇾 其他",
         "🇨🇿 其他",
         "🇩🇪 德国",
@@ -132,7 +130,6 @@
         "🇸🇨 其他",
         "🇸🇪 其他",
         "🇸🇬 新加坡",
-        "🇸🇰 其他",
         "🇹🇭 泰国",
         "🇹🇯 其他",
         "🇹🇲 其他",
@@ -151,8 +148,8 @@
     }
   },
   "strategy": {
-    "all_json_nodes": 29575,
-    "all_compare_nodes": 29575,
+    "all_json_nodes": 28978,
+    "all_compare_nodes": 28978,
     "verified_json_nodes": 6,
     "all_contains_at_least_verified_count": true,
     "note": "all.* 来自去重池；verified.* 来自质量过滤/TCP/真测后的 Top N。light 模式下 all_compare_nodes 使用 all.urls 数量。"
