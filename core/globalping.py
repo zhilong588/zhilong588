@@ -34,7 +34,7 @@ from typing import Any
 
 API_BASE = "https://api.globalping.io/v1"
 # 每次测量用的国内探针数（1 个探针 = 1 次测试额度）
-CN_PROBE_LIMIT = 3
+CN_PROBE_LIMIT = 1
 # 每次 TCP ping 的握手次数（额度按探针计，与次数无关）
 TCP_PING_PACKETS = 3
 # 创建测量后的轮询间隔与单测量超时
