@@ -492,6 +492,8 @@ class HttpProxyExportCompatibilityTests(unittest.TestCase):
 
         # Clash 和 sing-box 均保留 HTTP outbound 及认证/TLS 字段。
         clash = node_to_clash(node)
+        self.assertIsNotNone(clash)
+        assert clash is not None
         self.assertEqual(clash["type"], "http")
         self.assertEqual(clash["username"], "user/name")
         self.assertEqual(clash["password"], "p@ss:/?#&")
@@ -499,6 +501,8 @@ class HttpProxyExportCompatibilityTests(unittest.TestCase):
         self.assertTrue(clash["skip-cert-verify"])
 
         singbox = node_to_singbox(node)
+        self.assertIsNotNone(singbox)
+        assert singbox is not None
         self.assertEqual(singbox["type"], "http")
         self.assertEqual(singbox["username"], "user/name")
         self.assertEqual(singbox["password"], "p@ss:/?#&")
