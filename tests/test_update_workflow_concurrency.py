@@ -342,5 +342,20 @@ class CommitPushConcurrencyTests(unittest.TestCase):
         self.assertEqual(self.sandbox.git("rev-parse", "main", cwd=self.sandbox.origin).stdout.strip(), upstream_head)
 
 
+
+class UpdateWorkflowHealthReportTests(unittest.TestCase):
+    def test_empty_verified_health_report_does_not_block_explicit_publish(self):
+        workflow = yaml.safe_load(
+            (ROOT / ".github" / "workflows" / "update.yml").read_text(encoding="utf-8")
+        )
+        step = next(
+            item for item in workflow["jobs"]["update"]["steps"]
+            if item.get("name") == "Build health report"
+        )
+        self.assertIn("health_status=$?", step["run"])
+        self.assertIn('if [ "$health_status" -eq 2 ]', step["run"])
+        self.assertIn("publishing the explicit empty state", step["run"])
+
+
 if __name__ == "__main__":
     unittest.main()
