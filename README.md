@@ -47,11 +47,11 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 
 ### 在线筛选
 
-👉 **[节点筛选页](https://github.com/ruomei9521/ruomeinode)**：在浏览器里按地区、协议、关键词筛选全量池（可设数量上限），标出每个节点的 CI 实测结果（国内可达 / 海外可用 + 延迟），可以只看 CI 实测通过或只看国内可达、按延迟排序，然后导出 Clash YAML、Base64 或 sing-box JSON，也能复制内容或 `data:` 链接。全量池依次从 jsDelivr / Statically / GitHub Raw 加载，CI 实测结果从 jsDelivr / GitHub Raw 加载，全部在本地计算，不经过任何服务器。
+👉 **节点筛选页**：独立仓库目前未部署上游的 GitHub Pages 筛选器；可直接使用下方 verified / global 订阅，或下载 all.* 全量池后在客户端筛选。
 
 > 浏览器无法直接连接代理协议，所以页面不做测速，延迟数据来自最近一轮 CI。网页导出的 sing-box JSON 是精简配置（节点 + 选择器，`route.final` 指向选择器，流量默认走代理）；需要完整 DNS 与分流规则请用订阅文件。
 
-👉 **[订阅源健康面板](https://github.com/ruomei9521/ruomeinode/blob/main/output/source_audit.json)**：各订阅源的抓取状态（节点数、大小、耗时、连续死亡计数）、健康概览和死源清单（连续死亡 ≥ 3 次），支持关键词 / 状态筛选与排序，并可一键复制建议禁用的源名称。数据来自 `output/source_audit.json`。
+👉 **订阅源健康数据**：本仓库通过 `output/source_audit.json` 记录订阅源抓取状态、节点数、耗时和连续失败情况；暂未部署独立网页面板。
 
 ---
 
