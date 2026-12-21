@@ -2,6 +2,7 @@
 import unittest
 
 from core.scoring import ScoringConfig, jitter_score, speed_score
+from core.tester import has_required_204_probe
 
 
 class ChinaFocusedScoringTests(unittest.TestCase):
@@ -17,6 +18,11 @@ class ChinaFocusedScoringTests(unittest.TestCase):
         cfg = ScoringConfig()
         self.assertEqual(jitter_score(None, cfg), cfg.missing_jitter_score)
         self.assertEqual(jitter_score(0.0, cfg), 1.0)
+
+    def test_one_successful_204_target_is_enough_for_connectivity(self):
+        self.assertTrue(has_required_204_probe([("204-youtube", 180.0)]))
+        self.assertTrue(has_required_204_probe([("204-google", 220.0)]))
+        self.assertFalse(has_required_204_probe([("cn-block", 80.0), ("geo", 100.0)]))
 
     def test_speed_weight_is_primary_performance_factor(self):
         cfg = ScoringConfig()
