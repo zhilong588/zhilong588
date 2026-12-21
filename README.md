@@ -123,7 +123,7 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 | Cloudflare 约 100 KB 下载 | 测速，8 秒内必须完整下载（至少 100,000 字节） | 淘汰 |
 | Netflix / ChatGPT | 解锁情况，**只记录、不影响去留** | — |
 
-延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。明文 HTTP / SOCKS 代理（无 TLS）不进入 verified 和 global，all 里仍保留。
+延迟低于 30 ms（`--min-latency`）的节点会被当作异常（多为本机回环或假节点）剔除。无 TLS 的 SOCKS 代理不进入 verified 和 global；HTTP 类型节点不再因协议类型被排除，仍须通过真实测试。
 
 ### 海内检查
 
