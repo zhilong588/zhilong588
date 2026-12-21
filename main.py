@@ -311,7 +311,7 @@ def score_test_results(
             raw_count = stability_data.get(fp, {}).get("consecutive_pass", 0) if stability_data else 0
             stability_count = int(raw_count) if isinstance(raw_count, (int, float, str)) else 0
             stability_bonus = min(5.0, float(stability_count))
-            score = round(score + stability_bonus, 2)
+            score = round(min(100.0, score + stability_bonus), 2)
         scored.append((r.node, r.latency_ms, r.jitter_ms, score, src_name, breakdown, r, stability_bonus))
     scored.sort(key=lambda x: (-x[3], x[1]))
     return scored
@@ -576,6 +576,8 @@ async def run(args):
                     "jitter_ms": jit,
                     "tcp_latency_ms": tcp_latency.get(n.fingerprint(), 0),
                     "speed_kbps": getattr(r, "speed_kbps", 0),
+                    "speed_stage_kbps": getattr(r, "speed_stage_kbps", []),
+                    "target_latency_ms": getattr(r, "target_latency_ms", {}),
                     "score": score,
                     "stability_bonus": sbonus,
                     "breakdown": bd,
@@ -932,6 +934,8 @@ async def run(args):
                 "score_breakdown": breakdown,
                 "stability_bonus": stability_bonus,
                 "speed_kbps": getattr(r, "speed_kbps", 0) if r else 0,
+                "speed_stage_kbps": getattr(r, "speed_stage_kbps", []) if r else [],
+                "target_latency_ms": getattr(r, "target_latency_ms", {}) if r else {},
                 "fingerprint_resistance": getattr(r, "fingerprint_resistance", "") if r else "",
                 "netflix": getattr(r, "netflix_ok", False) if r else False,
                 "chatgpt": getattr(r, "chatgpt_ok", False) if r else False,
