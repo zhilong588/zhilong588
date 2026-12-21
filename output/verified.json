@@ -33,103 +33,157 @@
       "tag": "proxy",
       "outbounds": [
         "♻️ Auto",
-        "🇯🇵 日本",
-        "🇯🇵 [161.6ms +/-1ms] vless-2183559418",
-        "🇯🇵 [166.4ms +/-3ms] vless-2183559412",
-        "[319.1ms +/-27ms] vless-2135999792"
+        "其他",
+        "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
+        "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
+        "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
+        "[124.5ms +/-3ms] ss-45.86.229.170",
+        "[135.7ms +/-1ms] ss-91.219.23.181",
+        "[159.1ms +/-1ms] ss-46.246.98.155",
+        "[152.0ms +/-19ms] ss-213.109.147.121",
+        "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
+        "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
+        "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4"
       ],
-      "default": "🇯🇵 [161.6ms +/-1ms] vless-2183559418"
+      "default": "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX"
     },
     {
       "type": "urltest",
       "tag": "♻️ Auto",
       "outbounds": [
-        "🇯🇵 [161.6ms +/-1ms] vless-2183559418",
-        "🇯🇵 [166.4ms +/-3ms] vless-2183559412",
-        "[319.1ms +/-27ms] vless-2135999792"
+        "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
+        "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
+        "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
+        "[124.5ms +/-3ms] ss-45.86.229.170",
+        "[135.7ms +/-1ms] ss-91.219.23.181",
+        "[159.1ms +/-1ms] ss-46.246.98.155",
+        "[152.0ms +/-19ms] ss-213.109.147.121",
+        "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
+        "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
+        "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
     },
     {
       "type": "urltest",
-      "tag": "🇯🇵 日本",
+      "tag": "其他",
       "outbounds": [
-        "🇯🇵 [161.6ms +/-1ms] vless-2183559418",
-        "🇯🇵 [166.4ms +/-3ms] vless-2183559412"
+        "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
+        "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
+        "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
+        "[124.5ms +/-3ms] ss-45.86.229.170",
+        "[135.7ms +/-1ms] ss-91.219.23.181",
+        "[159.1ms +/-1ms] ss-46.246.98.155",
+        "[152.0ms +/-19ms] ss-213.109.147.121",
+        "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
+        "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
+        "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
     },
     {
-      "uuid": "73b158d1-ee95-4970-ab37-aa2609612e9f",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "type": "shadowsocks",
+      "tag": "[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX",
+      "server": "151.242.20.9",
+      "server_port": 19999
+    },
+    {
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "type": "shadowsocks",
+      "tag": "[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR",
+      "server": "185.122.130.18",
+      "server_port": 19999
+    },
+    {
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "itunes.apple.com",
+        "server_name": "cloudflare.com",
         "insecure": false,
         "reality": {
           "enabled": true,
-          "public_key": "D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA",
-          "short_id": "b68f7194"
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
         },
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "itunes.apple.com"
+          "fingerprint": "random"
         }
       },
       "type": "vless",
-      "tag": "🇯🇵 [161.6ms +/-1ms] vless-2183559418",
-      "server": "45.63.127.213",
-      "server_port": 443
+      "tag": "[151.3ms +/-5ms] 🇮🇹 意大利 | ITA",
+      "server": "202.50.253.52",
+      "server_port": 52014
     },
     {
-      "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
+      "method": "chacha20-ietf-poly1305",
+      "password": "ObtKsL3n3IqPZqXC1G8FmR",
+      "type": "shadowsocks",
+      "tag": "[124.5ms +/-3ms] ss-45.86.229.170",
+      "server": "45.86.229.170",
+      "server_port": 56019
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "DADe5wu9773K2MRAFuJ61C",
+      "type": "shadowsocks",
+      "tag": "[135.7ms +/-1ms] ss-91.219.23.181",
+      "server": "91.219.23.181",
+      "server_port": 34011
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "C18xZzLLidINcA02DYVMgH",
+      "type": "shadowsocks",
+      "tag": "[159.1ms +/-1ms] ss-46.246.98.155",
+      "server": "46.246.98.155",
+      "server_port": 44013
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "bAXUAxdMDugtgSGpm2JAzD",
+      "type": "shadowsocks",
+      "tag": "[152.0ms +/-19ms] ss-213.109.147.121",
+      "server": "213.109.147.121",
+      "server_port": 21853
+    },
+    {
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "type": "shadowsocks",
+      "tag": "[151.4ms +/-2ms] 🇮🇹 意大利 | ITA",
+      "server": "202.50.253.137",
+      "server_port": 19999
+    },
+    {
+      "password": "1aec6745-e793-4326-9b0a-486175a8adb8",
       "tls": {
         "enabled": true,
-        "server_name": "itunes.apple.com",
-        "insecure": false,
-        "reality": {
-          "enabled": true,
-          "public_key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
-          "short_id": "0c0c806b"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
+        "server_name": "taiji.lol",
+        "insecure": true
       },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "itunes.apple.com"
-        }
-      },
-      "type": "vless",
-      "tag": "🇯🇵 [166.4ms +/-3ms] vless-2183559412",
-      "server": "139.162.91.137",
-      "server_port": 443
+      "type": "anytls",
+      "tag": "[367.8ms +/-10ms] 🇯🇵 日本 | JPN",
+      "server": "taiji.lol",
+      "server_port": 51299
     },
     {
-      "uuid": "1c5c61e1-af38-4424-a445-fe0f607de15c",
-      "transport": {
-        "type": "ws",
-        "path": "/put",
-        "headers": {
-          "Host": "ds6fb3q8fg3nh.cloudfront.net"
-        }
+      "password": "df63cdeb-953c-48ee-acb6-9b090e9f19d0",
+      "tls": {
+        "enabled": true,
+        "server_name": "see.dongliyun.click",
+        "insecure": true
       },
-      "type": "vless",
-      "tag": "[319.1ms +/-27ms] vless-2135999792",
-      "server": "aisplay.ais.co.th",
-      "server_port": 80
+      "type": "anytls",
+      "tag": "[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4",
+      "server": "see.dongliyun.click",
+      "server_port": 26558
     },
     {
       "type": "direct",

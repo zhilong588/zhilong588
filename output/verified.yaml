@@ -3,75 +3,127 @@ allow-lan: false
 mode: rule
 x-insecure-explicit: true
 proxies:
-- name: 🇯🇵 [161.6ms +/-1ms] vless-2183559418
-  server: 45.63.127.213
-  port: 443
-  type: vless
-  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
+- name: '[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX'
+  server: 151.242.20.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR'
+  server: 185.122.130.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[151.3ms +/-5ms] 🇮🇹 意大利 | ITA'
+  server: 202.50.253.52
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
   tls: true
-  servername: itunes.apple.com
+  servername: cloudflare.com
   reality-opts:
-    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
-    short-id: b68f7194
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
     support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇯🇵 [166.4ms +/-3ms] vless-2183559412
-  server: 139.162.91.137
-  port: 443
-  type: vless
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+- name: '[124.5ms +/-3ms] ss-45.86.229.170'
+  server: 45.86.229.170
+  port: 56019
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: ObtKsL3n3IqPZqXC1G8FmR
   udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: 0c0c806b
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: '[319.1ms +/-27ms] vless-2135999792'
-  server: aisplay.ais.co.th
-  port: 80
-  type: vless
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+- name: '[135.7ms +/-1ms] ss-91.219.23.181'
+  server: 91.219.23.181
+  port: 34011
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: DADe5wu9773K2MRAFuJ61C
   udp: true
-  network: ws
-  ws-opts:
-    path: /put
-    headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
+- name: '[159.1ms +/-1ms] ss-46.246.98.155'
+  server: 46.246.98.155
+  port: 44013
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: C18xZzLLidINcA02DYVMgH
+  udp: true
+- name: '[152.0ms +/-19ms] ss-213.109.147.121'
+  server: 213.109.147.121
+  port: 21853
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bAXUAxdMDugtgSGpm2JAzD
+  udp: true
+- name: '[151.4ms +/-2ms] 🇮🇹 意大利 | ITA'
+  server: 202.50.253.137
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[367.8ms +/-10ms] 🇯🇵 日本 | JPN'
+  server: taiji.lol
+  port: 51299
+  type: anytls
+  password: 1aec6745-e793-4326-9b0a-486175a8adb8
+  sni: taiji.lol
+  skip-cert-verify: true
+- name: '[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4'
+  server: see.dongliyun.click
+  port: 26558
+  type: anytls
+  password: df63cdeb-953c-48ee-acb6-9b090e9f19d0
+  sni: see.dongliyun.click
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 Proxy
   type: select
   proxies:
   - ♻️ Auto
-  - 🇯🇵 日本
-  - 🇯🇵 [161.6ms +/-1ms] vless-2183559418
-  - 🇯🇵 [166.4ms +/-3ms] vless-2183559412
-  - '[319.1ms +/-27ms] vless-2135999792'
+  - 其他
+  - '[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX'
+  - '[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR'
+  - '[151.3ms +/-5ms] 🇮🇹 意大利 | ITA'
+  - '[124.5ms +/-3ms] ss-45.86.229.170'
+  - '[135.7ms +/-1ms] ss-91.219.23.181'
+  - '[159.1ms +/-1ms] ss-46.246.98.155'
+  - '[152.0ms +/-19ms] ss-213.109.147.121'
+  - '[151.4ms +/-2ms] 🇮🇹 意大利 | ITA'
+  - '[367.8ms +/-10ms] 🇯🇵 日本 | JPN'
+  - '[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4'
 - name: ♻️ Auto
   type: url-test
   proxies:
-  - 🇯🇵 [161.6ms +/-1ms] vless-2183559418
-  - 🇯🇵 [166.4ms +/-3ms] vless-2183559412
-  - '[319.1ms +/-27ms] vless-2135999792'
+  - '[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX'
+  - '[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR'
+  - '[151.3ms +/-5ms] 🇮🇹 意大利 | ITA'
+  - '[124.5ms +/-3ms] ss-45.86.229.170'
+  - '[135.7ms +/-1ms] ss-91.219.23.181'
+  - '[159.1ms +/-1ms] ss-46.246.98.155'
+  - '[152.0ms +/-19ms] ss-213.109.147.121'
+  - '[151.4ms +/-2ms] 🇮🇹 意大利 | ITA'
+  - '[367.8ms +/-10ms] 🇯🇵 日本 | JPN'
+  - '[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4'
   url: https://www.gstatic.com/generate_204
   interval: 600
-- name: 🇯🇵 日本
+- name: 其他
   type: url-test
   proxies:
-  - 🇯🇵 [161.6ms +/-1ms] vless-2183559418
-  - 🇯🇵 [166.4ms +/-3ms] vless-2183559412
+  - '[ 52.5ms +/-0ms] 🇲🇽 墨西哥 | MEX'
+  - '[ 21.6ms +/-2ms] 🇬🇧 英国 | GBR'
+  - '[151.3ms +/-5ms] 🇮🇹 意大利 | ITA'
+  - '[124.5ms +/-3ms] ss-45.86.229.170'
+  - '[135.7ms +/-1ms] ss-91.219.23.181'
+  - '[159.1ms +/-1ms] ss-46.246.98.155'
+  - '[152.0ms +/-19ms] ss-213.109.147.121'
+  - '[151.4ms +/-2ms] 🇮🇹 意大利 | ITA'
+  - '[367.8ms +/-10ms] 🇯🇵 日本 | JPN'
+  - '[340.7ms +/-13ms] ProxyPool | 🇺🇸 美国 | USA 4'
   url: https://www.gstatic.com/generate_204
   interval: 600
 dns:
