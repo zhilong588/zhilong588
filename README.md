@@ -1,8 +1,8 @@
-# AutoMergePublicNodes-Optimized
+# ruomeinode
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](requirements.txt)
-[![节点更新](https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized/actions/workflows/update.yml/badge.svg)](https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized/actions/workflows/update.yml)
+[![节点更新](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml)
 
 定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。cron 设为每 6 小时一次，但 GitHub Actions 定时调度存在平台延迟，实测中位间隔约 13 小时，通常每天更新 1 到 2 次。
 
@@ -25,33 +25,33 @@
 jsDelivr（海内通常更快）：
 
 ```text
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/verified.yaml
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/verified.txt
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/verified.json
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/global.yaml
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/global.txt
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@main/output/global.json
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@data/output/all.yaml
-https://cdn.jsdelivr.net/gh/LeilaoMi/AutoMergePublicNodes-Optimized@data/output/all.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.json
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.json
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@data/output/all.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@data/output/all.txt
 ```
 
 GitHub Raw（jsDelivr 不可用时）：
 
 ```text
-https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml
-https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml
-https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/output/all.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/main/output/verified.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/main/output/global.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 ```
 
 > 文件名把 `verified` / `global` 换掉、扩展名换成需要的格式即可。另有按协议（`by_protocol/`）、按地区（`by_region/`）和每 100 个一块（`chunks/`）的拆分订阅，见 [输出文件](#输出文件)。订阅转换链接在 `output/*.converter.md`，第三方转换服务可能失效或记录订阅地址，能直接用本仓库文件就别转换。
 
 ### 在线筛选
 
-👉 **[节点筛选页](https://leilaomi.github.io/AutoMergePublicNodes-Optimized/)**：在浏览器里按地区、协议、关键词筛选全量池（可设数量上限），标出每个节点的 CI 实测结果（国内可达 / 海外可用 + 延迟），可以只看 CI 实测通过或只看国内可达、按延迟排序，然后导出 Clash YAML、Base64 或 sing-box JSON，也能复制内容或 `data:` 链接。全量池依次从 jsDelivr / Statically / GitHub Raw 加载，CI 实测结果从 jsDelivr / GitHub Raw 加载，全部在本地计算，不经过任何服务器。
+👉 **[节点筛选页](https://github.com/ruomei9521/ruomeinode)**：在浏览器里按地区、协议、关键词筛选全量池（可设数量上限），标出每个节点的 CI 实测结果（国内可达 / 海外可用 + 延迟），可以只看 CI 实测通过或只看国内可达、按延迟排序，然后导出 Clash YAML、Base64 或 sing-box JSON，也能复制内容或 `data:` 链接。全量池依次从 jsDelivr / Statically / GitHub Raw 加载，CI 实测结果从 jsDelivr / GitHub Raw 加载，全部在本地计算，不经过任何服务器。
 
 > 浏览器无法直接连接代理协议，所以页面不做测速，延迟数据来自最近一轮 CI。网页导出的 sing-box JSON 是精简配置（节点 + 选择器，`route.final` 指向选择器，流量默认走代理）；需要完整 DNS 与分流规则请用订阅文件。
 
-👉 **[订阅源健康面板](https://leilaomi.github.io/AutoMergePublicNodes-Optimized/sources.html)**：各订阅源的抓取状态（节点数、大小、耗时、连续死亡计数）、健康概览和死源清单（连续死亡 ≥ 3 次），支持关键词 / 状态筛选与排序，并可一键复制建议禁用的源名称。数据来自 `output/source_audit.json`。
+👉 **[订阅源健康面板](https://github.com/ruomei9521/ruomeinode/blob/main/output/source_audit.json)**：各订阅源的抓取状态（节点数、大小、耗时、连续死亡计数）、健康概览和死源清单（连续死亡 ≥ 3 次），支持关键词 / 状态筛选与排序，并可一键复制建议禁用的源名称。数据来自 `output/source_audit.json`。
 
 ---
 
@@ -206,8 +206,8 @@ https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/o
 ## 本地运行
 
 ```bash
-git clone https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized.git
-cd AutoMergePublicNodes-Optimized
+git clone https://github.com/ruomei9521/ruomeinode.git
+cd ruomeinode
 pip install -r requirements.txt   # 依赖按哈希锁定，面向 Python 3.12 / Linux x86_64
 # 把 sing-box（1.12+，CI 固定 v1.14.9）可执行文件放到仓库根目录，然后：
 python main.py --top-n 100 --test-limit 500
@@ -271,7 +271,7 @@ python tools/discover_new_sources.py --singbox ./sing-box
 
 确认结果后再加 `--apply` 才会写 `config/sources.yaml` 和长期日志 `output/source_discovery_log.json`。路径不在命令行传入：工具只读写这三个仓库内文件。
 
-> `--repo` 默认是 `LeilaoMi/AutoMergePublicNodes-Optimized`。在 fork 或本地副本里跑时要显式传 `--repo <owner>/<repo>`，否则历史黑名单读的是上游仓库的提交历史，你自己删掉的源可能被重新加回来。
+> `--repo` 默认是 `ruomei9521/ruomeinode`。如果部署到其他仓库，请显式传 `--repo <owner>/<repo>`，让生成的订阅链接和历史数据都指向自己的仓库。
 
 两类记录别混：
 
