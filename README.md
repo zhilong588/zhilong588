@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](requirements.txt)
 [![节点更新](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml)
 
-定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。cron 设为每 6 小时一次，但 GitHub Actions 定时调度存在平台延迟，实测中位间隔约 13 小时，通常每天更新 1 到 2 次。
+定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**北京时间每天 06:00 和 18:00（约每 12 小时）**；GitHub Actions 可能延迟启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
 
 > 仅供学习研究。公开节点来源不明、随时失效，可能记录流量，请勿用于登录重要账号或传输敏感信息，并自行评估合规风险。
 
@@ -19,6 +19,8 @@
 | 想自己测 | `all`（在 `data` 分支） | 去重后的全量候选池（规模随来源波动，数万级），**未经测试** |
 
 每个档位都有四种格式：`.yaml`（Clash / mihomo）、`.txt`（Base64，v2rayN / v2rayNG / Shadowrocket）、`.json`（sing-box 1.12+ / Karing）、`.urls`（明文链接，每行一个）。发布前会过一遍真实客户端校验：`sing-box check` + `run` 启动冒烟与 `mihomo -t`（CI 固定 sing-box v1.14.9、mihomo v1.19.35）。低于 1.12 的 sing-box 内核无法导入 `.json`，请改用 `.yaml` 或 `.txt`。
+
+速度采用 100KB 初筛、1MB 复测、5MB 持续测速三级流程。最终速度分优先采用**最长成功阶段**（5MB 优先，其次 1MB），100KB 只做初筛；若测速服务中断，只保留已完成阶段并降低速度置信度，不把测速端故障当作节点断线。速度测量是海外 runner 经代理访问测速服务的吞吐，不等同于中国大陆用户的端到端下载速度。
 
 ### 订阅地址
 
