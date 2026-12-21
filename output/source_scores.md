@@ -1,6 +1,6 @@
 # 订阅源质量评分
 
-生成时间：2026-12-21 09:04:57
+生成时间：2026-12-21 09:17:59
 
 ## 摘要
 
@@ -16,9 +16,9 @@
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过 | 失败 | 通过率 | 解析数 | 连续死亡 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mheidari-all | 1.0 | prefer | 630 | 603 | 27 | 0.957 | 16444 | 0 |
-| Surfboard-tg-mixed | 1.0 | prefer | 540 | 513 | 27 | 0.95 | 8302 | 0 |
-| Au1rxx-base64 | 1.0 | prefer | 498 | 490 | 8 | 0.984 | 1992 | 0 |
+| Au1rxx-base64 | 1.0 | prefer | 258 | 254 | 4 | 0.984 | 1992 | 0 |
+| Surfboard-tg-mixed | 1.0 | prefer | 186 | 178 | 8 | 0.957 | 8302 | 0 |
+| mheidari-all | 0.965 | prefer | 356 | 316 | 40 | 0.888 | 17165 | 0 |
 
 ## 建议降权
 
@@ -28,21 +28,19 @@
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过 | 失败 | 通过率 | 解析数 | 连续死亡 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| tg-golestan_vpn | 0.0 | disable-candidate | 0 | 0 | 0 | None | 0 | 8 |
+| tg-golestan_vpn | 0.0 | disable-candidate | 0 | 0 | 0 | None | 0 | 9 |
 
 ## 综合前 30
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过 | 失败 | 通过率 | 解析数 | 连续死亡 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mheidari-all | 1.0 | prefer | 630 | 603 | 27 | 0.957 | 16444 | 0 |
-| Surfboard-tg-mixed | 1.0 | prefer | 540 | 513 | 27 | 0.95 | 8302 | 0 |
-| Au1rxx-base64 | 1.0 | prefer | 498 | 490 | 8 | 0.984 | 1992 | 0 |
-| 0xRadikal-all | 0.557 | observe | 6 | 6 | 0 | 1.0 | 12723 | 0 |
-| tg-V2SayFree | 0.401 | observe | 4 | 4 | 0 | 1.0 | 26 | 0 |
+| Au1rxx-base64 | 1.0 | prefer | 258 | 254 | 4 | 0.984 | 1992 | 0 |
+| Surfboard-tg-mixed | 1.0 | prefer | 186 | 178 | 8 | 0.957 | 8302 | 0 |
+| mheidari-all | 0.965 | prefer | 356 | 316 | 40 | 0.888 | 17165 | 0 |
+| 0xRadikal-all | 0.335 | observe | 1 | 1 | 0 | 1.0 | 12723 | 0 |
 | xiaoji235-airport-v2ray-all | 0.335 | observe | 1 | 1 | 0 | 1.0 | 6732 | 0 |
 | ninja-vless | 0.325 | observe | 1 | 1 | 0 | 1.0 | 1757 | 0 |
-| roosterkid-openproxylist-v2ray | 0.261 | observe | 1 | 1 | 0 | 1.0 | 150 | 0 |
-| SoliSpirit-all | 0.255 | observe | 0 | 0 | 0 | None | 14194 | 0 |
+| SoliSpirit-all | 0.255 | observe | 0 | 0 | 0 | None | 14097 | 0 |
 | barry-far-vless | 0.255 | observe | 0 | 0 | 0 | None | 5102 | 0 |
 | 10ium-ScrapeCategorize-Vless | 0.255 | observe | 0 | 0 | 0 | None | 4916 | 0 |
 | Surfboard-tg-vless | 0.255 | observe | 0 | 0 | 0 | None | 4814 | 0 |
@@ -57,19 +55,21 @@
 | ermaozi | 0.195 | observe | 0 | 0 | 0 | None | 505 | 0 |
 | barry-far-Sub2 | 0.194 | observe | 0 | 0 | 0 | None | 478 | 0 |
 | barry-far-Sub1 | 0.194 | observe | 0 | 0 | 0 | None | 464 | 0 |
-| SoliSpirit-all_configs | 0.189 | observe | 0 | 0 | 0 | None | 339 | 0 |
+| SoliSpirit-all_configs | 0.188 | observe | 0 | 0 | 0 | None | 332 | 0 |
 | peasoft-NoMoreWalls | 0.187 | observe | 0 | 0 | 0 | None | 311 | 0 |
 | tg-V2RAYProxy | 0.184 | observe | 0 | 0 | 0 | None | 217 | 0 |
 | ts-sf-Fly | 0.183 | observe | 0 | 0 | 0 | None | 201 | 0 |
 | MatinGhanbari-super-sub | 0.183 | observe | 0 | 0 | 0 | None | 200 | 0 |
 | tg-ConfigV2rayNG | 0.183 | observe | 0 | 0 | 0 | None | 200 | 0 |
 | ts-sf | 0.183 | observe | 0 | 0 | 0 | None | 200 | 0 |
+| tg-Farah_VPN | 0.183 | observe | 0 | 0 | 0 | None | 197 | 0 |
+| tg-proxy_mtm | 0.181 | observe | 0 | 0 | 0 | None | 160 | 0 |
 
 ## 综合后 30
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过 | 失败 | 通过率 | 解析数 | 连续死亡 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| tg-golestan_vpn | 0.0 | disable-candidate | 0 | 0 | 0 | None | 0 | 8 |
+| tg-golestan_vpn | 0.0 | disable-candidate | 0 | 0 | 0 | None | 0 | 9 |
 | ermaozi-get_subscribe | 0.145 | observe | 1 | 0 | 1 | 0.0 | 433 | 0 |
 | Mr8AHAL | 0.175 | observe | 0 | 0 | 0 | None | 1 | 0 |
 | ninja-tuic | 0.175 | observe | 0 | 0 | 0 | None | 1 | 0 |
