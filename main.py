@@ -35,7 +35,14 @@ from core.path_safety import UnsafePathError, confine_child_file, confine_path
 from core.readme_updater import update_readme_stats
 from core.report import write_health_report
 from core.sampling import protocol_priority, sample_for_real_test_weighted
-from core.scoring import ScoreInput, ScoringConfig, calculate_score, calculate_score_breakdown, load_scoring_config, speed_confidence_for_stages
+from core.scoring import (
+    ScoreInput,
+    ScoringConfig,
+    calculate_score,
+    calculate_score_breakdown,
+    load_scoring_config,
+    speed_confidence_for_stages,
+)
 from core.stats import (
     build_source_scores,
     derived_source_identity,
