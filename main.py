@@ -141,8 +141,9 @@ def is_plaintext_proxy(node: Node) -> bool:
     return not (isinstance(tls, dict) and tls.get("enabled"))
 
 
-# 连续保留上一轮的上限：超过后强制写入本轮结果，避免真实缩水时永远发布旧节点
-MAX_PRESERVED_STREAK = 1
+# 连续保留上一轮的上限：用于防止候选数量异常缩水时永久发布旧快照。
+# 海内探针整体故障/额度耗尽属于“无法验证”，不是节点失效证据；该情况单独保留旧 verified。
+MAX_PRESERVED_STREAK = 3
 
 
 def previous_preserved_streak(output_dir: str, prefix: str) -> int:
@@ -183,11 +184,10 @@ def decide_output_action(
     if degraded_mode:
         return ("preserve", "degraded_mode") if previous_count > 0 else ("empty", "degraded_mode")
     if china_check_failed:
-        if previous_count <= 0:
-            return "empty", "china_check_failed"
-        if preserved_streak < MAX_PRESERVED_STREAK:
-            return "preserve", "china_check_failed"
-        return "empty", "china_check_failed_streak_exceeded"
+        # GlobalPing 故障、额度耗尽或探针无响应时，不能把“未知”误判为“不可用”。
+        # 与参考项目的策略一致：只要有上一轮已验证快照，就持续保留并标记原因；
+        # 只有确实没有历史快照时才输出空列表。缩水保护的连续轮数仍单独受 MAX 限制。
+        return ("preserve", "china_check_failed") if previous_count > 0 else ("empty", "china_check_failed")
     if previous_count > 0 and preserved_streak < MAX_PRESERVED_STREAK and should_preserve_previous_output(
         proposed_count, previous_count, min_retain_ratio
     ):
