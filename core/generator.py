@@ -167,7 +167,18 @@ def _prepare_nodes(nodes: list[Node], flag_map: dict[str, str] | None = None) ->
     """返回 tag 已截断且唯一的新节点列表，不修改输入对象。"""
     used = _reserved_tags(nodes, flag_map)
     next_seq: dict[str, int] = {}
-    return [replace(n, tag=_unique_clamped_tag(n.tag, used, next_seq)) for n in nodes]
+    prepared: list[Node] = []
+    for node in nodes:
+        # 上游订阅偶尔会给出空/纯空白名称。空 tag 会让 sing-box 报
+        # "missing tags"，对应 Clash proxy 的空 name 也会被 mihomo 拒绝。
+        tag = str(node.tag or "").strip()
+        if not tag:
+            tag = f"{node.type or 'node'}-{node.server or 'unknown'}:{node.server_port}"
+        prepared.append(replace(
+            node,
+            tag=_unique_clamped_tag(tag, used, next_seq),
+        ))
+    return prepared
 
 
 def _ensure_unique_tags(nodes: list[Node]) -> None:
