@@ -195,7 +195,7 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 
 ## 自动运行
 
-- **时间**：workflow `Update Nodes` 的 cron 配置为每 6 小时一次，但 GitHub Actions 的定时调度存在平台延迟，实测中位间隔约 13 小时，通常每天更新 1 到 2 次。一轮约 5 到 8 分钟。
+- **时间**：workflow `Update Nodes` 计划每 6 小时触发一次（UTC 00:00 / 06:00 / 12:00 / 18:00）；GitHub Actions 定时任务可能因平台负载延迟启动，不能保证准点。一轮通常约 5 到 8 分钟。
 - **手动运行**：`Actions → Update Nodes → Run workflow`，可调 `top_n`（默认 300，上限 1000）、`test_limit`（默认 3000，上限 5000）、`min_retain_ratio`（默认 0.5，0 为关闭缩水保护）。
 - **每周自动发现新源**：`Actions → Discover Sources`，定时每周日 20:00 UTC（北京时间周一 04:00）运行。搜索 → 信誉 → 白名单 → 试抓净增量 → 抽样真测，全过才直推默认分支，单次最多 3 个、活跃源封顶 120 个。手动运行时 `dry_run` 默认开启，只评估不写盘。
 - **只有 main 分支的运行会提交结果**，在其他分支手动运行只做测试，不会推送。
