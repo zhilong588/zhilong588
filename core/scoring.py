@@ -156,7 +156,7 @@ def speed_score(speed_kbps: float, cfg: ScoringConfig | None = None) -> float:
 
 
 def speed_confidence_for_stages(stage_count: int) -> float:
-    \"\"\"Only completed download stages count; short samples have deliberately lower confidence.\"\"\"
+    """Only completed download stages count; short samples have deliberately lower confidence."""
     return {0: 0.0, 1: 0.35, 2: 0.75}.get(max(0, min(stage_count, 3)), 1.0)
 
 
