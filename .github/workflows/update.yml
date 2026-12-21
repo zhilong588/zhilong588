@@ -160,14 +160,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$MIHOMO_HOME"
-          PREFIXES=(verified global)
+          PREFIXES=(verified global candidate)
           if [ ! -f output/verified.urls ]; then
             echo "::error::verified.urls is missing"
             exit 1
           fi
           if [ ! -s output/verified.urls ]; then
             echo "::warning::verified is explicitly empty after repeated China probe failures; validating global only"
-            PREFIXES=(global)
+            PREFIXES=(global candidate)
           fi
           python tools/validate_outputs.py \
             --output-dir output --prefixes "${PREFIXES[@]}" \
@@ -449,7 +449,7 @@ jobs:
           REPO="${{ github.repository }}"
           BRANCH="$DEFAULT_BRANCH"
           failed=0
-          for f in verified.txt verified.yaml verified.json verified.urls verified.converter.md global.txt global.yaml global.json global.urls global.converter.md stats.json source_audit.json health_report.json health_report.md daily_report.md source_scores.md scoring_profiles.md source_cleanup_suggestions.md source_cleanup_suggestions.json source_discovery.json trend_history.json; do
+          for f in verified.txt verified.yaml verified.json verified.urls verified.converter.md global.txt global.yaml global.json global.urls global.converter.md candidate.txt candidate.yaml candidate.json candidate.urls candidate.converter.md stats.json source_audit.json health_report.json health_report.md daily_report.md source_scores.md scoring_profiles.md source_cleanup_suggestions.md source_cleanup_suggestions.json source_discovery.json trend_history.json; do
             code=$(curl -s -o /tmp/jsdelivr-purge.json -w '%{http_code}' "https://purge.jsdelivr.net/gh/${REPO}@${BRANCH}/output/${f}" || true)
             if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
               echo "::warning::jsDelivr purge failed for output/${f} HTTP ${code}"
