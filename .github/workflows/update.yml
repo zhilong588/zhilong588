@@ -510,21 +510,6 @@ jobs:
             echo "purged ${path} HTTP ${code}"
           done
           echo "jsDelivr purge warnings: ${failed}"
- || true)
-          }
-          if [ ! -s output/http.urls ]; then
-            echo "::warning::HTTP pool is empty; preserving previously published HTTP subscription"
-            restore_http_outputs
-            exit 0
-          fi
-          if python tools/validate_outputs.py \
-            --output-dir output --prefixes http \
-            --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"; then
-            echo "[ok] optional HTTP pool validation passed"
-          else
-            echo "::warning::HTTP pool validation failed; restoring previously published HTTP subscription"
-            restore_http_outputs
-          fi
 
       - name: Validate all pool output (non-blocking)
         env:
