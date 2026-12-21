@@ -65,7 +65,9 @@ def load_cache(path: str | None, now: float | None = None) -> dict[str, dict[str
             data = json.load(f)
     except (OSError, ValueError):
         return {}
-    entries = data.get("entries", {}) if isinstance(data, dict) else {}
+    if not isinstance(data, dict) or data.get("version") != 2:
+        return {}
+    entries = data.get("entries", {})
     fresh: dict[str, dict[str, Any]] = {}
     for key, row in entries.items():
         if not isinstance(row, dict) or not isinstance(row.get("ok"), bool):
@@ -86,7 +88,7 @@ def save_cache(path: str | None, entries: dict[str, dict[str, Any]]) -> None:
     try:
         tmp = f"{path}.tmp"
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"version": 1, "entries": entries}, f, ensure_ascii=False, sort_keys=True)
+            json.dump({"version": 2, "entries": entries}, f, ensure_ascii=False, sort_keys=True)
         os.replace(tmp, path)
     except OSError as e:
         print(f"      国内检查缓存写入失败（{type(e).__name__}），不影响主流程")
@@ -99,7 +101,7 @@ class RateLimited(Exception):
 def _headers(token: str = "") -> dict[str, str]:
     headers = {
         "Content-Type": "application/json",
-        "User-Agent": "AutoMergePublicNodes-Optimized/2.4 (+https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized)",
+        "User-Agent": "ruomeinode (+https://github.com/ruomei9521/ruomeinode)",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
