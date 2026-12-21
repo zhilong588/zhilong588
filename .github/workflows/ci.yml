@@ -92,7 +92,7 @@ jobs:
           MIHOMO_HOME: ${{ runner.temp }}/mihomo-home
         run: |
           set -euo pipefail
-          curl --proto '=https' --tlsv1.2 -fsSL -L -o /tmp/all.yaml "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/data/output/all.yaml"
+          curl --proto '=https' --tlsv1.2 -fsSL -L -o /tmp/all.yaml "https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml"
           mkdir -p "$MIHOMO_HOME"
           python tools/validate_outputs.py \
             --generate-from-clash /tmp/all.yaml \
