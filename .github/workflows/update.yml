@@ -160,18 +160,43 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$MIHOMO_HOME"
-          PREFIXES=(verified global candidate http)
+          PREFIXES=(verified global candidate)
           if [ ! -f output/verified.urls ]; then
             echo "::error::verified.urls is missing"
             exit 1
           fi
           if [ ! -s output/verified.urls ]; then
             echo "::warning::verified is explicitly empty after repeated China probe failures; validating global only"
-            PREFIXES=(global candidate http)
+            PREFIXES=(global candidate)
           fi
           python tools/validate_outputs.py \
             --output-dir output --prefixes "${PREFIXES[@]}" \
             --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"
+
+      - name: Validate HTTP pool output (optional, isolated)
+        continue-on-error: true
+        env:
+          MIHOMO_HOME: ${{ runner.temp }}/mihomo-home
+        run: |
+          set -euo pipefail
+          if [ ! -s output/http.urls ]; then
+            echo "::warning::HTTP pool is empty; skipping optional HTTP validation"
+            exit 0
+          fi
+          if python tools/validate_outputs.py \
+            --output-dir output --prefixes http \
+            --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"; then
+            echo "[ok] optional HTTP pool validation passed"
+          else
+            echo "::warning::HTTP pool validation failed; restoring previously published http.* files"
+            for f in http.txt http.yaml http.json http.urls http.converter.md; do
+              if git cat-file -e "HEAD:output/$f" 2>/dev/null; then
+                git show "HEAD:output/$f" > "output/$f"
+              else
+                rm -f "output/$f"
+              fi
+            done
+          fi
 
       - name: Validate all pool output (non-blocking)
         env:
