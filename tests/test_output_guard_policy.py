@@ -6,7 +6,7 @@ import unittest
 
 from core.parser import Node
 from core.tester import has_required_204_probe, select_probe_targets
-from main import MAX_PRESERVED_STREAK, decide_output_action, is_plaintext_proxy
+from main import MAX_PRESERVED_STREAK, build_candidate_nodes, decide_output_action, is_plaintext_proxy
 
 
 class OutputGuardPolicyTests(unittest.TestCase):
@@ -35,6 +35,32 @@ class OutputGuardPolicyTests(unittest.TestCase):
             ),
             ("empty", "china_check_failed"),
         )
+
+    def test_candidate_contains_only_china_unknown_overseas_passes(self) -> None:
+        reachable = Node("vless", "reachable", "reachable.example", 443, {"uuid": "a"})
+        unreachable = Node("vless", "unreachable", "unreachable.example", 443, {"uuid": "b"})
+        unknown = Node("vless", "unknown", "unknown.example", 443, {"uuid": "c"})
+        unsampled = Node("vless", "unsampled", "unsampled.example", 443, {"uuid": "d"})
+        overseas = [(reachable, 20.0, 1.0), (unreachable, 30.0, 2.0),
+                    (unknown, 40.0, 3.0), (unsampled, 50.0, 4.0)]
+        china_map = {
+            reachable.fingerprint(): True,
+            unreachable.fingerprint(): False,
+            unknown.fingerprint(): None,
+        }
+
+        candidates = build_candidate_nodes(overseas, china_map, {}, top_n=10)
+        self.assertEqual(
+            {node.server for node in candidates},
+            {"unknown.example", "unsampled.example"},
+        )
+
+    def test_candidate_includes_all_overseas_passes_when_china_probe_unavailable(self) -> None:
+        nodes = [
+            (Node("vless", f"n{i}", f"n{i}.example", 443, {"uuid": str(i)}), 20.0, 1.0)
+            for i in range(3)
+        ]
+        self.assertEqual(len(build_candidate_nodes(nodes, {}, {}, top_n=10)), 3)
 
     def test_lightweight_probe_has_independent_fallback_204_targets(self) -> None:
         self.assertEqual(
