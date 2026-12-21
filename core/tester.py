@@ -430,7 +430,7 @@ class SingBoxTester:
 
                     tstart = time.monotonic()
                     try:
-                        timeout = aiohttp.ClientTimeout(total=SPEED_TIMEOUT_SEC if target_kind == "speed" else self.request_timeout)
+                        timeout = aiohttp.ClientTimeout(total=8.0 if target_kind == "speed" else self.request_timeout)
                         async with session.get(target_url, timeout=timeout) as resp:
                             if target_kind == "cn-block":
                                 if resp.status != 200:
@@ -454,33 +454,42 @@ class SingBoxTester:
                                     failed_target = f"{target_kind}:exit-country={cc}"
                                     break
                             elif target_kind == "speed":
-                                # 三段递进测速：100KB 初筛、1MB 复测、5MB 精选复测。
-                                # 后一阶段只对前一阶段达到最低吞吐门槛的节点执行；
-                                # CDN/测速端异常只记为测速缺失，不误判节点连接失败。
-                                for stage_index, (expected_bytes, stage_timeout) in enumerate(SPEED_STAGES):
-                                    if stage_index > 0 and speed_stage_rates[-1] < SPEED_STAGE_GATES_KBPS[stage_index]:
+                                # 第一段直接复用当前 100KB 请求，避免额外重复下载。
+                                expected_bytes = SPEED_STAGES[0][0]
+                                total = 0
+                                async for chunk in resp.content.iter_chunked(16384):
+                                    total += len(chunk)
+                                    if total >= expected_bytes:
                                         break
-                                    stage_url = (
-                                        "https://speed.cloudflare.com/__down"
-                                        f"?bytes={expected_bytes}"
-                                    )
-                                    stage_start = time.monotonic()
-                                    try:
-                                        stage_client_timeout = aiohttp.ClientTimeout(total=stage_timeout)
-                                        async with session.get(stage_url, timeout=stage_client_timeout) as stage_resp:
-                                            if stage_resp.status != 200:
-                                                break
-                                            total = 0
-                                            async for chunk in stage_resp.content.iter_chunked(16384):
-                                                total += len(chunk)
-                                                if total >= expected_bytes:
+                                elapsed = time.monotonic() - tstart
+                                if resp.status == 200 and total >= expected_bytes and elapsed > 0:
+                                    speed_stage_rates.append(total / 1024 / elapsed)
+                                    # 通过 100KB 初筛后复测 1MB；吞吐达标再做 5MB 精选。
+                                    for stage_index in (1, 2):
+                                        if speed_stage_rates[-1] < SPEED_STAGE_GATES_KBPS[stage_index]:
+                                            break
+                                        expected_bytes, stage_timeout = SPEED_STAGES[stage_index]
+                                        stage_url = (
+                                            "https://speed.cloudflare.com/__down"
+                                            f"?bytes={expected_bytes}"
+                                        )
+                                        stage_start = time.monotonic()
+                                        try:
+                                            stage_client_timeout = aiohttp.ClientTimeout(total=stage_timeout)
+                                            async with session.get(stage_url, timeout=stage_client_timeout) as stage_resp:
+                                                if stage_resp.status != 200:
                                                     break
-                                            elapsed = time.monotonic() - stage_start
-                                            if total < expected_bytes or elapsed <= 0:
-                                                break
-                                            speed_stage_rates.append(total / 1024 / elapsed)
-                                    except (aiohttp.ClientError, TimeoutError, OSError):
-                                        break
+                                                stage_total = 0
+                                                async for chunk in stage_resp.content.iter_chunked(16384):
+                                                    stage_total += len(chunk)
+                                                    if stage_total >= expected_bytes:
+                                                        break
+                                                stage_elapsed = time.monotonic() - stage_start
+                                                if stage_total < expected_bytes or stage_elapsed <= 0:
+                                                    break
+                                                speed_stage_rates.append(stage_total / 1024 / stage_elapsed)
+                                        except (aiohttp.ClientError, TimeoutError, OSError):
+                                            break
                         latencies.append((target_kind, (time.monotonic() - tstart) * 1000))
                     except Exception as e:
                         failed_target = f"{target_kind}:{type(e).__name__}"
