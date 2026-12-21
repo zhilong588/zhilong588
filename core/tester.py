@@ -79,6 +79,11 @@ class TestResult:
     chatgpt_ok: bool = False  # ChatGPT 可访问
 
 
+def has_required_204_probe(latencies: list[tuple[str, float]]) -> bool:
+    """至少一个独立 204 目标成功即可证明基本代理连通。"""
+    return any(kind.startswith("204-") for kind, _ in latencies)
+
+
 def build_error_detail(error: str) -> dict[str, Any]:
     """Parse tester error strings into a stable diagnostic shape."""
     if not error:
@@ -522,7 +527,7 @@ class SingBoxTester:
                         result.target_status[target_kind] = f"unavailable:{type(e).__name__}"
                         continue
 
-                if failed_target is None and not any(kind.startswith("204-") for kind, _ in latencies):
+                if failed_target is None and not has_required_204_probe(latencies):
                     failed_target = "204:all-targets-unavailable"
 
                 if failed_target is None and latencies:
