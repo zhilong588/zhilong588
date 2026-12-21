@@ -118,6 +118,20 @@ def build_output_nodes(valid: list[tuple], flag_map: dict[str, str], top_n: int)
         output_nodes.append(replace(n, tag=new_tag))
     return output_nodes
 
+def build_candidate_nodes(
+    overseas_valid: list[tuple],
+    china_map: dict[str, bool | None],
+    flag_map: dict[str, str],
+    top_n: int = 1000,
+) -> list[Node]:
+    """保留海外真测通过、但国内探针结果未知的节点供用户二次测试。"""
+    unknown = [
+        (n, lat, jit)
+        for n, lat, jit in overseas_valid
+        if china_map.get(n.fingerprint()) is None
+    ]
+    return build_output_nodes(unknown, flag_map, top_n)
+
 
 def apply_flag_prefixes(nodes: list[Node], flag_map: dict[str, str]) -> list[Node]:
     """给全量池节点名补国旗前缀（已有国旗的保持原名），供前端按地区筛选。"""
@@ -716,6 +730,7 @@ async def run(args):
     china_unreachable_count = 0
     china_unknown_count = 0
     china_cache_hits = 0
+    china_map: dict[str, bool | None] = {}
     # 国内检查完全失败时，verified 优先保留上一轮（避免把未经国内验证的节点当作 verified 发布）
     china_check_failed = False
     # 海外真测通过的完整列表：global.* 以它为准，国内检查只决定 verified.*
@@ -767,6 +782,8 @@ async def run(args):
     else:
         global_valid = overseas_valid
     global_nodes = build_output_nodes(global_valid, flag_map, args.top_n)
+    # candidate 只收录国内结果未知的海外真测通过节点；明确不可达与已 verified 节点均不重复收录。
+    candidate_nodes = build_candidate_nodes(overseas_valid, china_map, flag_map, max(1000, args.top_n))
 
     # 6) 生成输出
     print("[6/6] 生成订阅文件...")
@@ -806,6 +823,15 @@ async def run(args):
         output_guard["verified"] = {"preserved": False, "previous_count": previous_verified, "proposed_count": n_top}
         if verified_reason:
             output_guard["verified"]["reason"] = verified_reason
+
+    _candidate_count = write_outputs(
+        candidate_nodes, args.output_dir, prefix="candidate", repo_path=args.repo, branch=args.branch
+    )
+    write_chunked_outputs(candidate_nodes, args.output_dir, prefix="candidate",
+                         repo_path=args.repo, branch=args.branch, chunk_size=100, flag_map=flag_map)
+    write_protocol_outputs(candidate_nodes, args.output_dir, prefix="candidate",
+                          repo_path=args.repo, branch=args.branch, flag_map=flag_map)
+    print(f"      candidate.* 国内结果未知候选: {_candidate_count}")
 
     global_extra_from_cn_block = 0
     if args.global_output:
@@ -923,6 +949,7 @@ async def run(args):
         "probe_error_details": probe_error_top if (args.lightweight_probe and args.real_test) else [],
         "nodes_verified_output": n_top,
         "nodes_global_output": n_global,
+        "nodes_candidate_output": _candidate_count,
         "output_guard": output_guard,
         "nodes_global_extra_from_cn_block": global_extra_from_cn_block,
         "global_skip_target_kinds": ["cn-block"] if args.global_output else [],
