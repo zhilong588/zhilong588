@@ -6,7 +6,7 @@ import unittest
 
 from core.parser import Node
 from core.tester import has_required_204_probe, select_probe_targets
-from main import MAX_PRESERVED_STREAK, build_candidate_nodes, decide_output_action, is_plaintext_proxy
+from main import MAX_PRESERVED_STREAK, build_candidate_nodes, build_http_nodes, decide_output_action, is_plaintext_proxy
 
 
 class OutputGuardPolicyTests(unittest.TestCase):
@@ -69,6 +69,18 @@ class OutputGuardPolicyTests(unittest.TestCase):
         )
         self.assertTrue(has_required_204_probe([("204-google", 42.0)]))
         self.assertFalse(has_required_204_probe([("cn-block", 42.0)]))
+
+    def test_http_subscription_keeps_real_test_passes_including_plaintext(self) -> None:
+        plain_http = Node("http", "plain-http", "plain.example", 8080, {})
+        tls_http = Node("http", "tls-http", "tls.example", 443, {"tls": {"enabled": True}})
+        vless = Node("vless", "vless", "vless.example", 443, {"uuid": "test"})
+        scored = [
+            (plain_http, 20.0, 1.0, 90.0, "source", {}, None, 0.0),
+            (tls_http, 30.0, 2.0, 80.0, "source", {}, None, 0.0),
+            (vless, 10.0, 1.0, 99.0, "source", {}, None, 0.0),
+        ]
+        nodes = build_http_nodes(scored, {})
+        self.assertEqual({node.server for node in nodes}, {"plain.example", "tls.example"})
 
     def test_plaintext_http_and_socks_are_excluded_but_tls_is_kept(self) -> None:
         plain_http = Node("http", "plain-http", "example.com", 8080, {})

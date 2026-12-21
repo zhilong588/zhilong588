@@ -173,6 +173,43 @@ jobs:
             --output-dir output --prefixes "${PREFIXES[@]}" \
             --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"
 
+      - name: Validate HTTP pool output (optional, isolated)
+        continue-on-error: true
+        env:
+          MIHOMO_HOME: ${{ runner.temp }}/mihomo-home
+        run: |
+          set -euo pipefail
+          restore_http_outputs() {
+            for f in http.txt http.yaml http.json http.urls http.converter.md; do
+              if git cat-file -e "HEAD:output/$f" 2>/dev/null; then
+                git show "HEAD:output/$f" > "output/$f"
+              else
+                rm -f "output/$f"
+              fi
+            done
+            mkdir -p output/by_protocol
+            for f in output/by_protocol/http_*.txt; do
+              [ -e "$f" ] && rm -f "$f"
+            done
+            for path in $(git ls-tree -r --name-only HEAD output/by_protocol | grep '^output/by_protocol/http_[^/]*\.txt$' || true); do
+              mkdir -p "$(dirname "$path")"
+              git show "HEAD:$path" > "$path"
+            done
+          }
+          if [ ! -s output/http.urls ]; then
+            echo "::warning::HTTP pool is empty; preserving previously published HTTP subscription"
+            restore_http_outputs
+            exit 0
+          fi
+          if python tools/validate_outputs.py \
+            --output-dir output --prefixes http \
+            --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"; then
+            echo "[ok] optional HTTP pool validation passed"
+          else
+            echo "::warning::HTTP pool validation failed; restoring previously published HTTP subscription"
+            restore_http_outputs
+          fi
+
       - name: Validate all pool output (non-blocking)
         env:
           MIHOMO_HOME: ${{ runner.temp }}/mihomo-home
@@ -449,7 +486,308 @@ jobs:
           REPO="${{ github.repository }}"
           BRANCH="$DEFAULT_BRANCH"
           failed=0
-          for f in verified.txt verified.yaml verified.json verified.urls verified.converter.md global.txt global.yaml global.json global.urls global.converter.md candidate.txt candidate.yaml candidate.json candidate.urls candidate.converter.md stats.json source_audit.json health_report.json health_report.md daily_report.md source_scores.md scoring_profiles.md source_cleanup_suggestions.md source_cleanup_suggestions.json source_discovery.json trend_history.json; do
+          for f in verified.txt verified.yaml verified.json verified.urls verified.converter.md global.txt global.yaml global.json global.urls global.converter.md candidate.txt candidate.yaml candidate.json candidate.urls candidate.converter.md http.txt http.yaml http.json http.urls http.converter.md stats.json source_audit.json health_report.json health_report.md daily_report.md source_scores.md scoring_profiles.md source_cleanup_suggestions.md source_cleanup_suggestions.json source_discovery.json trend_history.json; do
+            code=$(curl -s -o /tmp/jsdelivr-purge.json -w '%{http_code}' "https://purge.jsdelivr.net/gh/${REPO}@${BRANCH}/output/${f}" || true)
+            if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
+              echo "::warning::jsDelivr purge failed for output/${f} HTTP ${code}"
+              failed=$((failed + 1))
+            else
+              echo "purged output/${f} HTTP ${code}"
+            fi
+          done
+          for f in all.txt all.yaml all.json all.urls all.converter.md; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://purge.jsdelivr.net/gh/${REPO}@data/output/${f}" || true) && echo "purged data:output/${f} HTTP ${code}" || true
+          done
+          # 分块 / 按协议 / 按地区文件按实际生成结果动态 purge（地区文件名是中文，需要 URL 编码）
+          python3 - "$REPO" "$BRANCH" <<'PY' | while read -r path; do
+          import pathlib, sys, urllib.parse
+          for d in ("chunks", "by_protocol", "by_region"):
+              for f in sorted(pathlib.Path("output", d).glob("*")):
+                  if f.is_file():
+                      print(urllib.parse.quote(f"output/{d}/{f.name}"))
+          PY
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://purge.jsdelivr.net/gh/${REPO}@${BRANCH}/${path}" || true)
+            echo "purged ${path} HTTP ${code}"
+          done
+          echo "jsDelivr purge warnings: ${failed}"
+
+      - name: Validate all pool output (non-blocking)
+        env:
+          MIHOMO_HOME: ${{ runner.temp }}/mihomo-home
+        run: |
+          set -euo pipefail
+          mkdir -p "$MIHOMO_HOME"
+          ALL_VALID_FLAG="${RUNNER_TEMP:-/tmp}/all-valid"
+          rm -f "$ALL_VALID_FLAG"
+          if python tools/validate_outputs.py \
+            --output-dir output --prefixes all \
+            --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"; then
+            touch "$ALL_VALID_FLAG"
+          else
+            echo "::warning::all pool output failed client validation; publishing verified/global/candidate only"
+          fi
+
+      - name: Build health report
+        run: |
+          python tools/source_scores_report.py --output-dir output --output output/source_scores.md
+          python tools/scoring_profiles_report.py --profiles 'config/scoring*.yaml' --output output/scoring_profiles.md
+          python tools/suggest_source_cleanup.py --output-dir output --sources config/sources.yaml --output output/source_cleanup_suggestions.md --json-output output/source_cleanup_suggestions.json
+          set +e
+          python tools/health_report.py --output-dir output --verified-prefix verified --output output/health_report.json
+          health_status=$?
+          set -e
+          if [ "$health_status" -eq 2 ]; then
+            echo "::warning::verified output is empty after repeated China probe failures; publishing the explicit empty state instead of stale nodes"
+          elif [ "$health_status" -ne 0 ]; then
+            exit "$health_status"
+          fi
+          python tools/daily_report.py --output-dir output --output output/daily_report.md
+
+      - name: Source discovery (scan other projects)
+        if: always()
+        continue-on-error: true
+        run: |
+          python tools/source_discovery.py --sources config/sources.yaml --output output/source_discovery.json --timeout 15 || true
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -f output/stats.json ]; then
+            python tools/actions_summary.py \
+              --stats output/stats.json \
+              --repo "${{ github.repository }}" \
+              --branch "$DEFAULT_BRANCH"
+          else
+            echo "# AutoNodes Run Summary" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "stats.json was not generated. Check previous steps." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit & push
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          BRANCH="$DEFAULT_BRANCH"
+          # by_region 文件名是中文：关闭路径转义，否则冲突列表里是 "output/\344..." 带引号的形式，匹配不到 output/* 导致 rebase 失败
+          git config core.quotePath false
+          # 显式 fetch 一次确保 origin/$BRANCH 是最新的, 避免 stale shallow ref
+          # （不需要 --unshallow：rebase 只需要最新 tip，普通 fetch 足够）
+          git fetch origin "$BRANCH"
+
+          # 1) 大文件发布到 data 分支：孤立单提交 + 强推，历史不增长
+          # all 未真测：校验失败时保留 data 分支上一版 all.*，不能撤下已发布的订阅
+          ALL_FILES="all.txt all.yaml all.json all.urls all.converter.md"
+          DATA_FILES="geo_cache.json node_stability.json score_details.json china_cache.json"
+          if [ -f "${RUNNER_TEMP:-/tmp}/all-valid" ]; then
+            DATA_FILES="$ALL_FILES $DATA_FILES"
+          else
+            echo "::warning::all pool output failed client validation; keeping previously published all.* from data branch"
+            # 旧快照未能确认或读到时必须中止：强推残缺树会把已发布的 all.* 直接撤下，
+            # 网页镜像、订阅链接和依赖 all.yaml 的 PR 校验都会失去输入
+            if ! REMOTE_DATA=$(git ls-remote --heads origin data); then
+              echo "::error::cannot check whether origin/data exists; refusing to publish a data branch without the previous all.* files"
+              exit 1
+            fi
+            if [ -n "$REMOTE_DATA" ]; then
+              if ! git fetch --depth 1 origin data; then
+                echo "::error::origin/data exists but fetch failed; refusing to publish a data branch without the previous all.* files"
+                exit 1
+              fi
+              PREV_ALL_DIR=$(mktemp -d)
+              for f in $ALL_FILES; do
+                if ! git cat-file -e "FETCH_HEAD:output/$f" 2>/dev/null; then
+                  continue
+                fi
+                if ! git show "FETCH_HEAD:output/$f" > "$PREV_ALL_DIR/$f"; then
+                  echo "::error::origin/data has output/$f but it cannot be read; refusing to publish a data branch without it"
+                  rm -rf "$PREV_ALL_DIR"
+                  exit 1
+                fi
+                mv "$PREV_ALL_DIR/$f" "output/$f"
+                DATA_FILES="$DATA_FILES $f"
+              done
+              rm -rf "$PREV_ALL_DIR"
+            else
+              echo "::warning::origin has no data branch yet; no previously published all.* to keep"
+            fi
+          fi
+          DATA_PATHS=""
+          for f in $DATA_FILES; do
+            [ -f "output/$f" ] && DATA_PATHS="$DATA_PATHS output/$f"
+          done
+          if [ -n "$DATA_PATHS" ]; then
+            DATA_INDEX="$(mktemp -u)"
+            GIT_INDEX_FILE="$DATA_INDEX" git add -f $DATA_PATHS
+            DATA_TREE=$(GIT_INDEX_FILE="$DATA_INDEX" git write-tree)
+            DATA_COMMIT=$(echo "data: $(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M CST')" | git commit-tree "$DATA_TREE")
+            rm -f "$DATA_INDEX"
+            git push -f origin "$DATA_COMMIT:refs/heads/data"
+          fi
+
+          # 2) 其余小文件照常提交到默认分支（订阅地址不变）
+          git rm -f output/top.* 2>/dev/null || true
+          for f in $DATA_FILES; do
+            git rm -q --cached --ignore-unmatch "output/$f"
+          done
+          git add output/ README.md config/sources.yaml 2>/dev/null || true
+          validate_sources_config() {
+            python tools/validate_config.py \
+              --sources config/sources.yaml \
+              --filter-rules config/filter_rules.yaml \
+              --scoring-rules 'config/scoring*.yaml'
+          }
+          if git diff --staged --quiet; then
+            echo "no changes"
+          else
+            # config/sources.yaml 不是本轮的产物：audit 的自动禁用会整份重写它，
+            # discover-sources.yml 同时会往末尾追加新源。撞车时只能把「本轮改了什么」
+            # 搬到上游版本上，不能拿本轮的整份文件覆盖上游。三份输入放在 .git/ 下，
+            # 工具按固定路径读（CLI 传路径会把仓库写穿），不进版本库。
+            SNAPSHOT_DIR=".git/autonodes-sources"
+            mkdir -p "$SNAPSHOT_DIR"
+            git show "HEAD:config/sources.yaml" > "$SNAPSHOT_DIR/sources.round-start.yaml"
+            cp config/sources.yaml "$SNAPSHOT_DIR/sources.round.yaml"
+            git commit -m "chore: update nodes $(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M CST')"
+            for i in 1 2 3 4 5; do
+              git fetch origin "$BRANCH"
+              # 快照与 rebase 必须指向同一个提交：再 pull 一次会在快照之后重新 fetch，
+              # 目标换成没留快照的更新提交，合并就缺了那一段新源
+              UPSTREAM_SHA=$(git rev-parse "origin/$BRANCH")
+              if ! git show "$UPSTREAM_SHA:config/sources.yaml" > "$SNAPSHOT_DIR/sources.upstream.yaml"; then
+                echo "::error::读不到 $UPSTREAM_SHA 的 config/sources.yaml，拒绝继续"
+                exit 1
+              fi
+              if git rebase --autostash "$UPSTREAM_SHA"; then
+                # 上游新增的源一条都不能丢；对不上就中止，宁可这轮不发节点
+                # 也不覆盖别人刚提交的配置
+                if ! python tools/merge_sources_on_rebase.py --check; then
+                  echo "::error::rebase 后的 config/sources.yaml 与本轮改动 + 上游版本对不上，拒绝推送"
+                  exit 1
+                fi
+                validate_sources_config
+                if git push origin HEAD:"$BRANCH"; then
+                  break
+                fi
+                echo "::warning::push 被拒绝（上游在 rebase 后又前进），重新取快照重试"
+              else
+                # rebase 冲突：output/ 和 README.md 是本轮自动生成的，以 CI 版本为准
+                # （rebase 语境下 --theirs = 正在 replay 的 CI commit，--ours = 上游）
+                CONFLICTS=$(git diff --name-only --diff-filter=U || true)
+                RESOLVED=0
+                if [ -n "$CONFLICTS" ]; then
+                  RESOLVED=1
+                  while read -r f; do
+                    case "$f" in
+                      # 本轮删除、上游修改（如迁到 data 分支的大文件）时 --theirs 取不到文件，按删除处理
+                      output/*|README.md) if git checkout --theirs -- "$f" 2>/dev/null; then git add "$f"; else git rm -q -- "$f"; fi ;;
+                      # 配置不按 CI 版本覆盖：上游版本做底，只叠本轮改动，再按合并结果重跑校验
+                      config/sources.yaml)
+                        if python tools/merge_sources_on_rebase.py --write && validate_sources_config; then
+                          git add config/sources.yaml
+                        else
+                          RESOLVED=0
+                        fi ;;
+                      *) RESOLVED=0 ;;
+                    esac
+                  done <<< "$CONFLICTS"
+                fi
+                # 还有未解决的冲突则放弃
+                REMAIN=$(git diff --name-only --diff-filter=U || true)
+                if [ "$RESOLVED" != "1" ] || [ -n "$REMAIN" ] || ! GIT_EDITOR=true git rebase --continue; then
+                  git rebase --abort 2>/dev/null || true
+                  echo "::error::rebase failed; refusing to force push automatically"
+                  exit 1
+                fi
+                # 产物冲突的这条路径里 config/sources.yaml 可能已经被 git 干净地合错了
+                # （例：本轮禁用的源刚好被上游改了 URL，两处改动不在同一行，git 不报冲突），
+                # 所以推送前要和无冲突路径过同一道门，不能只校验“配置自己冲突”的情况
+                if ! python tools/merge_sources_on_rebase.py --check; then
+                  echo "::error::rebase 后的 config/sources.yaml 与本轮改动 + 上游版本对不上，拒绝推送"
+                  exit 1
+                fi
+                validate_sources_config
+                if git push origin HEAD:"$BRANCH"; then
+                  break
+                fi
+                echo "::warning::push 被拒绝（上游在 rebase 后又前进），重新取快照重试"
+              fi
+              if [ "$i" = "5" ]; then
+                echo "::error::git push failed after 5 attempts"
+                exit 1
+              fi
+              sleep 5
+            done
+          fi
+
+      - name: Upload debug artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: autonodes-debug
+          path: |
+            output/stats.json
+            output/source_audit.json
+            output/health_report.json
+            output/health_report.md
+            output/daily_report.md
+            output/source_scores.md
+            output/scoring_profiles.md
+            output/source_cleanup_suggestions.md
+            output/source_cleanup_suggestions.json
+            output/source_discovery.json
+            output/trend_history.json
+            output/*.converter.md
+
+      - name: Notify on failure
+        if: failure()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🔴 CI Failed: ${context.runId}`,
+              body: `The node update workflow failed.\n\n[View run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})\n\nTriggered by: ${context.eventName}\nBranch: ${process.env.GITHUB_REF_NAME}`,
+              labels: ['ci-failure']
+            })
+            .catch(err => core.warning(`Failed to create issue: ${err.message}`))
+
+      - name: Close ci-failure issues on success
+        if: success()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'ci-failure'
+            });
+            for (const issue of issues.data) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: 'closed',
+                labels: [...issue.labels.map(l => l.name), 'resolved']
+              });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `✅ CI recovered. This issue is now resolved.\n\n[Latest successful run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})`
+              });
+            }
+            core.info(`Closed ${issues.data.length} ci-failure issues.`);
+
+      - name: Purge jsDelivr cache
+        run: |
+          set -euo pipefail
+          REPO="${{ github.repository }}"
+          BRANCH="$DEFAULT_BRANCH"
+          failed=0
+          for f in verified.txt verified.yaml verified.json verified.urls verified.converter.md global.txt global.yaml global.json global.urls global.converter.md candidate.txt candidate.yaml candidate.json candidate.urls candidate.converter.md http.txt http.yaml http.json http.urls http.converter.md stats.json source_audit.json health_report.json health_report.md daily_report.md source_scores.md scoring_profiles.md source_cleanup_suggestions.md source_cleanup_suggestions.json source_discovery.json trend_history.json; do
             code=$(curl -s -o /tmp/jsdelivr-purge.json -w '%{http_code}' "https://purge.jsdelivr.net/gh/${REPO}@${BRANCH}/output/${f}" || true)
             if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
               echo "::warning::jsDelivr purge failed for output/${f} HTTP ${code}"
