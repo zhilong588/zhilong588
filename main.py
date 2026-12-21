@@ -127,8 +127,8 @@ def apply_flag_prefixes(nodes: list[Node], flag_map: dict[str, str]) -> list[Nod
 
 
 def is_plaintext_proxy(node: Node) -> bool:
-    """明文 HTTP/SOCKS 代理：凭据与目标地址明文传输，且在国内极易被识别封锁。"""
-    if node.type not in ("http", "socks"):
+    """仅排除无 TLS 的 SOCKS 代理；HTTP 类型节点不因协议类型或是否启用 TLS 被预先排除。"""
+    if node.type != "socks":
         return False
     tls = (node.raw or {}).get("tls") or {}
     return not (isinstance(tls, dict) and tls.get("enabled"))
@@ -597,7 +597,7 @@ async def run(args):
         stage_durations["real_test"] = 0.0
         stage_start = time.time()
 
-    # 明文 HTTP/SOCKS 不进入 verified/global（all.* 仍保留完整池）；按唯一节点累计，
+    # 明文 SOCKS 不进入 verified/global（all.* 仍保留完整池）；按唯一节点累计，
     # 避免同一节点在真测通过集与降级 TCP 集里各计一次
     plaintext_dropped_fps: set[str] = set()
     if scored_valid:
@@ -608,7 +608,7 @@ async def run(args):
         plaintext_dropped_fps.update(n.fingerprint() for n, _, _ in valid if is_plaintext_proxy(n))
         valid = [v for v in valid if not is_plaintext_proxy(v[0])]
     if args.real_test and nodes:
-        # 剔除明文代理后重新判定通过状态：若唯一通过的是明文 HTTP/SOCKS，两个输出都按
+        # 剔除明文代理后重新判定通过状态：若唯一通过的是明文 SOCKS，两个输出都按
         # 零通过走降级保护，避免 global 的 degraded 保护被已剔除的复测结果解除。
         real_test_passed = bool(valid)
         global_real_test_passed = bool(scored_valid)
@@ -657,7 +657,7 @@ async def run(args):
     plaintext_dropped = len(plaintext_dropped_fps)
     verified_degraded = degraded_mode or verified_degraded_mode
     if plaintext_dropped:
-        print(f"      剔除明文 HTTP/SOCKS 代理: {plaintext_dropped} 个")
+        print(f"      剔除明文 SOCKS 代理: {plaintext_dropped} 个")
 
     # 真实测试失败原因统计 — 让 stats.json 自带诊断
     from core.tester import build_error_detail
