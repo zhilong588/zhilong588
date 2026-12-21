@@ -2,7 +2,7 @@ name: Update Nodes
 
 on:
   schedule:
-    - cron: '23 */6 * * *'  # 避开整点高峰，整点调度常被延迟 3~4 小时
+    - cron: '0 22,10 * * *'  # UTC 22:00/10:00 = 北京时间次日06:00/当日18:00（GitHub 可能延迟启动）
   push:
     # 只在默认分支触发：Commit & push 步骤会把产物推到默认分支，
     # 若在功能分支触发，会把未合并的分支提交一并 rebase 推上 main
