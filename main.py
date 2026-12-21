@@ -142,7 +142,7 @@ def is_plaintext_proxy(node: Node) -> bool:
 
 
 # 连续保留上一轮的上限：超过后强制写入本轮结果，避免真实缩水时永远发布旧节点
-MAX_PRESERVED_STREAK = 3
+MAX_PRESERVED_STREAK = 1
 
 
 def previous_preserved_streak(output_dir: str, prefix: str) -> int:
@@ -183,7 +183,11 @@ def decide_output_action(
     if degraded_mode:
         return ("preserve", "degraded_mode") if previous_count > 0 else ("empty", "degraded_mode")
     if china_check_failed:
-        return ("preserve", "china_check_failed") if previous_count > 0 else ("empty", "china_check_failed")
+        if previous_count <= 0:
+            return "empty", "china_check_failed"
+        if preserved_streak < MAX_PRESERVED_STREAK:
+            return "preserve", "china_check_failed"
+        return "empty", "china_check_failed_streak_exceeded"
     if previous_count > 0 and preserved_streak < MAX_PRESERVED_STREAK and should_preserve_previous_output(
         proposed_count, previous_count, min_retain_ratio
     ):
@@ -721,8 +725,22 @@ async def run(args):
         print(f"[5.5/6] 国内可达性检查（GlobalPing）: {len(valid)} 个候选...")
         try:
             from core.globalping import check_china_reachability
+            # 真测结果按总分排序容易被少数高分来源占满；大陆探针额度有限，
+            # 先按协议/来源做分散抽样，避免只检查同一批来源的节点。
+            china_check_max = max(1, int(getattr(args, "china_check_max", 200)))
+            china_probe_nodes = sample_for_real_test_weighted(
+                [n for n, _, _ in valid],
+                tcp_latency,
+                min(len(valid), china_check_max),
+                node_source_map,
+                protocol_rates,
+                source_rates,
+            )
+            valid_by_fp = {n.fingerprint(): (n, lat, jit) for n, lat, jit in valid}
+            china_candidates = [valid_by_fp[n.fingerprint()] for n in china_probe_nodes]
+            print(f"      大陆探针候选按来源/协议分散抽样: {len(china_candidates)} 个")
             china_map = await check_china_reachability(
-                valid, max_checks=getattr(args, "china_check_max", 200),
+                china_candidates, max_checks=china_check_max,
                 cache_path=os.path.join(args.output_dir, "china_cache.json"))
             china_valid = [(n, lat, jit) for n, lat, jit in valid if china_map.get(n.fingerprint()) is True]
             china_reachable_count = len(china_valid)
@@ -1014,7 +1032,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="节点评分权重配置文件；不存在时使用内置默认权重")
     p.add_argument("--max-per-server", type=int, default=0,
                    help="§2.2 同 server IP 最多保留的节点数 (0=不限, 默认; 1/2=严格, 但可能误杀 AWS/Hetzner 上不同用户的节点)")
-    p.add_argument("--min-latency", type=float, default=30.0,
+    p.add_argument("--min-latency", type=float, default=0.0,
                    help="真实测试最低延迟阈值(ms)，低于此值视为可疑；设为 0 可关闭")
     p.add_argument("--global-output", action=argparse.BooleanOptionalAction, default=True,
                    help="额外生成 global.*：严格 verified + 仅跳过 cn-block 复测通过的节点")

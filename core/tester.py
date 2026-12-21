@@ -57,7 +57,7 @@ CHATGPT_UNSUPPORTED = {"CN", "HK", "MO", "RU", "BY", "IR", "KP", "SY", "CU", "VE
 # exit-ip geo check 通过时, body 里 country 字段不能等于这个
 GEO_BLOCKED_COUNTRY = "CN"
 
-DEFAULT_MIN_LATENCY_MS = 30.0  # 低于此值视为可疑节点；可通过 CLI 设为 0 关闭
+DEFAULT_MIN_LATENCY_MS = 0.0  # 低延迟本身不是异常；需要时可通过 CLI 显式设置门槛
 
 
 @dataclass
