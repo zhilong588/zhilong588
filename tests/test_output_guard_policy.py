@@ -45,11 +45,21 @@ class OutputGuardPolicyTests(unittest.TestCase):
         self.assertFalse(has_required_204_probe([("cn-block", 42.0)]))
 
     def test_plaintext_http_and_socks_are_excluded_but_tls_is_kept(self) -> None:
-        self.assertTrue(is_plaintext_proxy(Node("http", "plain-http", "example.com", 8080, {})))
-        self.assertTrue(is_plaintext_proxy(Node("socks", "plain-socks", "example.com", 1080, {})))
-        self.assertFalse(is_plaintext_proxy(Node("http", "tls-http", "example.com", 443, {"tls": {"enabled": True}})))
-        self.assertFalse(is_plaintext_proxy(Node("socks", "tls-socks", "example.com", 443, {"tls": {"enabled": True}})))
-        self.assertFalse(is_plaintext_proxy(Node("vless", "vless", "example.com", 443, {"uuid": "test"})))
+        plain_http = Node("http", "plain-http", "example.com", 8080, {})
+        plain_socks = Node("socks", "plain-socks", "example.com", 1080, {})
+        tls_http = Node(
+            "http", "tls-http", "example.com", 443, {"tls": {"enabled": True}}
+        )
+        tls_socks = Node(
+            "socks", "tls-socks", "example.com", 443, {"tls": {"enabled": True}}
+        )
+        vless = Node("vless", "vless", "example.com", 443, {"uuid": "test"})
+
+        self.assertTrue(is_plaintext_proxy(plain_http))
+        self.assertTrue(is_plaintext_proxy(plain_socks))
+        self.assertFalse(is_plaintext_proxy(tls_http))
+        self.assertFalse(is_plaintext_proxy(tls_socks))
+        self.assertFalse(is_plaintext_proxy(vless))
 
     def test_abnormal_shrink_guard_is_bounded_to_three_preserved_runs(self) -> None:
         self.assertEqual(MAX_PRESERVED_STREAK, 3)
