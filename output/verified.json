@@ -34,17 +34,25 @@
       "outbounds": [
         "♻️ Auto",
         "其他",
-        "[136.7ms +/-4ms] 🇮🇹[openproxylist.com]",
-        "[188.3ms +/-2ms] RU"
+        "[246.3ms +/-34ms] vless-2135999792",
+        "[176.2ms +/-3ms] 🇮🇹[openproxylist.com]",
+        "[151.6ms +/-8ms] ss-213.109.147.121",
+        "[168.7ms +/-0ms] ss-91.219.23.181",
+        "[185.3ms +/-1ms] ss-46.246.98.155",
+        "[187.6ms +/-2ms] ss-45.86.229.170"
       ],
-      "default": "[136.7ms +/-4ms] 🇮🇹[openproxylist.com]"
+      "default": "[246.3ms +/-34ms] vless-2135999792"
     },
     {
       "type": "urltest",
       "tag": "♻️ Auto",
       "outbounds": [
-        "[136.7ms +/-4ms] 🇮🇹[openproxylist.com]",
-        "[188.3ms +/-2ms] RU"
+        "[246.3ms +/-34ms] vless-2135999792",
+        "[176.2ms +/-3ms] 🇮🇹[openproxylist.com]",
+        "[151.6ms +/-8ms] ss-213.109.147.121",
+        "[168.7ms +/-0ms] ss-91.219.23.181",
+        "[185.3ms +/-1ms] ss-46.246.98.155",
+        "[187.6ms +/-2ms] ss-45.86.229.170"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
@@ -53,41 +61,69 @@
       "type": "urltest",
       "tag": "其他",
       "outbounds": [
-        "[136.7ms +/-4ms] 🇮🇹[openproxylist.com]",
-        "[188.3ms +/-2ms] RU"
+        "[246.3ms +/-34ms] vless-2135999792",
+        "[176.2ms +/-3ms] 🇮🇹[openproxylist.com]",
+        "[151.6ms +/-8ms] ss-213.109.147.121",
+        "[168.7ms +/-0ms] ss-91.219.23.181",
+        "[185.3ms +/-1ms] ss-46.246.98.155",
+        "[187.6ms +/-2ms] ss-45.86.229.170"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
     },
     {
+      "uuid": "1c5c61e1-af38-4424-a445-fe0f607de15c",
+      "transport": {
+        "type": "ws",
+        "path": "/put",
+        "headers": {
+          "Host": "ds6fb3q8fg3nh.cloudfront.net"
+        }
+      },
+      "type": "vless",
+      "tag": "[246.3ms +/-34ms] vless-2135999792",
+      "server": "aisplay.ais.co.th",
+      "server_port": 80
+    },
+    {
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "type": "shadowsocks",
-      "tag": "[136.7ms +/-4ms] 🇮🇹[openproxylist.com]",
+      "tag": "[176.2ms +/-3ms] 🇮🇹[openproxylist.com]",
       "server": "202.50.253.135",
       "server_port": 2999
     },
     {
-      "uuid": "7914b0c4-dbef-437c-8034-13f45ea204ea",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "nordway.superbuba.top",
-        "insecure": false,
-        "reality": {
-          "enabled": true,
-          "public_key": "aqhW-AAQ4dYuBAb-gldLxd5s-8inorx4yWc1qVU061Q",
-          "short_id": "4fa44664f6a566d3"
-        },
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "type": "vless",
-      "tag": "[188.3ms +/-2ms] RU",
-      "server": "200.165.230.156",
-      "server_port": 443
+      "method": "chacha20-ietf-poly1305",
+      "password": "bAXUAxdMDugtgSGpm2JAzD",
+      "type": "shadowsocks",
+      "tag": "[151.6ms +/-8ms] ss-213.109.147.121",
+      "server": "213.109.147.121",
+      "server_port": 21853
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "DADe5wu9773K2MRAFuJ61C",
+      "type": "shadowsocks",
+      "tag": "[168.7ms +/-0ms] ss-91.219.23.181",
+      "server": "91.219.23.181",
+      "server_port": 34011
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "C18xZzLLidINcA02DYVMgH",
+      "type": "shadowsocks",
+      "tag": "[185.3ms +/-1ms] ss-46.246.98.155",
+      "server": "46.246.98.155",
+      "server_port": 44013
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "ObtKsL3n3IqPZqXC1G8FmR",
+      "type": "shadowsocks",
+      "tag": "[187.6ms +/-2ms] ss-45.86.229.170",
+      "server": "45.86.229.170",
+      "server_port": 56019
     },
     {
       "type": "direct",
