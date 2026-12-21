@@ -75,7 +75,7 @@ def _make_fetch_result(source, nodes):
 
 class H03VerifiedOutputGuardTests(unittest.TestCase):
     def test_china_check_failure_never_publishes_unverified_after_streak(self):
-        """4th consecutive china-check failure must still preserve previous verified."""
+        """Only one failed China-check run may retain the old verified snapshot."""
         import main as m
 
         old_nodes = [_node(f"old-{i}", i) for i in range(3)]
@@ -112,11 +112,11 @@ class H03VerifiedOutputGuardTests(unittest.TestCase):
                     asyncio.run(m.run(args))
             verified_text = (Path(d) / "verified.urls").read_text(encoding="utf-8")
             stats = json.loads((Path(d) / "stats.json").read_text(encoding="utf-8"))
-        self.assertIn("old-0", verified_text)
+        self.assertEqual(verified_text.strip(), "")
         self.assertNotIn("new-0", verified_text)
-        self.assertEqual(stats["nodes_verified_output"], 3)
-        self.assertTrue(stats["output_guard"]["verified"]["preserved"])
-        self.assertEqual(stats["output_guard"]["verified"]["reason"], "china_check_failed")
+        self.assertEqual(stats["nodes_verified_output"], 0)
+        self.assertFalse(stats["output_guard"]["verified"]["preserved"])
+        self.assertEqual(stats["output_guard"]["verified"]["reason"], "china_check_failed_streak_exceeded")
 
     def test_degraded_tcp_mode_does_not_overwrite_verified_with_tcp_nodes(self):
         import main as m
