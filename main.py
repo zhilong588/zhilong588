@@ -35,7 +35,7 @@ from core.path_safety import UnsafePathError, confine_child_file, confine_path
 from core.readme_updater import update_readme_stats
 from core.report import write_health_report
 from core.sampling import protocol_priority, sample_for_real_test_weighted
-from core.scoring import ScoreInput, ScoringConfig, calculate_score, calculate_score_breakdown, load_scoring_config
+from core.scoring import ScoreInput, ScoringConfig, calculate_score, calculate_score_breakdown, load_scoring_config, speed_confidence_for_stages
 from core.stats import (
     build_source_scores,
     derived_source_identity,
@@ -300,6 +300,7 @@ def score_test_results(
             protocol_rates=protocol_rates,
             source_rates=source_rates,
             speed_kbps=getattr(r, "speed_kbps", 0),
+            speed_confidence=speed_confidence_for_stages(len(getattr(r, "speed_stage_kbps", []))),
             fingerprint_resistance=getattr(r, "fingerprint_resistance_score", 0.0),
         )
         score = calculate_score(score_input, scoring_config)
