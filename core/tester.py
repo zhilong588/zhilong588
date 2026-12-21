@@ -457,10 +457,11 @@ class SingBoxTester:
                                 # 第一段直接复用当前 100KB 请求，避免额外重复下载。
                                 expected_bytes = SPEED_STAGES[0][0]
                                 total = 0
-                                async for chunk in resp.content.iter_chunked(16384):
-                                    total += len(chunk)
-                                    if total >= expected_bytes:
-                                        break
+                                if resp.status == 200:
+                                    async for chunk in resp.content.iter_chunked(16384):
+                                        total += len(chunk)
+                                        if total >= expected_bytes:
+                                            break
                                 elapsed = time.monotonic() - tstart
                                 if resp.status == 200 and total >= expected_bytes and elapsed > 0:
                                     speed_stage_rates.append(total / 1024 / elapsed)
@@ -492,11 +493,14 @@ class SingBoxTester:
                                             break
                         latencies.append((target_kind, (time.monotonic() - tstart) * 1000))
                     except Exception as e:
+                        if target_kind == "speed":
+                            # 测速服务异常不等于节点连接失败。
+                            continue
                         failed_target = f"{target_kind}:{type(e).__name__}"
                         break
 
                 if failed_target is None and latencies:
-                    # 取非下载目标的平均延迟（不算下载耗时）
+                    # 只用 204 目标计算延迟；百度/出口地理信息/下载服务耗时不混入 RTT。
                     latency_targets = [lat for kind, lat in latencies if kind == "204"]
                     avg_latency = sum(latency_targets) / len(latency_targets) if latency_targets else latencies[0][1]
                     jitter = max(sample_spreads) if sample_spreads else 0.0
