@@ -7,8 +7,8 @@ weights:
   tcp: 10
   speed: 15
   fingerprint_resistance: 5
-  protocol_history: 22
-  source_history: 27
+  protocol_history: 20
+  source_history: 19
 
 thresholds:
   excellent_latency_ms: 150
