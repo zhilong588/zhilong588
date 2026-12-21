@@ -608,7 +608,7 @@ async def run(args):
         plaintext_dropped_fps.update(n.fingerprint() for n, _, _ in valid if is_plaintext_proxy(n))
         valid = [v for v in valid if not is_plaintext_proxy(v[0])]
     if args.real_test and nodes:
-        # 剔除明文代理后重新判定通过状态：若唯一通过的是明文 SOCKS，两个输出都按
+        # 剔除明文 SOCKS 代理后重新判定通过状态：若唯一通过的是明文 SOCKS，两个输出都按
         # 零通过走降级保护，避免 global 的 degraded 保护被已剔除的复测结果解除。
         real_test_passed = bool(valid)
         global_real_test_passed = bool(scored_valid)
