@@ -1,37 +1,7 @@
 {
-  "updated_at": "2026-12-21 02:50:13",
+  "updated_at": "2026-12-21 03:55:55",
   "keep": 30,
   "runs": [
-    {
-      "timestamp": "2026-12-10 03:26:08",
-      "duration_sec": 311.2,
-      "nodes_raw": 79509,
-      "nodes_dedup": 28777,
-      "nodes_tcp_ok": 3000,
-      "nodes_real_ok": 589,
-      "nodes_verified_output": 47,
-      "nodes_global_output": 300,
-      "nodes_global_extra_from_cn_block": 4,
-      "real_test_errors": {
-        "cn-block": 6,
-        "speed": 52,
-        "geo": 4,
-        "test_one_timeout": 62,
-        "204": 4
-      },
-      "output_guard": {
-        "verified": {
-          "preserved": false,
-          "previous_count": 60,
-          "proposed_count": 47
-        },
-        "global": {
-          "preserved": false,
-          "previous_count": 300,
-          "proposed_count": 300
-        }
-      }
-    },
     {
       "timestamp": "2026-12-10 23:12:25",
       "duration_sec": 321.4,
@@ -893,7 +863,46 @@
           "proposed_count": 300
         }
       }
+    },
+    {
+      "timestamp": "2026-12-21 03:55:55",
+      "duration_sec": 321.6,
+      "nodes_raw": 84294,
+      "nodes_dedup": 29553,
+      "nodes_tcp_ok": 3000,
+      "nodes_real_ok": 1445,
+      "nodes_verified_output": 75,
+      "nodes_global_output": 300,
+      "nodes_global_extra_from_cn_block": 0,
+      "real_test_errors": {
+        "latency-too-low": 161,
+        "204": 2,
+        "test_one_timeout": 82
+      },
+      "output_guard": {
+        "verified": {
+          "preserved": true,
+          "preserved_streak": 1,
+          "reason": "china_check_failed",
+          "previous_count": 75,
+          "proposed_count": 300,
+          "min_retain_ratio": 0.5
+        },
+        "global": {
+          "preserved": false,
+          "previous_count": 300,
+          "proposed_count": 300
+        }
+      }
     }
   ],
-  "alerts": []
+  "alerts": [
+    {
+      "type": "output_guard_preserved",
+      "message": "output shrink guard preserved previous files",
+      "prefixes": [
+        "verified"
+      ]
+    }
+  ]
 }

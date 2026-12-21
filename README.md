@@ -62,38 +62,38 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 
 | 指标 | 数值 |
 | --- | --- |
-| 更新时间 | 2026-12-21 10:50（北京时间） |
+| 更新时间 | 2026-12-21 11:55（北京时间） |
 | 订阅源（可用/总数） | 88/89 |
-| 原始节点 → 去重后 | 84439 → 29553 |
-| 送入测试 → 探活通过 → 真测通过 | 3000 → 1824 → 1726 |
-| 国内可达 / 不可达 / 未知 | 75 / 577 / 1057 |
-| 国内检查缓存命中 | 472 |
+| 原始节点 → 去重后 | 84294 → 29553 |
+| 送入测试 → 探活通过 → 真测通过 | 3000 → 1690 → 1445 |
+| 国内可达 / 不可达 / 未知 | 0 / 76 / 1369 |
+| 国内检查缓存命中 | 0 |
 | **verified 输出** | 75 |
 | **global 输出** | 300 |
 | all 全量池 | 29553 |
-| 本轮耗时 | 336.5 秒 |
+| 本轮耗时 | 321.6 秒 |
 
-> 输出保护：无。完整报告见 `output/health_report.md`、`output/stats.json`。
+> 输出保护：verified。完整报告见 `output/health_report.md`、`output/stats.json`。
 
 ### Top 节点评分
 
 | 评分 | 协议 | 延迟(ms) | 来源 |
 | --- | --- | --- | --- |
-| 102.55 | vless | 188.1 | Au1rxx-base64 |
-| 102.06 | vless | 211.4 | Au1rxx-base64 |
-| 102.05 | vless | 207.8 | Au1rxx-base64 |
-| 101.67 | vless | 227.7 | Au1rxx-base64 |
-| 101.65 | vless | 225.7 | Au1rxx-base64 |
+| 100.0 | vless | 30.9 | Au1rxx-base64 |
+| 100.0 | shadowsocks | 30.9 | Au1rxx-base64 |
+| 100.0 | vless | 30.9 | Au1rxx-base64 |
+| 100.0 | vless | 31.2 | Au1rxx-base64 |
+| 100.0 | vless | 32.6 | Au1rxx-base64 |
 
 ### Top 来源质量
 
 | 来源 | 评分 | 测试数 | 建议 |
 | --- | --- | --- | --- |
-| Au1rxx-base64 | 1.0 | 491 | prefer |
-| Surfboard-tg-mixed | 1.0 | 560 | prefer |
-| mheidari-all | 1.0 | 770 | prefer |
-| xiaoji235-airport-v2ray-all | 0.287 | 2 | observe |
-| ermaozi-get_subscribe | 0.272 | 1 | observe |
+| Surfboard-tg-mixed | 1.0 | 557 | prefer |
+| mheidari-all | 0.975 | 643 | prefer |
+| Au1rxx-base64 | 0.774 | 485 | prefer |
+| xiaoji235-airport-v2ray-all | 0.259 | 3 | observe |
+| 10ium-ScrapeCategorize-Vless | 0.255 | 0 | observe |
 
 <!-- AUTONODES_STATS_END -->
 

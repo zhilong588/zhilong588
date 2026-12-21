@@ -6,19 +6,19 @@
 
 | 模板 | latency | jitter | tcp | speed | fingerprint_resistance | protocol_history | source_history | 总和 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| scoring.low_latency.yaml | 45 | 15 | 10 | 15 | 5 | 5 | 5 | 100 |
-| scoring.source_quality.yaml | 18 | 13 | 10 | 5 | 5 | 22 | 27 | 100 |
-| scoring.stability.yaml | 18 | 22 | 10 | 5 | 5 | 18 | 22 | 100 |
-| scoring.yaml | 25 | 15 | 10 | 10 | 5 | 15 | 20 | 100 |
+| scoring.low_latency.yaml | 35 | 15 | 10 | 25 | 5 | 5 | 5 | 100 |
+| scoring.source_quality.yaml | 18 | 13 | 10 | 15 | 5 | 20 | 19 | 100 |
+| scoring.stability.yaml | 18 | 22 | 10 | 15 | 5 | 15 | 15 | 100 |
+| scoring.yaml | 20 | 15 | 10 | 25 | 5 | 10 | 15 | 100 |
 
 ## 阈值
 
 | 模板 | excellent_latency_ms | bad_latency_ms | bad_jitter_ms | excellent_tcp_latency_ms | bad_tcp_latency_ms | excellent_speed_kbps | bad_speed_kbps |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| scoring.low_latency.yaml | 100 | 1000 | 400 | 100 | 1000 | 500 | 10 |
-| scoring.source_quality.yaml | 150 | 1400 | 400 | 100 | 1000 | 500 | 10 |
-| scoring.stability.yaml | 150 | 1500 | 300 | 100 | 1000 | 500 | 10 |
-| scoring.yaml | 120 | 1200 | 400 | 100 | 1000 | 500 | 10 |
+| scoring.low_latency.yaml | 100 | 1000 | 400 | 100 | 1000 | 10240 | 128 |
+| scoring.source_quality.yaml | 150 | 1400 | 400 | 100 | 1000 | 10240 | 128 |
+| scoring.stability.yaml | 150 | 1500 | 300 | 100 | 1000 | 10240 | 128 |
+| scoring.yaml | 120 | 1200 | 400 | 100 | 1000 | 10240 | 128 |
 
 ## 默认值
 

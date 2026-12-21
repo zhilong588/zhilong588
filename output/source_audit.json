@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21 02:44:02",
-  "generated_at_utc": "2026-12-21 02:44:02",
+  "generated_at": "2026-12-21 03:49:45",
+  "generated_at_utc": "2026-12-21 03:49:45",
   "sources_total": 89,
   "healthy": 88,
   "broken": 1,
@@ -11,10 +11,10 @@
       "dynamic": false,
       "ok": true,
       "nodes": 0,
-      "bytes": 140261,
-      "duration": 1.63,
+      "bytes": 140262,
+      "duration": 3.64,
       "error": "",
-      "consecutive_dead": 2
+      "consecutive_dead": 3
     }
   ],
   "disabled_count": 0,
@@ -26,7 +26,7 @@
       "ok": true,
       "nodes": 16444,
       "bytes": 5941920,
-      "duration": 4.7,
+      "duration": 3.12,
       "error": "",
       "consecutive_dead": 0
     },
@@ -35,9 +35,9 @@
       "name": "SoliSpirit-all",
       "dynamic": false,
       "ok": true,
-      "nodes": 14156,
-      "bytes": 5234617,
-      "duration": 4.2,
+      "nodes": 13966,
+      "bytes": 5168354,
+      "duration": 3.88,
       "error": "",
       "consecutive_dead": 0
     },
@@ -48,7 +48,7 @@
       "ok": true,
       "nodes": 8359,
       "bytes": 2872849,
-      "duration": 3.9,
+      "duration": 4.14,
       "error": "",
       "consecutive_dead": 0
     },
@@ -59,7 +59,7 @@
       "ok": true,
       "nodes": 6732,
       "bytes": 15597144,
-      "duration": 3.28,
+      "duration": 1.48,
       "error": "",
       "consecutive_dead": 0
     },
@@ -70,7 +70,7 @@
       "ok": true,
       "nodes": 5100,
       "bytes": 1411959,
-      "duration": 2.82,
+      "duration": 3.27,
       "error": "",
       "consecutive_dead": 0
     },
@@ -81,7 +81,7 @@
       "ok": true,
       "nodes": 4896,
       "bytes": 1814949,
-      "duration": 3.18,
+      "duration": 3.67,
       "error": "",
       "consecutive_dead": 0
     },
@@ -92,7 +92,7 @@
       "ok": true,
       "nodes": 4849,
       "bytes": 1369009,
-      "duration": 3.02,
+      "duration": 3.39,
       "error": "",
       "consecutive_dead": 0
     },
@@ -103,7 +103,7 @@
       "ok": true,
       "nodes": 4582,
       "bytes": 1139394,
-      "duration": 0.49,
+      "duration": 3.17,
       "error": "",
       "consecutive_dead": 0
     },
@@ -114,7 +114,7 @@
       "ok": true,
       "nodes": 3996,
       "bytes": 1256595,
-      "duration": 2.87,
+      "duration": 3.57,
       "error": "",
       "consecutive_dead": 0
     },
@@ -124,8 +124,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 1992,
-      "bytes": 622148,
-      "duration": 0.09,
+      "bytes": 624536,
+      "duration": 0.94,
       "error": "",
       "consecutive_dead": 0
     },
@@ -135,8 +135,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 1992,
-      "bytes": 732522,
-      "duration": 2.19,
+      "bytes": 727603,
+      "duration": 2.81,
       "error": "",
       "consecutive_dead": 0
     },
@@ -147,7 +147,7 @@
       "ok": true,
       "nodes": 1757,
       "bytes": 641364,
-      "duration": 2.67,
+      "duration": 3.44,
       "error": "",
       "consecutive_dead": 0
     },
@@ -158,7 +158,7 @@
       "ok": true,
       "nodes": 1127,
       "bytes": 133758,
-      "duration": 2.61,
+      "duration": 0.69,
       "error": "",
       "consecutive_dead": 0
     },
@@ -169,7 +169,7 @@
       "ok": true,
       "nodes": 839,
       "bytes": 249969,
-      "duration": 2.56,
+      "duration": 1.87,
       "error": "",
       "consecutive_dead": 0
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "nodes": 719,
       "bytes": 199246,
-      "duration": 0.42,
+      "duration": 0.34,
       "error": "",
       "consecutive_dead": 0
     },
@@ -191,7 +191,7 @@
       "ok": true,
       "nodes": 719,
       "bytes": 214977,
-      "duration": 0.1,
+      "duration": 0.35,
       "error": "",
       "consecutive_dead": 0
     },
@@ -200,9 +200,9 @@
       "name": "chromego_merge",
       "dynamic": false,
       "ok": true,
-      "nodes": 518,
-      "bytes": 123629,
-      "duration": 0.66,
+      "nodes": 575,
+      "bytes": 139819,
+      "duration": 0.9,
       "error": "",
       "consecutive_dead": 0
     },
@@ -213,7 +213,7 @@
       "ok": true,
       "nodes": 505,
       "bytes": 99884,
-      "duration": 0.43,
+      "duration": 0.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -224,7 +224,7 @@
       "ok": true,
       "nodes": 487,
       "bytes": 53937,
-      "duration": 0.44,
+      "duration": 0.64,
       "error": "",
       "consecutive_dead": 0
     },
@@ -235,7 +235,7 @@
       "ok": true,
       "nodes": 472,
       "bytes": 81641,
-      "duration": 3.65,
+      "duration": 1.82,
       "error": "",
       "consecutive_dead": 0
     },
@@ -246,7 +246,7 @@
       "ok": true,
       "nodes": 433,
       "bytes": 709772,
-      "duration": 1.18,
+      "duration": 1.36,
       "error": "",
       "consecutive_dead": 0
     },
@@ -255,9 +255,9 @@
       "name": "SoliSpirit-all_configs",
       "dynamic": false,
       "ok": true,
-      "nodes": 341,
-      "bytes": 84093,
-      "duration": 0.06,
+      "nodes": 338,
+      "bytes": 83666,
+      "duration": 0.31,
       "error": "",
       "consecutive_dead": 0
     },
@@ -268,7 +268,7 @@
       "ok": true,
       "nodes": 279,
       "bytes": 477971,
-      "duration": 0.42,
+      "duration": 0.36,
       "error": "",
       "consecutive_dead": 0
     },
@@ -278,8 +278,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 217,
-      "bytes": 138811,
-      "duration": 3.58,
+      "bytes": 138813,
+      "duration": 3.83,
       "error": "",
       "consecutive_dead": 0
     },
@@ -290,7 +290,7 @@
       "ok": true,
       "nodes": 201,
       "bytes": 89828,
-      "duration": 2.22,
+      "duration": 0.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -301,7 +301,7 @@
       "ok": true,
       "nodes": 200,
       "bytes": 248505,
-      "duration": 2.41,
+      "duration": 0.65,
       "error": "",
       "consecutive_dead": 0
     },
@@ -312,7 +312,7 @@
       "ok": true,
       "nodes": 200,
       "bytes": 87956,
-      "duration": 2.23,
+      "duration": 0.62,
       "error": "",
       "consecutive_dead": 0
     },
@@ -322,8 +322,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 200,
-      "bytes": 186273,
-      "duration": 0.51,
+      "bytes": 186275,
+      "duration": 0.56,
       "error": "",
       "consecutive_dead": 0
     },
@@ -332,9 +332,9 @@
       "name": "tg-Farah_VPN",
       "dynamic": false,
       "ok": true,
-      "nodes": 194,
-      "bytes": 163919,
-      "duration": 2.06,
+      "nodes": 193,
+      "bytes": 164099,
+      "duration": 1.12,
       "error": "",
       "consecutive_dead": 0
     },
@@ -344,8 +344,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 160,
-      "bytes": 192142,
-      "duration": 1.7,
+      "bytes": 192139,
+      "duration": 3.84,
       "error": "",
       "consecutive_dead": 0
     },
@@ -355,8 +355,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 150,
-      "bytes": 32615,
-      "duration": 2.67,
+      "bytes": 32618,
+      "duration": 0.05,
       "error": "",
       "consecutive_dead": 0
     },
@@ -365,9 +365,9 @@
       "name": "tg-LonUp_M",
       "dynamic": false,
       "ok": true,
-      "nodes": 147,
-      "bytes": 156064,
-      "duration": 4.05,
+      "nodes": 145,
+      "bytes": 157111,
+      "duration": 3.66,
       "error": "",
       "consecutive_dead": 0
     },
@@ -377,8 +377,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 138,
-      "bytes": 201585,
-      "duration": 1.62,
+      "bytes": 201586,
+      "duration": 3.74,
       "error": "",
       "consecutive_dead": 0
     },
@@ -389,7 +389,7 @@
       "ok": true,
       "nodes": 133,
       "bytes": 155352,
-      "duration": 1.69,
+      "duration": 3.71,
       "error": "",
       "consecutive_dead": 0
     },
@@ -399,8 +399,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 113,
-      "bytes": 98686,
-      "duration": 1.6,
+      "bytes": 98689,
+      "duration": 3.81,
       "error": "",
       "consecutive_dead": 0
     },
@@ -410,8 +410,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 93,
-      "bytes": 205685,
-      "duration": 1.64,
+      "bytes": 205684,
+      "duration": 3.78,
       "error": "",
       "consecutive_dead": 0
     },
@@ -421,8 +421,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 68,
-      "bytes": 154550,
-      "duration": 1.62,
+      "bytes": 154551,
+      "duration": 3.82,
       "error": "",
       "consecutive_dead": 0
     },
@@ -432,8 +432,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 66,
-      "bytes": 151306,
-      "duration": 2.06,
+      "bytes": 151373,
+      "duration": 1.79,
       "error": "",
       "consecutive_dead": 0
     },
@@ -443,8 +443,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 59,
-      "bytes": 177178,
-      "duration": 0.49,
+      "bytes": 177179,
+      "duration": 0.5,
       "error": "",
       "consecutive_dead": 0
     },
@@ -455,18 +455,7 @@
       "ok": true,
       "nodes": 52,
       "bytes": 118052,
-      "duration": 1.66,
-      "error": "",
-      "consecutive_dead": 0
-    },
-    {
-      "url": "https://t.me/s/OutlineReleasedKey",
-      "name": "tg-OutlineReleasedKey",
-      "dynamic": false,
-      "ok": true,
-      "nodes": 47,
-      "bytes": 118944,
-      "duration": 1.69,
+      "duration": 3.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -476,8 +465,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 44,
-      "bytes": 149662,
-      "duration": 3.55,
+      "bytes": 149663,
+      "duration": 3.63,
       "error": "",
       "consecutive_dead": 0
     },
@@ -488,7 +477,18 @@
       "ok": true,
       "nodes": 42,
       "bytes": 158514,
-      "duration": 1.67,
+      "duration": 3.77,
+      "error": "",
+      "consecutive_dead": 0
+    },
+    {
+      "url": "https://t.me/s/OutlineReleasedKey",
+      "name": "tg-OutlineReleasedKey",
+      "dynamic": false,
+      "ok": true,
+      "nodes": 41,
+      "bytes": 118269,
+      "duration": 1.09,
       "error": "",
       "consecutive_dead": 0
     },
@@ -499,7 +499,7 @@
       "ok": true,
       "nodes": 39,
       "bytes": 125060,
-      "duration": 0.51,
+      "duration": 0.48,
       "error": "",
       "consecutive_dead": 0
     },
@@ -510,7 +510,7 @@
       "ok": true,
       "nodes": 34,
       "bytes": 119049,
-      "duration": 4.05,
+      "duration": 3.62,
       "error": "",
       "consecutive_dead": 0
     },
@@ -520,8 +520,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 33,
-      "bytes": 179351,
-      "duration": 1.65,
+      "bytes": 179349,
+      "duration": 3.75,
       "error": "",
       "consecutive_dead": 0
     },
@@ -531,8 +531,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 33,
-      "bytes": 108155,
-      "duration": 0.45,
+      "bytes": 108154,
+      "duration": 0.23,
       "error": "",
       "consecutive_dead": 0
     },
@@ -543,7 +543,7 @@
       "ok": true,
       "nodes": 28,
       "bytes": 8701,
-      "duration": 0.05,
+      "duration": 0.39,
       "error": "",
       "consecutive_dead": 0
     },
@@ -554,7 +554,7 @@
       "ok": true,
       "nodes": 28,
       "bytes": 199993,
-      "duration": 2.54,
+      "duration": 0.48,
       "error": "",
       "consecutive_dead": 0
     },
@@ -565,7 +565,7 @@
       "ok": true,
       "nodes": 27,
       "bytes": 25010,
-      "duration": 2.21,
+      "duration": 0.67,
       "error": "",
       "consecutive_dead": 0
     },
@@ -576,7 +576,7 @@
       "ok": true,
       "nodes": 21,
       "bytes": 82451,
-      "duration": 1.61,
+      "duration": 1.78,
       "error": "",
       "consecutive_dead": 0
     },
@@ -586,8 +586,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 20,
-      "bytes": 8260,
-      "duration": 0.42,
+      "bytes": 8000,
+      "duration": 0.06,
       "error": "",
       "consecutive_dead": 0
     },
@@ -598,7 +598,7 @@
       "ok": true,
       "nodes": 20,
       "bytes": 218750,
-      "duration": 1.67,
+      "duration": 3.3,
       "error": "",
       "consecutive_dead": 0
     },
@@ -608,8 +608,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 20,
-      "bytes": 133898,
-      "duration": 2.42,
+      "bytes": 133901,
+      "duration": 1.41,
       "error": "",
       "consecutive_dead": 0
     },
@@ -619,8 +619,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 20,
-      "bytes": 129757,
-      "duration": 0.47,
+      "bytes": 129760,
+      "duration": 0.61,
       "error": "",
       "consecutive_dead": 0
     },
@@ -630,8 +630,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 19,
-      "bytes": 119376,
-      "duration": 2.21,
+      "bytes": 119379,
+      "duration": 1.25,
       "error": "",
       "consecutive_dead": 0
     },
@@ -641,8 +641,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 18,
-      "bytes": 100569,
-      "duration": 1.58,
+      "bytes": 100568,
+      "duration": 1.75,
       "error": "",
       "consecutive_dead": 0
     },
@@ -653,7 +653,7 @@
       "ok": true,
       "nodes": 18,
       "bytes": 91158,
-      "duration": 1.49,
+      "duration": 0.88,
       "error": "",
       "consecutive_dead": 0
     },
@@ -663,8 +663,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 18,
-      "bytes": 118503,
-      "duration": 0.45,
+      "bytes": 118506,
+      "duration": 0.85,
       "error": "",
       "consecutive_dead": 0
     },
@@ -674,8 +674,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 17,
-      "bytes": 136548,
-      "duration": 1.54,
+      "bytes": 136546,
+      "duration": 1.29,
       "error": "",
       "consecutive_dead": 0
     },
@@ -685,8 +685,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 16,
-      "bytes": 89594,
-      "duration": 1.72,
+      "bytes": 89595,
+      "duration": 0.95,
       "error": "",
       "consecutive_dead": 0
     },
@@ -697,18 +697,7 @@
       "ok": true,
       "nodes": 14,
       "bytes": 6708,
-      "duration": 0.66,
-      "error": "",
-      "consecutive_dead": 0
-    },
-    {
-      "url": "https://t.me/s/v2ray_free_conf",
-      "name": "tg-v2ray_free_conf",
-      "dynamic": false,
-      "ok": true,
-      "nodes": 14,
-      "bytes": 100761,
-      "duration": 2.04,
+      "duration": 0.08,
       "error": "",
       "consecutive_dead": 0
     },
@@ -719,7 +708,7 @@
       "ok": true,
       "nodes": 14,
       "bytes": 114236,
-      "duration": 1.32,
+      "duration": 0.51,
       "error": "",
       "consecutive_dead": 0
     },
@@ -729,8 +718,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 14,
-      "bytes": 155153,
-      "duration": 0.52,
+      "bytes": 155155,
+      "duration": 0.55,
       "error": "",
       "consecutive_dead": 0
     },
@@ -741,7 +730,7 @@
       "ok": true,
       "nodes": 14,
       "bytes": 111856,
-      "duration": 0.47,
+      "duration": 0.51,
       "error": "",
       "consecutive_dead": 0
     },
@@ -751,8 +740,19 @@
       "dynamic": false,
       "ok": true,
       "nodes": 14,
-      "bytes": 115759,
-      "duration": 0.46,
+      "bytes": 115758,
+      "duration": 0.23,
+      "error": "",
+      "consecutive_dead": 0
+    },
+    {
+      "url": "https://t.me/s/v2ray_free_conf",
+      "name": "tg-v2ray_free_conf",
+      "dynamic": false,
+      "ok": true,
+      "nodes": 13,
+      "bytes": 100928,
+      "duration": 1.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -763,7 +763,7 @@
       "ok": true,
       "nodes": 11,
       "bytes": 127971,
-      "duration": 1.66,
+      "duration": 3.3,
       "error": "",
       "consecutive_dead": 0
     },
@@ -773,8 +773,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 10,
-      "bytes": 129932,
-      "duration": 0.47,
+      "bytes": 136017,
+      "duration": 0.51,
       "error": "",
       "consecutive_dead": 0
     },
@@ -784,8 +784,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 9,
-      "bytes": 105276,
-      "duration": 1.56,
+      "bytes": 105274,
+      "duration": 0.42,
       "error": "",
       "consecutive_dead": 0
     },
@@ -796,7 +796,7 @@
       "ok": true,
       "nodes": 8,
       "bytes": 117942,
-      "duration": 3.78,
+      "duration": 3.65,
       "error": "",
       "consecutive_dead": 0
     },
@@ -806,8 +806,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 170520,
-      "duration": 0.49,
+      "bytes": 170521,
+      "duration": 0.51,
       "error": "",
       "consecutive_dead": 0
     },
@@ -817,8 +817,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 115022,
-      "duration": 0.46,
+      "bytes": 115024,
+      "duration": 0.52,
       "error": "",
       "consecutive_dead": 0
     },
@@ -828,8 +828,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 105952,
-      "duration": 0.48,
+      "bytes": 105954,
+      "duration": 0.49,
       "error": "",
       "consecutive_dead": 0
     },
@@ -840,7 +840,7 @@
       "ok": true,
       "nodes": 6,
       "bytes": 136842,
-      "duration": 0.5,
+      "duration": 0.49,
       "error": "",
       "consecutive_dead": 0
     },
@@ -851,7 +851,7 @@
       "ok": true,
       "nodes": 5,
       "bytes": 2260,
-      "duration": 2.22,
+      "duration": 0.9,
       "error": "",
       "consecutive_dead": 0
     },
@@ -862,7 +862,7 @@
       "ok": true,
       "nodes": 5,
       "bytes": 1156,
-      "duration": 2.67,
+      "duration": 0.69,
       "error": "",
       "consecutive_dead": 0
     },
@@ -872,8 +872,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 5,
-      "bytes": 119578,
-      "duration": 0.48,
+      "bytes": 119576,
+      "duration": 0.47,
       "error": "",
       "consecutive_dead": 0
     },
@@ -883,8 +883,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 5,
-      "bytes": 67478,
-      "duration": 0.48,
+      "bytes": 67477,
+      "duration": 0.45,
       "error": "",
       "consecutive_dead": 0
     },
@@ -894,8 +894,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 4,
-      "bytes": 109310,
-      "duration": 0.45,
+      "bytes": 109313,
+      "duration": 0.44,
       "error": "",
       "consecutive_dead": 0
     },
@@ -905,8 +905,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 4,
-      "bytes": 114190,
-      "duration": 0.46,
+      "bytes": 114192,
+      "duration": 0.41,
       "error": "",
       "consecutive_dead": 0
     },
@@ -917,7 +917,7 @@
       "ok": true,
       "nodes": 3,
       "bytes": 744,
-      "duration": 2.22,
+      "duration": 0.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -927,8 +927,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 2,
-      "bytes": 111464,
-      "duration": 0.44,
+      "bytes": 111462,
+      "duration": 0.45,
       "error": "",
       "consecutive_dead": 0
     },
@@ -938,7 +938,7 @@
       "dynamic": false,
       "ok": true,
       "nodes": 2,
-      "bytes": 99213,
+      "bytes": 99216,
       "duration": 0.44,
       "error": "",
       "consecutive_dead": 0
@@ -949,8 +949,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 2,
-      "bytes": 46434,
-      "duration": 0.43,
+      "bytes": 46436,
+      "duration": 0.41,
       "error": "",
       "consecutive_dead": 0
     },
@@ -961,7 +961,7 @@
       "ok": true,
       "nodes": 1,
       "bytes": 336,
-      "duration": 2.22,
+      "duration": 0.69,
       "error": "",
       "consecutive_dead": 0
     },
@@ -972,7 +972,7 @@
       "ok": true,
       "nodes": 1,
       "bytes": 445,
-      "duration": 2.61,
+      "duration": 0.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -982,8 +982,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 1,
-      "bytes": 97060,
-      "duration": 0.45,
+      "bytes": 97061,
+      "duration": 0.42,
       "error": "",
       "consecutive_dead": 0
     },
@@ -993,10 +993,10 @@
       "dynamic": false,
       "ok": true,
       "nodes": 0,
-      "bytes": 140261,
-      "duration": 1.63,
+      "bytes": 140262,
+      "duration": 3.64,
       "error": "",
-      "consecutive_dead": 2
+      "consecutive_dead": 3
     }
   ]
 }
