@@ -188,12 +188,27 @@ jobs:
               fi
             done
             mkdir -p output/by_protocol
-            find output/by_protocol -maxdepth 1 -type f -name 'http_*.txt' -delete
-            while IFS= read -r path; do
-              [ -n "$path" ] || continue
+            for f in output/by_protocol/http_*.txt; do
+              [ -e "$f" ] && rm -f "$f"
+            done
+            for path in $(git ls-tree -r --name-only HEAD output/by_protocol | grep '^output/by_protocol/http_[^/]*\.txt$' || true); do
               mkdir -p "$(dirname "$path")"
               git show "HEAD:$path" > "$path"
-            done < <(git ls-tree -r --name-only HEAD output/by_protocol | grep -E '^output/by_protocol/http_[^/]+\.txt
+            done
+          }
+          if [ ! -s output/http.urls ]; then
+            echo "::warning::HTTP pool is empty; preserving previously published HTTP subscription"
+            restore_http_outputs
+            exit 0
+          fi
+          if python tools/validate_outputs.py \
+            --output-dir output --prefixes http \
+            --sing-box ./sing-box --mihomo ./mihomo --mihomo-home "$MIHOMO_HOME"; then
+            echo "[ok] optional HTTP pool validation passed"
+          else
+            echo "::warning::HTTP pool validation failed; restoring previously published HTTP subscription"
+            restore_http_outputs
+          fi
 
       - name: Validate all pool output (non-blocking)
         env:
