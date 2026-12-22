@@ -3,28 +3,21 @@ allow-lan: false
 mode: rule
 x-insecure-explicit: true
 proxies:
-- name: '[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)'
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  port: 1443
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
-  tls: true
-- name: '[160.1ms +/-2ms] 🔸71@oneclickvpnkeys'
-  server: fr012.freeconnect.link
-  port: 9251
-  type: http
-  username: freeuser1
-  password: freeuser1
-  tls: true
-- name: '[160.7ms +/-2ms] 🔸42@oneclickvpnkeys'
+- name: '[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys'
   server: fr007.freeconnect.link
   port: 9251
   type: http
   username: freeuser1
   password: freeuser1
   tls: true
-- name: '[149.3ms +/-10ms] 🔸39@oneclickvpnkeys'
+- name: '[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys'
+  server: fr012.freeconnect.link
+  port: 9251
+  type: http
+  username: freeuser1
+  password: freeuser1
+  tls: true
+- name: '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
   server: nl228.freeconnect.link
   port: 9251
   type: http
@@ -37,26 +30,23 @@ proxy-groups:
   proxies:
   - ♻️ Auto
   - 其他
-  - '[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)'
-  - '[160.1ms +/-2ms] 🔸71@oneclickvpnkeys'
-  - '[160.7ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[149.3ms +/-10ms] 🔸39@oneclickvpnkeys'
+  - '[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys'
+  - '[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys'
+  - '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
 - name: ♻️ Auto
   type: url-test
   proxies:
-  - '[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)'
-  - '[160.1ms +/-2ms] 🔸71@oneclickvpnkeys'
-  - '[160.7ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[149.3ms +/-10ms] 🔸39@oneclickvpnkeys'
+  - '[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys'
+  - '[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys'
+  - '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
   url: https://www.gstatic.com/generate_204
   interval: 600
 - name: 其他
   type: url-test
   proxies:
-  - '[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)'
-  - '[160.1ms +/-2ms] 🔸71@oneclickvpnkeys'
-  - '[160.7ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[149.3ms +/-10ms] 🔸39@oneclickvpnkeys'
+  - '[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys'
+  - '[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys'
+  - '[102.7ms +/-8ms] 🔸39@oneclickvpnkeys'
   url: https://www.gstatic.com/generate_204
   interval: 600
 dns:

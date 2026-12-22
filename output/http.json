@@ -34,21 +34,19 @@
       "outbounds": [
         "♻️ Auto",
         "其他",
-        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
-        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
-        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
-        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
+        "[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys",
+        "[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys",
+        "[102.7ms +/-8ms] 🔸39@oneclickvpnkeys"
       ],
-      "default": "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)"
+      "default": "[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys"
     },
     {
       "type": "urltest",
       "tag": "♻️ Auto",
       "outbounds": [
-        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
-        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
-        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
-        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
+        "[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys",
+        "[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys",
+        "[102.7ms +/-8ms] 🔸39@oneclickvpnkeys"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
@@ -57,39 +55,12 @@
       "type": "urltest",
       "tag": "其他",
       "outbounds": [
-        "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
-        "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
-        "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
-        "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys"
+        "[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys",
+        "[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys",
+        "[102.7ms +/-8ms] 🔸39@oneclickvpnkeys"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
-    },
-    {
-      "username": "mrwdfNTD8M79LCukCieldrqZWqs=",
-      "password": "exaxgqkKkd0TAMrCxeonWg==",
-      "tls": {
-        "enabled": true,
-        "server_name": "twmoon1-cdn-route.couldflare-cdn.com",
-        "insecure": false
-      },
-      "type": "http",
-      "tag": "[154.8ms +/-7ms] http-twmoon1-cdn-route.could(…)",
-      "server": "twmoon1-cdn-route.couldflare-cdn.com",
-      "server_port": 1443
-    },
-    {
-      "username": "freeuser1",
-      "password": "freeuser1",
-      "tls": {
-        "enabled": true,
-        "server_name": "fr012.freeconnect.link",
-        "insecure": false
-      },
-      "type": "http",
-      "tag": "[160.1ms +/-2ms] 🔸71@oneclickvpnkeys",
-      "server": "fr012.freeconnect.link",
-      "server_port": 9251
     },
     {
       "username": "freeuser1",
@@ -100,8 +71,21 @@
         "insecure": false
       },
       "type": "http",
-      "tag": "[160.7ms +/-2ms] 🔸42@oneclickvpnkeys",
+      "tag": "[ 99.3ms +/-1ms] 🔸42@oneclickvpnkeys",
       "server": "fr007.freeconnect.link",
+      "server_port": 9251
+    },
+    {
+      "username": "freeuser1",
+      "password": "freeuser1",
+      "tls": {
+        "enabled": true,
+        "server_name": "fr012.freeconnect.link",
+        "insecure": false
+      },
+      "type": "http",
+      "tag": "[ 99.4ms +/-1ms] 🔸71@oneclickvpnkeys",
+      "server": "fr012.freeconnect.link",
       "server_port": 9251
     },
     {
@@ -113,7 +97,7 @@
         "insecure": false
       },
       "type": "http",
-      "tag": "[149.3ms +/-10ms] 🔸39@oneclickvpnkeys",
+      "tag": "[102.7ms +/-8ms] 🔸39@oneclickvpnkeys",
       "server": "nl228.freeconnect.link",
       "server_port": 9251
     },
