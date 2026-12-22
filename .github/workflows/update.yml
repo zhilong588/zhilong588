@@ -2,7 +2,7 @@ name: Update Nodes
 
 on:
   schedule:
-    - cron: '0 */6 * * *'  # 每 6 小时触发一次；GitHub Actions 可能延迟启动
+    - cron: '0 10,22 * * *'  # UTC 10:00/22:00，即北京时间 18:00/次日 06:00
   push:
     # 只在默认分支触发：Commit & push 步骤会把产物推到默认分支，
     # 若在功能分支触发，会把未合并的分支提交一并 rebase 推上 main
