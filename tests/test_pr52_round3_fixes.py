@@ -366,10 +366,10 @@ class CR34ReadmeScheduleTests(unittest.TestCase):
         self.assertEqual(_readme_schedule_problems(readme, self.crons), [])
 
     def test_slimmed_readme_without_schedule_list_passes(self) -> None:
-        """9ed9383 之后 README 只剩运行频率说明，没有北京时间列表，测试应直接通过。"""
+        """精简 README 只保留运行频率说明、不列具体时刻时，测试应直接通过。"""
         readme = (
             "## 自动运行\n\n"
-            "- **时间**：cron 配置为每天两次（北京时间 06:00、18:00），但 GitHub Actions 的定时调度存在平台延迟，"
+            "- **时间**：cron 配置为每天两次，但 GitHub Actions 的定时调度存在平台延迟，"
             "实测中位间隔约 13 小时，通常每天更新 1 到 2 次。\n\n"
             "| 指标 | 数值 |\n| --- | --- |\n| 更新时间 | 2026-12-17 01:51 |\n"
         )
