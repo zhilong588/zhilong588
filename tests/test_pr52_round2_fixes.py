@@ -368,7 +368,8 @@ class Arch5WorkflowValidationIsolationTests(unittest.TestCase):
 class M07ScheduleDocTests(unittest.TestCase):
     def test_docs_explain_github_actions_cron_delay(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("每 6 小时", readme)
+        self.assertIn("每天两次", readme)
+        self.assertNotIn("每 6 小时", readme)
         self.assertIn("平台延迟", readme)
         self.assertNotIn("当地时间约 01:23、07:23、13:23、19:23（GitHub 的定时任务可能晚几分钟到几十分钟）", readme)
         index = (ROOT / "docs/index.html").read_text(encoding="utf-8")
