@@ -1,40 +1,40 @@
 {
   "version": "2.4.0",
-  "timestamp": "2026-12-22 00:39:03",
-  "duration_sec": 361.3,
+  "timestamp": "2026-12-22 06:05:04",
+  "duration_sec": 359.0,
   "degraded_mode": false,
   "stage_durations": {
-    "fetch": 9.1,
-    "geo": 1.6,
-    "tcp": 58.3,
-    "probe": 108.2,
-    "real_test": 147.4,
-    "china_check": 19.8,
-    "write_verified": 0.0,
-    "generate": 16.9
+    "fetch": 6.5,
+    "geo": 1.5,
+    "tcp": 60.6,
+    "probe": 89.2,
+    "real_test": 167.3,
+    "china_check": 21.1,
+    "write_verified": 0.1,
+    "generate": 12.9
   },
   "sources_total": 91,
   "sources_disabled": 1,
   "sources_healthy": 89,
-  "nodes_raw": 98567,
-  "nodes_dedup": 30445,
+  "nodes_raw": 97759,
+  "nodes_dedup": 30415,
   "nodes_tcp_ok": 3000,
-  "nodes_tcp_reachable": 7673,
-  "nodes_probe_ok": 1687,
-  "nodes_real_ok": 1629,
-  "nodes_china_reachable": 11,
-  "nodes_china_unreachable": 189,
-  "nodes_china_unknown": 1423,
-  "nodes_china_cache_hits": 97,
+  "nodes_tcp_reachable": 7124,
+  "nodes_probe_ok": 1805,
+  "nodes_real_ok": 1710,
+  "nodes_china_reachable": 8,
+  "nodes_china_unreachable": 192,
+  "nodes_china_unknown": 1504,
+  "nodes_china_cache_hits": 151,
   "nodes_plaintext_dropped": 6,
   "probe_error_details": [
     [
       "204",
-      1232
+      1079
     ],
     [
       "test_one_timeout",
-      73
+      108
     ],
     [
       "unsupported-transport",
@@ -45,15 +45,15 @@
       1
     ]
   ],
-  "nodes_verified_output": 11,
+  "nodes_verified_output": 8,
   "nodes_global_output": 300,
   "nodes_candidate_output": 1000,
   "nodes_http_output": 3,
   "output_guard": {
     "verified": {
       "preserved": false,
-      "previous_count": 10,
-      "proposed_count": 11
+      "previous_count": 11,
+      "proposed_count": 8
     },
     "global": {
       "preserved": false,
@@ -65,26 +65,26 @@
   "global_skip_target_kinds": [
     "cn-block"
   ],
-  "nodes_all_output": 30445,
+  "nodes_all_output": 30415,
   "all_output_mode": "full",
   "protocol_dist": {
-    "hysteria2": 1485,
-    "shadowsocks": 14543,
-    "trojan": 4213,
-    "vless": 45792,
-    "vmess": 31948,
-    "hysteria": 28,
-    "tuic": 27,
-    "socks": 68,
-    "anytls": 39,
-    "shadowsocksr": 176,
-    "http": 248
+    "hysteria2": 1496,
+    "shadowsocks": 14801,
+    "trojan": 4326,
+    "vless": 45288,
+    "vmess": 31322,
+    "hysteria": 27,
+    "tuic": 28,
+    "socks": 79,
+    "anytls": 38,
+    "shadowsocksr": 171,
+    "http": 183
   },
   "filter_rule_hits": {
-    "vmess_security:none": 1008,
+    "vmess_security:none": 1027,
     "ss_method:rc4-md5": 57,
-    "ss_method:aes-256-cfb": 493,
-    "vmess_security:auto": 5836,
+    "ss_method:aes-256-cfb": 492,
+    "vmess_security:auto": 5826,
     "vmess_network:grpc": 47,
     "ss_method:aes-128-cfb": 47,
     "ssr_method:rc4-md5": 11,
@@ -93,141 +93,133 @@
   "protocol_pass_rate": {
     "vmess": {
       "pass": 0,
-      "fail": 2
-    },
-    "shadowsocks": {
-      "pass": 1083,
-      "fail": 32
-    },
-    "hysteria2": {
-      "pass": 12,
       "fail": 1
     },
-    "http": {
-      "pass": 3,
-      "fail": 0
+    "vless": {
+      "pass": 395,
+      "fail": 22
     },
-    "anytls": {
-      "pass": 3,
-      "fail": 0
+    "shadowsocks": {
+      "pass": 1291,
+      "fail": 70
+    },
+    "hysteria2": {
+      "pass": 13,
+      "fail": 1
     },
     "socks": {
       "pass": 6,
       "fail": 1
     },
-    "vless": {
-      "pass": 521,
-      "fail": 21
+    "anytls": {
+      "pass": 2,
+      "fail": 0
     },
-    "trojan": {
-      "pass": 1,
-      "fail": 1
+    "http": {
+      "pass": 3,
+      "fail": 0
     }
   },
   "source_pass_rate": {
-    "Surfboard-tg-mixed": {
-      "pass": 664,
-      "fail": 35
+    "mheidari-all": {
+      "pass": 637,
+      "fail": 43
     },
     "Au1rxx-base64": {
-      "pass": 511,
-      "fail": 7
+      "pass": 522,
+      "fail": 20
     },
-    "mheidari-all": {
-      "pass": 405,
-      "fail": 14
+    "peasoft-NoMoreWalls": {
+      "pass": 2,
+      "fail": 0
+    },
+    "Surfboard-tg-mixed": {
+      "pass": 535,
+      "fail": 31
+    },
+    "ermaozi": {
+      "pass": 6,
+      "fail": 0
+    },
+    "ermaozi-get_subscribe": {
+      "pass": 2,
+      "fail": 0
     },
     "xiaoji235-airport-v2ray-all": {
-      "pass": 1,
+      "pass": 3,
       "fail": 1
     },
     "tg-oneclickvpnkeys": {
       "pass": 3,
       "fail": 0
-    },
-    "ermaozi-get_subscribe": {
-      "pass": 3,
-      "fail": 0
-    },
-    "ermaozi": {
-      "pass": 18,
-      "fail": 1
-    },
-    "0xRadikal-all": {
-      "pass": 21,
-      "fail": 0
-    },
-    "SoliSpirit-all": {
-      "pass": 3,
-      "fail": 0
     }
   },
   "source_nodes": {
-    "Au1rxx-base64": 1995,
-    "Au1rxx-clash": 1995,
+    "Au1rxx-base64": 1991,
+    "Au1rxx-clash": 1991,
     "tonykong-clash": 5,
     "tonykong-base64": 5,
     "ninja-vless": 1757,
     "ninja-hy2": 3,
     "ninja-tuic": 1,
-    "Surfboard-tg-mixed": 8302,
-    "Surfboard-tg-vless": 4814,
-    "mheidari-all": 16701,
+    "Surfboard-tg-mixed": 8275,
+    "Surfboard-tg-vless": 4683,
+    "mheidari-all": 17048,
     "vxiaov": 28,
     "freefq": 14,
     "ts-sf": 200,
-    "Pawdroid": 6,
+    "Pawdroid": 16,
     "ermaozi": 510,
     "zhangkai": 27,
     "Mr8AHAL": 1,
-    "chromego_merge": 560,
+    "chromego_merge": 527,
     "ts-sf-Fly": 200,
     "ripaojiedian-freenode": 28,
     "mahdibland-V2RayAggregator": 5175,
     "ermaozi-get_subscribe": 471,
-    "peasoft-NoMoreWalls": 276,
-    "roosterkid-openproxylist-v2ray": 148,
+    "peasoft-NoMoreWalls": 248,
+    "roosterkid-openproxylist-v2ray": 149,
     "moneyfly1-collectSub": 1127,
     "10ium-HighSpeed": 839,
-    "SoliSpirit-all": 14584,
+    "SoliSpirit-all": 14123,
     "10ium-ScrapeCategorize-Vless": 4916,
-    "MatinGhanbari-all-sub": 3992,
-    "barry-far-vless": 5025,
-    "barry-far-Sub2": 485,
-    "barry-far-Sub1": 478,
+    "MatinGhanbari-all-sub": 3995,
+    "barry-far-vless": 4889,
+    "barry-far-Sub2": 469,
+    "barry-far-Sub1": 481,
     "MatinGhanbari-super-sub": 199,
     "xiaoji235-airport-v2ray-all": 6732,
     "tg-ShadowsocksM": 8,
-    "tg-LonUp_M": 146,
-    "tg-oneclickvpnkeys": 67,
+    "tg-LonUp_M": 137,
+    "tg-oneclickvpnkeys": 73,
     "tg-V2RAYProxy": 217,
     "tg-configfa": 34,
     "tg-Outline_Vpn": 58,
     "tg-tv2rayrr": 113,
-    "tg-prrofile_purple": 138,
+    "tg-prrofile_purple": 139,
     "tg-proxy_mtm": 144,
     "tg-V2ray_Alpha": 56,
-    "tg-fastkanfig": 130,
+    "tg-fastkanfig": 135,
     "tg-v2Source": 52,
     "tg-An0nymousTeam": 42,
     "tg-golestan_vpn": 0,
     "tg-v2raybaz": 33,
     "tg-DarkVPNpro": 11,
     "tg-FreeV2rays": 20,
-    "tg-v2ray_free_conf": 10,
+    "tg-v2ray_free_conf": 12,
     "tg-Free_Vpn_for_All_of_Us": 18,
     "tg-V2rayngVpn": 66,
     "tg-V2SayFree": 26,
     "tg-v2nodes": 20,
     "tg-OutlineReleasedKey": 45,
     "tg-vaddress": 19,
-    "tg-Farah_VPN": 192,
+    "tg-Farah_VPN": 193,
     "tg-v2rayng_channel": 17,
     "tg-vpnstorefast": 18,
     "tg-CryptoGuardVPN": 16,
     "tg-VlessConfig": 14,
     "tg-V2rayNG_Outlinee": 20,
-    "tg-ConfigV2rayNG": 200,
+    "tg-ConfigV2rayNG": 134,
     "tg-SafeNet_Server": 18,
     "tg-vpnaloo": 33,
     "tg-V2RayRootFree": 8,
@@ -238,7 +230,7 @@
     "tg-BESTFORBEST66": 8,
     "tg-ISVvpn": 6,
     "tg-proxy_kafee": 0,
-    "tg-VmessProtocol": 65,
+    "tg-VmessProtocol": 62,
     "tg-v2raying": 39,
     "tg-mehduox_vpn": 5,
     "tg-v2rayfree": 2,
@@ -249,26 +241,26 @@
     "tg-GrizzlyVPN": 1,
     "tg-freevpnconfigso": 2,
     "tg-redfree8": 4,
-    "lorenzazy7kenyon-clash": 719,
-    "lorenzazy7kenyon-v2ray-base64": 719,
-    "SoliSpirit-all_configs": 286,
-    "0xRadikal-all": 12928,
+    "lorenzazy7kenyon-clash": 603,
+    "lorenzazy7kenyon-v2ray-base64": 603,
+    "SoliSpirit-all_configs": 299,
+    "0xRadikal-all": 12878,
     "Free-Nodes-clash": 105
   },
   "source_scores": {
     "0xRadikal-all": {
-      "score": 1.0,
-      "pass_rate": 1.0,
-      "smoothed_pass_rate": 0.957,
-      "pass": 21,
+      "score": 0.255,
+      "pass_rate": null,
+      "smoothed_pass_rate": 0.5,
+      "pass": 0,
       "fail": 0,
-      "tested": 21,
-      "parsed_nodes": 12928,
+      "tested": 0,
+      "parsed_nodes": 12878,
       "consecutive_dead": 0,
-      "recommendation": "prefer",
+      "recommendation": "observe",
       "url_digest": "5a9bc62f793e54ea",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "10ium-HighSpeed": {
       "score": 0.209,
@@ -282,7 +274,7 @@
       "recommendation": "observe",
       "url_digest": "46a339537e38a5a2",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "10ium-ScrapeCategorize-Vless": {
       "score": 0.255,
@@ -296,21 +288,21 @@
       "recommendation": "observe",
       "url_digest": "a4bc28f4de51ce0a",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Au1rxx-base64": {
       "score": 1.0,
-      "pass_rate": 0.986,
-      "smoothed_pass_rate": 0.985,
-      "pass": 511,
-      "fail": 7,
-      "tested": 518,
-      "parsed_nodes": 1995,
+      "pass_rate": 0.963,
+      "smoothed_pass_rate": 0.961,
+      "pass": 522,
+      "fail": 20,
+      "tested": 542,
+      "parsed_nodes": 1991,
       "consecutive_dead": 0,
       "recommendation": "prefer",
       "url_digest": "26c4b656bc5399f5",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Au1rxx-clash": {
       "score": 0.255,
@@ -319,12 +311,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 1995,
+      "parsed_nodes": 1991,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "5104dd5ed3f57b0e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Free-Nodes-clash": {
       "score": 0.179,
@@ -338,7 +330,7 @@
       "recommendation": "observe",
       "url_digest": "47a8143a67c83d6c",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "MatinGhanbari-all-sub": {
       "score": 0.255,
@@ -347,12 +339,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 3992,
+      "parsed_nodes": 3995,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "d2099010f598f758",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "MatinGhanbari-super-sub": {
       "score": 0.183,
@@ -366,7 +358,7 @@
       "recommendation": "observe",
       "url_digest": "6ebc7bbd326909e6",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Mr8AHAL": {
       "score": 0.175,
@@ -380,63 +372,63 @@
       "recommendation": "observe",
       "url_digest": "52671df7d58b00c7",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Pawdroid": {
-      "score": 0.175,
+      "score": 0.176,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 6,
+      "parsed_nodes": 16,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "dca83f2b40d2c4c7",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "SoliSpirit-all": {
-      "score": 0.438,
-      "pass_rate": 1.0,
-      "smoothed_pass_rate": 0.8,
-      "pass": 3,
-      "fail": 0,
-      "tested": 3,
-      "parsed_nodes": 14584,
-      "consecutive_dead": 0,
-      "recommendation": "observe",
-      "url_digest": "868c7dba1c83a9f2",
-      "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
-    },
-    "SoliSpirit-all_configs": {
-      "score": 0.186,
+      "score": 0.255,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 286,
+      "parsed_nodes": 14123,
+      "consecutive_dead": 0,
+      "recommendation": "observe",
+      "url_digest": "868c7dba1c83a9f2",
+      "last_fetch_error": "",
+      "last_observed_at": "2026-12-22 05:59:11"
+    },
+    "SoliSpirit-all_configs": {
+      "score": 0.187,
+      "pass_rate": null,
+      "smoothed_pass_rate": 0.5,
+      "pass": 0,
+      "fail": 0,
+      "tested": 0,
+      "parsed_nodes": 299,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "13c9a1a21b4f7e91",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Surfboard-tg-mixed": {
       "score": 1.0,
-      "pass_rate": 0.95,
-      "smoothed_pass_rate": 0.949,
-      "pass": 664,
-      "fail": 35,
-      "tested": 699,
-      "parsed_nodes": 8302,
+      "pass_rate": 0.945,
+      "smoothed_pass_rate": 0.944,
+      "pass": 535,
+      "fail": 31,
+      "tested": 566,
+      "parsed_nodes": 8275,
       "consecutive_dead": 0,
       "recommendation": "prefer",
       "url_digest": "c26da5ecea1de831",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "Surfboard-tg-vless": {
       "score": 0.255,
@@ -445,12 +437,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 4814,
+      "parsed_nodes": 4683,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "d8f8ef3b92924d0e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "barry-far-Sub1": {
       "score": 0.194,
@@ -459,12 +451,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 478,
+      "parsed_nodes": 481,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "ad01da7753b47a84",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "barry-far-Sub2": {
       "score": 0.194,
@@ -473,12 +465,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 485,
+      "parsed_nodes": 469,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "053092b161ff40c7",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "barry-far-vless": {
       "score": 0.255,
@@ -487,54 +479,54 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 5025,
+      "parsed_nodes": 4889,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "49cef99046d6c0be",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "chromego_merge": {
-      "score": 0.197,
+      "score": 0.196,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 560,
+      "parsed_nodes": 527,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "ddcf89c121ad4e5b",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ermaozi": {
-      "score": 0.896,
-      "pass_rate": 0.947,
-      "smoothed_pass_rate": 0.905,
-      "pass": 18,
-      "fail": 1,
-      "tested": 19,
+      "score": 0.497,
+      "pass_rate": 1.0,
+      "smoothed_pass_rate": 0.875,
+      "pass": 6,
+      "fail": 0,
+      "tested": 6,
       "parsed_nodes": 510,
       "consecutive_dead": 0,
-      "recommendation": "prefer",
+      "recommendation": "observe",
       "url_digest": "d5d88452f7cb23eb",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ermaozi-get_subscribe": {
-      "score": 0.377,
+      "score": 0.33,
       "pass_rate": 1.0,
-      "smoothed_pass_rate": 0.8,
-      "pass": 3,
+      "smoothed_pass_rate": 0.75,
+      "pass": 2,
       "fail": 0,
-      "tested": 3,
+      "tested": 2,
       "parsed_nodes": 471,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "77b08b58c353b4bf",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "freefq": {
       "score": 0.176,
@@ -548,35 +540,35 @@
       "recommendation": "observe",
       "url_digest": "650075ca00cbd71e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "lorenzazy7kenyon-clash": {
-      "score": 0.204,
+      "score": 0.199,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 719,
+      "parsed_nodes": 603,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "7a29493e6c16eefd",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "lorenzazy7kenyon-v2ray-base64": {
-      "score": 0.204,
+      "score": 0.199,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 719,
+      "parsed_nodes": 603,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "97e9a91eccfd3da7",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "mahdibland-V2RayAggregator": {
       "score": 0.255,
@@ -590,21 +582,21 @@
       "recommendation": "observe",
       "url_digest": "270e367f8c5e0c71",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "mheidari-all": {
       "score": 1.0,
-      "pass_rate": 0.967,
-      "smoothed_pass_rate": 0.964,
-      "pass": 405,
-      "fail": 14,
-      "tested": 419,
-      "parsed_nodes": 16701,
+      "pass_rate": 0.937,
+      "smoothed_pass_rate": 0.935,
+      "pass": 637,
+      "fail": 43,
+      "tested": 680,
+      "parsed_nodes": 17048,
       "consecutive_dead": 0,
       "recommendation": "prefer",
       "url_digest": "614e4787e18a54bf",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "moneyfly1-collectSub": {
       "score": 0.22,
@@ -618,7 +610,7 @@
       "recommendation": "observe",
       "url_digest": "0d5db52b5daf1ff4",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ninja-hy2": {
       "score": 0.175,
@@ -632,7 +624,7 @@
       "recommendation": "observe",
       "url_digest": "ef946cd4764f5e12",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ninja-tuic": {
       "score": 0.175,
@@ -646,7 +638,7 @@
       "recommendation": "observe",
       "url_digest": "b69ea8da37453e23",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ninja-vless": {
       "score": 0.245,
@@ -660,21 +652,21 @@
       "recommendation": "observe",
       "url_digest": "4c9bc377c155a541",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "peasoft-NoMoreWalls": {
-      "score": 0.186,
-      "pass_rate": null,
-      "smoothed_pass_rate": 0.5,
-      "pass": 0,
+      "score": 0.321,
+      "pass_rate": 1.0,
+      "smoothed_pass_rate": 0.75,
+      "pass": 2,
       "fail": 0,
-      "tested": 0,
-      "parsed_nodes": 276,
+      "tested": 2,
+      "parsed_nodes": 248,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "5477ba54aa58ffd9",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ripaojiedian-freenode": {
       "score": 0.176,
@@ -688,7 +680,7 @@
       "recommendation": "observe",
       "url_digest": "88c11dcf9ec6974e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "roosterkid-openproxylist-v2ray": {
       "score": 0.181,
@@ -697,12 +689,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 148,
+      "parsed_nodes": 149,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "c0361df8823910f4",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-Ahmedhamoomi_Servers": {
       "score": 0.175,
@@ -716,7 +708,7 @@
       "recommendation": "observe",
       "url_digest": "f1c75a816b7618ce",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-An0nymousTeam": {
       "score": 0.177,
@@ -730,7 +722,7 @@
       "recommendation": "observe",
       "url_digest": "fbd747d07a0d93b0",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-BESTFORBEST66": {
       "score": 0.175,
@@ -744,21 +736,21 @@
       "recommendation": "observe",
       "url_digest": "5ab97e13d3c67e56",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-ConfigV2rayNG": {
-      "score": 0.183,
+      "score": 0.18,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 200,
+      "parsed_nodes": 134,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "ff3fa8073ed85e6a",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-CryptoGuardVPN": {
       "score": 0.176,
@@ -772,7 +764,7 @@
       "recommendation": "observe",
       "url_digest": "61c00675b57d4209",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-DarkVPNpro": {
       "score": 0.175,
@@ -786,7 +778,7 @@
       "recommendation": "observe",
       "url_digest": "b8a6c856509803ec",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-DirectVPN": {
       "score": 0.176,
@@ -800,7 +792,7 @@
       "recommendation": "observe",
       "url_digest": "2dfd399ae409e5f5",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-Farah_VPN": {
       "score": 0.183,
@@ -809,12 +801,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 192,
+      "parsed_nodes": 193,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "ef5cbd314b164262",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-FreeV2rays": {
       "score": 0.176,
@@ -828,7 +820,7 @@
       "recommendation": "observe",
       "url_digest": "49b949e913124227",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-Free_Vpn_for_All_of_Us": {
       "score": 0.176,
@@ -842,7 +834,7 @@
       "recommendation": "observe",
       "url_digest": "0fb91afc52319de6",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-GrizzlyVPN": {
       "score": 0.175,
@@ -856,7 +848,7 @@
       "recommendation": "observe",
       "url_digest": "3430550441310845",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-ISVvpn": {
       "score": 0.175,
@@ -870,21 +862,21 @@
       "recommendation": "observe",
       "url_digest": "b8d4cea203896b52",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-LonUp_M": {
-      "score": 0.181,
+      "score": 0.18,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 146,
+      "parsed_nodes": 137,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "c744b4fd60b03649",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-OutlineReleasedKey": {
       "score": 0.177,
@@ -898,7 +890,7 @@
       "recommendation": "observe",
       "url_digest": "dd00f946d6120e0f",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-Outline_Vpn": {
       "score": 0.177,
@@ -912,7 +904,7 @@
       "recommendation": "observe",
       "url_digest": "1c62091ab9fb79ec",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-PrivateVPNs": {
       "score": 0.176,
@@ -926,7 +918,7 @@
       "recommendation": "observe",
       "url_digest": "518309ee75097a40",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-SafeNet_Server": {
       "score": 0.176,
@@ -940,7 +932,7 @@
       "recommendation": "observe",
       "url_digest": "01fc58a12c4fe1d6",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-ShadowsocksM": {
       "score": 0.175,
@@ -954,7 +946,7 @@
       "recommendation": "observe",
       "url_digest": "c04b8baf31d68053",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-V2RAYProxy": {
       "score": 0.184,
@@ -968,7 +960,7 @@
       "recommendation": "observe",
       "url_digest": "2ffe697fbef5bc37",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-V2RayRootFree": {
       "score": 0.175,
@@ -982,7 +974,7 @@
       "recommendation": "observe",
       "url_digest": "66d8c4456e797b6f",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-V2SayFree": {
       "score": 0.176,
@@ -996,7 +988,7 @@
       "recommendation": "observe",
       "url_digest": "202abe3cdc95b8e5",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-V2rayNG_Outlinee": {
       "score": 0.176,
@@ -1010,7 +1002,7 @@
       "recommendation": "observe",
       "url_digest": "6d565f251fb6953c",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-V2ray_Alpha": {
       "score": 0.177,
@@ -1024,7 +1016,7 @@
       "recommendation": "observe",
       "url_digest": "f7ffb8f0f8d97763",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-V2rayngVpn": {
       "score": 0.178,
@@ -1038,7 +1030,7 @@
       "recommendation": "observe",
       "url_digest": "8f5eee6f713f190f",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-VlessConfig": {
       "score": 0.176,
@@ -1052,21 +1044,21 @@
       "recommendation": "observe",
       "url_digest": "22f172dd6734315a",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-VmessProtocol": {
-      "score": 0.178,
+      "score": 0.177,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 65,
+      "parsed_nodes": 62,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "28616035a41dadef",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-configfa": {
       "score": 0.176,
@@ -1080,7 +1072,7 @@
       "recommendation": "observe",
       "url_digest": "8900a7bd2fcfc768",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-fastkanfig": {
       "score": 0.18,
@@ -1089,12 +1081,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 130,
+      "parsed_nodes": 135,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "a2178b666f5511a8",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-freedomofinfor": {
       "score": 0.176,
@@ -1108,7 +1100,7 @@
       "recommendation": "observe",
       "url_digest": "5f5f966bc4d4f3a3",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-freeiranianv2rey": {
       "score": 0.175,
@@ -1122,7 +1114,7 @@
       "recommendation": "observe",
       "url_digest": "ce05a98966884248",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-freevpnconfigso": {
       "score": 0.175,
@@ -1136,7 +1128,7 @@
       "recommendation": "observe",
       "url_digest": "e74a79b23d2a5e3e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-golestan_vpn": {
       "score": 0.0,
@@ -1146,11 +1138,11 @@
       "fail": 0,
       "tested": 0,
       "parsed_nodes": 0,
-      "consecutive_dead": 12,
+      "consecutive_dead": 13,
       "recommendation": "disable-candidate",
       "url_digest": "2db003cbb8704b75",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-mehduox_vpn": {
       "score": 0.175,
@@ -1164,7 +1156,7 @@
       "recommendation": "observe",
       "url_digest": "8df10a9241fbc85a",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-oneclickvpnkeys": {
       "score": 0.361,
@@ -1173,12 +1165,12 @@
       "pass": 3,
       "fail": 0,
       "tested": 3,
-      "parsed_nodes": 67,
+      "parsed_nodes": 73,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "0ea2846796876747",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-proSSH": {
       "score": 0.175,
@@ -1192,21 +1184,21 @@
       "recommendation": "observe",
       "url_digest": "7972e7cf214e93a7",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-proxy_kafee": {
-      "score": 0.025,
+      "score": 0.0,
       "pass_rate": null,
       "smoothed_pass_rate": 0.5,
       "pass": 0,
       "fail": 0,
       "tested": 0,
       "parsed_nodes": 0,
-      "consecutive_dead": 1,
-      "recommendation": "observe",
+      "consecutive_dead": 2,
+      "recommendation": "disable-candidate",
       "url_digest": "e2b48bca9446d08b",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-proxy_mtm": {
       "score": 0.181,
@@ -1220,7 +1212,7 @@
       "recommendation": "observe",
       "url_digest": "591b6dd5c28b9d3a",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-prrofile_purple": {
       "score": 0.181,
@@ -1229,12 +1221,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 138,
+      "parsed_nodes": 139,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "9781d3eb12bb1e45",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-redfree8": {
       "score": 0.175,
@@ -1248,7 +1240,7 @@
       "recommendation": "observe",
       "url_digest": "6bac1d5e8503ab7e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-tv2rayrr": {
       "score": 0.18,
@@ -1262,7 +1254,7 @@
       "recommendation": "observe",
       "url_digest": "409e58937ad187cb",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2Source": {
       "score": 0.177,
@@ -1276,7 +1268,7 @@
       "recommendation": "observe",
       "url_digest": "83bdc9b19963b33e",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2nodes": {
       "score": 0.176,
@@ -1290,7 +1282,7 @@
       "recommendation": "observe",
       "url_digest": "1d436b80623bb9ea",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2ray_free_conf": {
       "score": 0.175,
@@ -1299,12 +1291,12 @@
       "pass": 0,
       "fail": 0,
       "tested": 0,
-      "parsed_nodes": 10,
+      "parsed_nodes": 12,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "2251ac12b73c2185",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2raybaz": {
       "score": 0.176,
@@ -1318,7 +1310,7 @@
       "recommendation": "observe",
       "url_digest": "1b50204eef2c935f",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2rayfree": {
       "score": 0.175,
@@ -1332,7 +1324,7 @@
       "recommendation": "observe",
       "url_digest": "903c9fd2c804f4e6",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2raying": {
       "score": 0.177,
@@ -1346,7 +1338,7 @@
       "recommendation": "observe",
       "url_digest": "3527c0b47564278b",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-v2rayng_channel": {
       "score": 0.176,
@@ -1360,7 +1352,7 @@
       "recommendation": "observe",
       "url_digest": "1a64150513d5856c",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-vaddress": {
       "score": 0.176,
@@ -1374,7 +1366,7 @@
       "recommendation": "observe",
       "url_digest": "e29a84165589329f",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-vpnaloo": {
       "score": 0.176,
@@ -1388,7 +1380,7 @@
       "recommendation": "observe",
       "url_digest": "05470fad61eb434c",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-vpnfail_vless": {
       "score": 0.175,
@@ -1402,7 +1394,7 @@
       "recommendation": "observe",
       "url_digest": "5a7f3b87fed6d91a",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-vpnstorefast": {
       "score": 0.176,
@@ -1416,7 +1408,7 @@
       "recommendation": "observe",
       "url_digest": "e26a85e561ca0968",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tg-xroVPN": {
       "score": 0.175,
@@ -1430,7 +1422,7 @@
       "recommendation": "observe",
       "url_digest": "d76936ece2e60939",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tonykong-base64": {
       "score": 0.175,
@@ -1444,7 +1436,7 @@
       "recommendation": "observe",
       "url_digest": "a1f1fbd1303e0f33",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "tonykong-clash": {
       "score": 0.175,
@@ -1458,7 +1450,7 @@
       "recommendation": "observe",
       "url_digest": "a904d33bdb80e4c8",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ts-sf": {
       "score": 0.183,
@@ -1472,7 +1464,7 @@
       "recommendation": "observe",
       "url_digest": "4ec5b6be165b6e54",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "ts-sf-Fly": {
       "score": 0.183,
@@ -1486,7 +1478,7 @@
       "recommendation": "observe",
       "url_digest": "c4c727229d2e9e4f",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "vxiaov": {
       "score": 0.176,
@@ -1500,21 +1492,21 @@
       "recommendation": "observe",
       "url_digest": "b84ac27ba20e0b07",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "xiaoji235-airport-v2ray-all": {
-      "score": 0.287,
-      "pass_rate": 0.5,
-      "smoothed_pass_rate": 0.5,
-      "pass": 1,
+      "score": 0.4,
+      "pass_rate": 0.75,
+      "smoothed_pass_rate": 0.667,
+      "pass": 3,
       "fail": 1,
-      "tested": 2,
+      "tested": 4,
       "parsed_nodes": 6732,
       "consecutive_dead": 0,
       "recommendation": "observe",
       "url_digest": "83c2434b496cc88d",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     },
     "zhangkai": {
       "score": 0.176,
@@ -1528,28 +1520,28 @@
       "recommendation": "observe",
       "url_digest": "56d2cc9856854f12",
       "last_fetch_error": "",
-      "last_observed_at": "2026-12-22 00:33:10"
+      "last_observed_at": "2026-12-22 05:59:11"
     }
   },
   "tcp_errors": {
-    "ConnectionRefusedError": 921,
-    "ResolutionError": 4037,
-    "TimeoutError": 3519,
-    "OSError": 238,
+    "ConnectionRefusedError": 879,
+    "ResolutionError": 4645,
+    "TimeoutError": 3432,
+    "OSError": 239,
     "SSRFBlocked": 3
   },
   "real_test_errors": {
-    "204": 6,
-    "test_one_timeout": 52
+    "204": 3,
+    "test_one_timeout": 92
   },
   "real_test_error_details": [
     {
       "error": "test_one_timeout:15.0s",
-      "count": 52
+      "count": 92
     },
     {
       "error": "204:all-targets-unavailable",
-      "count": 6
+      "count": 3
     }
   ],
   "real_test_error_structured": [
@@ -1558,41 +1550,35 @@
       "reason": "15.0s",
       "status": null,
       "value": null,
-      "count": 52
+      "count": 92
     },
     {
       "target": "204",
       "reason": "all-targets-unavailable",
       "status": null,
       "value": null,
-      "count": 6
+      "count": 3
     }
   ],
   "top_latencies_ms": [
-    35.0,
-    75.6,
-    47.3,
-    66.9,
-    166.0,
-    74.6,
-    247.9,
-    99.3,
-    99.4,
-    102.7,
-    379.5
+    55.2,
+    66.5,
+    144.2,
+    12.6,
+    12.7,
+    144.3,
+    159.1,
+    158.3
   ],
   "top_jitters_ms": [
-    4.6,
-    5.9,
-    14.6,
-    6.3,
-    11.0,
-    6.1,
-    22.4,
-    0.7,
-    1.4,
-    8.0,
-    284.5
+    4.2,
+    2.0,
+    0.8,
+    1.7,
+    1.8,
+    1.8,
+    1.6,
+    4.5
   ],
   "scoring": {
     "weights": {
@@ -1614,11 +1600,1047 @@
   },
   "top_scores": [
     {
-      "tag": "vless-2169300458",
-      "server": "5.161.29.23",
+      "tag": "vless-2182283906",
+      "server": "173.232.201.25",
       "type": "vless",
       "source": "Au1rxx-base64",
-      "latency_ms": 7.8,
+      "latency_ms": 6.5,
+      "jitter_ms": 1.3,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9967,
+          "weight": 15.0,
+          "points": 14.95
+        },
+        "tcp": {
+          "score": 0.8607,
+          "weight": 10.0,
+          "points": 8.61
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 89145.8,
+      "speed_stage_kbps": [
+        717.1,
+        15609.9,
+        89145.8
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 6.34,
+          "p90": 47.31
+        },
+        "204-google": {
+          "p50": 6.65,
+          "p90": 55.96
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2192171184",
+      "server": "173.232.201.34",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 6.7,
+      "jitter_ms": 0.7,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9983,
+          "weight": 15.0,
+          "points": 14.98
+        },
+        "tcp": {
+          "score": 0.8582,
+          "weight": 10.0,
+          "points": 8.58
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 85120.1,
+      "speed_stage_kbps": [
+        1336.0,
+        19321.0,
+        85120.1
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 6.39,
+          "p90": 1049.37
+        },
+        "204-google": {
+          "p50": 7.02,
+          "p90": 217.53
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2181578530",
+      "server": "173.232.201.52",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 8.1,
+      "jitter_ms": 0.3,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9992,
+          "weight": 15.0,
+          "points": 14.99
+        },
+        "tcp": {
+          "score": 0.8605,
+          "weight": 10.0,
+          "points": 8.61
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 80439.1,
+      "speed_stage_kbps": [
+        1227.3,
+        4637.0,
+        80439.1
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 8.19,
+          "p90": 51.4
+        },
+        "204-google": {
+          "p50": 7.91,
+          "p90": 48.86
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2188811108",
+      "server": "45.86.50.7",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 8.6,
+      "jitter_ms": 4.0,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9901,
+          "weight": 15.0,
+          "points": 14.85
+        },
+        "tcp": {
+          "score": 1.0,
+          "weight": 10.0,
+          "points": 10.0
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 57573.5,
+      "speed_stage_kbps": [
+        1056.2,
+        17788.9,
+        57573.5
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 10.39,
+          "p90": 235.27
+        },
+        "204-google": {
+          "p50": 6.81,
+          "p90": 43.5
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2184406217",
+      "server": "172.252.128.7",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 25.2,
+      "jitter_ms": 0.3,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9992,
+          "weight": 15.0,
+          "points": 14.99
+        },
+        "tcp": {
+          "score": 0.8564,
+          "weight": 10.0,
+          "points": 8.56
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 39880.7,
+      "speed_stage_kbps": [
+        426.4,
+        2197.2,
+        39880.7
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 25.14,
+          "p90": 140.29
+        },
+        "204-google": {
+          "p50": 25.27,
+          "p90": 145.95
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2193746955",
+      "server": "172.252.128.16",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 25.5,
+      "jitter_ms": 0.5,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9987,
+          "weight": 15.0,
+          "points": 14.98
+        },
+        "tcp": {
+          "score": 0.8566,
+          "weight": 10.0,
+          "points": 8.57
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 37609.7,
+      "speed_stage_kbps": [
+        447.4,
+        6462.7,
+        37609.7
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 25.7,
+          "p90": 141.4
+        },
+        "204-google": {
+          "p50": 25.21,
+          "p90": 147.44
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2191183423",
+      "server": "45.86.49.7",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 25.6,
+      "jitter_ms": 0.7,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9983,
+          "weight": 15.0,
+          "points": 14.97
+        },
+        "tcp": {
+          "score": 0.8565,
+          "weight": 10.0,
+          "points": 8.57
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 35708.9,
+      "speed_stage_kbps": [
+        409.7,
+        7110.9,
+        35708.9
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 25.95,
+          "p90": 163.25
+        },
+        "204-google": {
+          "p50": 25.17,
+          "p90": 148.76
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2181972853",
+      "server": "172.252.128.43",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 25.7,
+      "jitter_ms": 1.6,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9959,
+          "weight": 15.0,
+          "points": 14.94
+        },
+        "tcp": {
+          "score": 0.8565,
+          "weight": 10.0,
+          "points": 8.57
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 39997.6,
+      "speed_stage_kbps": [
+        365.4,
+        6816.9,
+        39997.6
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 25.35,
+          "p90": 153.76
+        },
+        "204-google": {
+          "p50": 26.04,
+          "p90": 144.85
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": false,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2183401070",
+      "server": "172.252.128.25",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 26.0,
+      "jitter_ms": 1.5,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9962,
+          "weight": 15.0,
+          "points": 14.94
+        },
+        "tcp": {
+          "score": 0.8576,
+          "weight": 10.0,
+          "points": 8.58
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 29320.9,
+      "speed_stage_kbps": [
+        433.6,
+        7281.2,
+        29320.9
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 26.51,
+          "p90": 146.94
+        },
+        "204-google": {
+          "p50": 25.49,
+          "p90": 139.57
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2200071582",
+      "server": "45.86.49.16",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 26.2,
+      "jitter_ms": 3.4,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9915,
+          "weight": 15.0,
+          "points": 14.87
+        },
+        "tcp": {
+          "score": 0.8564,
+          "weight": 10.0,
+          "points": 8.56
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 47160.6,
+      "speed_stage_kbps": [
+        441.7,
+        7546.2,
+        47160.6
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 26.27,
+          "p90": 142.82
+        },
+        "204-google": {
+          "p50": 26.04,
+          "p90": 180.0
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": false,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2206207722",
+      "server": "172.252.128.34",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 27.0,
+      "jitter_ms": 6.0,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.985,
+          "weight": 15.0,
+          "points": 14.77
+        },
+        "tcp": {
+          "score": 0.8564,
+          "weight": 10.0,
+          "points": 8.56
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 30169.5,
+      "speed_stage_kbps": [
+        415.7,
+        6419.6,
+        30169.5
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 26.22,
+          "p90": 142.48
+        },
+        "204-google": {
+          "p50": 27.82,
+          "p90": 144.72
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2188475147",
+      "server": "167.88.61.61",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 28.1,
+      "jitter_ms": 2.4,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.994,
+          "weight": 15.0,
+          "points": 14.91
+        },
+        "tcp": {
+          "score": 0.8575,
+          "weight": 10.0,
+          "points": 8.57
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 15362.4,
+      "speed_stage_kbps": [
+        352.3,
+        6058.1,
+        15362.4
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 26.24,
+          "p90": 5478.98
+        },
+        "204-google": {
+          "p50": 30.04,
+          "p90": 240.06
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "4Nika-1e6b186bc0",
+      "server": "45.89.173.234",
+      "type": "shadowsocks",
+      "source": "mheidari-all",
+      "latency_ms": 30.8,
+      "jitter_ms": 0.6,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9985,
+          "weight": 15.0,
+          "points": 14.98
+        },
+        "tcp": {
+          "score": 1.0,
+          "weight": 10.0,
+          "points": 10.0
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 0.1,
+          "weight": 5.0,
+          "points": 0.5
+        },
+        "protocol_history": {
+          "score": 0.9705,
+          "weight": 10.0,
+          "points": 9.7
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 32037.7,
+      "speed_stage_kbps": [
+        440.4,
+        5623.0,
+        32037.7
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 30.51,
+          "p90": 433.01
+        },
+        "204-google": {
+          "p50": 31.06,
+          "p90": 105.46
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "none",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "4Nika-a8c3e5c30f",
+      "server": "79.110.54.178",
+      "type": "shadowsocks",
+      "source": "mheidari-all",
+      "latency_ms": 31.3,
+      "jitter_ms": 0.7,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9983,
+          "weight": 15.0,
+          "points": 14.97
+        },
+        "tcp": {
+          "score": 1.0,
+          "weight": 10.0,
+          "points": 10.0
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 0.1,
+          "weight": 5.0,
+          "points": 0.5
+        },
+        "protocol_history": {
+          "score": 0.9705,
+          "weight": 10.0,
+          "points": 9.7
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 23674.2,
+      "speed_stage_kbps": [
+        472.4,
+        6083.4,
+        23674.2
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 31.29,
+          "p90": 249.38
+        },
+        "204-google": {
+          "p50": 31.25,
+          "p90": 125.01
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "none",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2181972905",
+      "server": "45.43.192.34",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 31.3,
       "jitter_ms": 0.4,
       "score": 100.0,
       "score_breakdown": {
@@ -1630,12 +2652,12 @@
         "jitter": {
           "score": 0.999,
           "weight": 15.0,
-          "points": 14.98
+          "points": 14.99
         },
         "tcp": {
-          "score": 0.7761,
+          "score": 0.8562,
           "weight": 10.0,
-          "points": 7.76
+          "points": 8.56
         },
         "speed": {
           "score": 1.0,
@@ -1648,9 +2670,9 @@
           "points": 5.0
         },
         "protocol_history": {
-          "score": 0.9176,
+          "score": 0.9596,
           "weight": 10.0,
-          "points": 9.18
+          "points": 9.6
         },
         "source_history": {
           "score": 1.0,
@@ -1659,21 +2681,21 @@
         }
       },
       "stability_bonus": 5.0,
-      "speed_kbps": 50670.5,
+      "speed_kbps": 33392.1,
       "speed_stage_kbps": [
-        775.6,
-        13661.8,
-        50670.5
+        356.2,
+        6351.1,
+        33392.1
       ],
       "speed_confidence": 1.0,
       "target_latency_ms": {
         "204-youtube": {
-          "p50": 7.75,
-          "p90": 43.22
+          "p50": 31.48,
+          "p90": 140.93
         },
         "204-google": {
-          "p50": 7.87,
-          "p90": 40.8
+          "p50": 31.17,
+          "p90": 141.46
         }
       },
       "target_status": {
@@ -1688,12 +2710,12 @@
       "chatgpt": true
     },
     {
-      "tag": "vless-2185170170",
-      "server": "45.86.51.7",
+      "tag": "vless-2181821061",
+      "server": "79.110.53.18",
       "type": "vless",
       "source": "Au1rxx-base64",
-      "latency_ms": 8.2,
-      "jitter_ms": 0.8,
+      "latency_ms": 31.4,
+      "jitter_ms": 0.3,
       "score": 100.0,
       "score_breakdown": {
         "latency": {
@@ -1702,14 +2724,14 @@
           "points": 20.0
         },
         "jitter": {
-          "score": 0.998,
+          "score": 0.9992,
           "weight": 15.0,
-          "points": 14.97
+          "points": 14.99
         },
         "tcp": {
-          "score": 0.7761,
+          "score": 0.8562,
           "weight": 10.0,
-          "points": 7.76
+          "points": 8.56
         },
         "speed": {
           "score": 1.0,
@@ -1722,9 +2744,9 @@
           "points": 5.0
         },
         "protocol_history": {
-          "score": 0.9176,
+          "score": 0.9596,
           "weight": 10.0,
-          "points": 9.18
+          "points": 9.6
         },
         "source_history": {
           "score": 1.0,
@@ -1733,21 +2755,21 @@
         }
       },
       "stability_bonus": 5.0,
-      "speed_kbps": 37294.7,
+      "speed_kbps": 30543.8,
       "speed_stage_kbps": [
-        1204.9,
-        20183.4,
-        37294.7
+        382.0,
+        5762.8,
+        30543.8
       ],
       "speed_confidence": 1.0,
       "target_latency_ms": {
         "204-youtube": {
-          "p50": 8.61,
-          "p90": 46.61
+          "p50": 31.28,
+          "p90": 144.19
         },
         "204-google": {
-          "p50": 7.73,
-          "p90": 51.2
+          "p50": 31.52,
+          "p90": 148.76
         }
       },
       "target_status": {
@@ -1762,11 +2784,159 @@
       "chatgpt": true
     },
     {
-      "tag": "vless-2195124707",
-      "server": "5.161.16.83",
+      "tag": "vless-2170233123",
+      "server": "23.238.110.6",
       "type": "vless",
       "source": "Au1rxx-base64",
-      "latency_ms": 8.4,
+      "latency_ms": 31.4,
+      "jitter_ms": 0.4,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9989,
+          "weight": 15.0,
+          "points": 14.98
+        },
+        "tcp": {
+          "score": 0.8562,
+          "weight": 10.0,
+          "points": 8.56
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 22510.5,
+      "speed_stage_kbps": [
+        400.2,
+        5753.3,
+        22510.5
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 31.21,
+          "p90": 140.14
+        },
+        "204-google": {
+          "p50": 31.62,
+          "p90": 139.82
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2206285530",
+      "server": "45.43.206.70",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 31.5,
+      "jitter_ms": 0.2,
+      "score": 100.0,
+      "score_breakdown": {
+        "latency": {
+          "score": 1.0,
+          "weight": 20.0,
+          "points": 20.0
+        },
+        "jitter": {
+          "score": 0.9996,
+          "weight": 15.0,
+          "points": 14.99
+        },
+        "tcp": {
+          "score": 0.8562,
+          "weight": 10.0,
+          "points": 8.56
+        },
+        "speed": {
+          "score": 1.0,
+          "weight": 25.0,
+          "points": 25.0
+        },
+        "fingerprint_resistance": {
+          "score": 1.0,
+          "weight": 5.0,
+          "points": 5.0
+        },
+        "protocol_history": {
+          "score": 0.9596,
+          "weight": 10.0,
+          "points": 9.6
+        },
+        "source_history": {
+          "score": 1.0,
+          "weight": 15.0,
+          "points": 15.0
+        }
+      },
+      "stability_bonus": 5.0,
+      "speed_kbps": 31813.2,
+      "speed_stage_kbps": [
+        361.4,
+        5760.6,
+        31813.2
+      ],
+      "speed_confidence": 1.0,
+      "target_latency_ms": {
+        "204-youtube": {
+          "p50": 31.27,
+          "p90": 144.03
+        },
+        "204-google": {
+          "p50": 31.78,
+          "p90": 155.75
+        }
+      },
+      "target_status": {
+        "204-youtube": "ok",
+        "204-google": "ok",
+        "cn-block": "ok",
+        "geo": "ok",
+        "speed": "ok"
+      },
+      "fingerprint_resistance": "high",
+      "netflix": true,
+      "chatgpt": true
+    },
+    {
+      "tag": "vless-2201350114",
+      "server": "45.43.192.43",
+      "type": "vless",
+      "source": "Au1rxx-base64",
+      "latency_ms": 31.6,
       "jitter_ms": 1.0,
       "score": 100.0,
       "score_breakdown": {
@@ -1776,14 +2946,14 @@
           "points": 20.0
         },
         "jitter": {
-          "score": 0.9975,
+          "score": 0.9974,
           "weight": 15.0,
           "points": 14.96
         },
         "tcp": {
-          "score": 0.7752,
+          "score": 0.8573,
           "weight": 10.0,
-          "points": 7.75
+          "points": 8.57
         },
         "speed": {
           "score": 1.0,
@@ -1796,9 +2966,9 @@
           "points": 5.0
         },
         "protocol_history": {
-          "score": 0.9176,
+          "score": 0.9596,
           "weight": 10.0,
-          "points": 9.18
+          "points": 9.6
         },
         "source_history": {
           "score": 1.0,
@@ -1807,21 +2977,21 @@
         }
       },
       "stability_bonus": 5.0,
-      "speed_kbps": 32505.5,
+      "speed_kbps": 30181.9,
       "speed_stage_kbps": [
-        711.9,
-        12370.0,
-        32505.5
+        382.0,
+        6793.7,
+        30181.9
       ],
       "speed_confidence": 1.0,
       "target_latency_ms": {
         "204-youtube": {
-          "p50": 9.26,
-          "p90": 45.0
+          "p50": 32.3,
+          "p90": 149.64
         },
         "204-google": {
-          "p50": 7.64,
-          "p90": 62.67
+          "p50": 30.83,
+          "p90": 142.66
         }
       },
       "target_status": {
@@ -1836,12 +3006,12 @@
       "chatgpt": true
     },
     {
-      "tag": "vless-2153980037",
-      "server": "149.40.57.135",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 24.4,
-      "jitter_ms": 1.7,
+      "tag": "4Kian-a45eb43aaa",
+      "server": "45.43.206.162",
+      "type": "shadowsocks",
+      "source": "mheidari-all",
+      "latency_ms": 31.6,
+      "jitter_ms": 0.4,
       "score": 100.0,
       "score_breakdown": {
         "latency": {
@@ -1850,14 +3020,14 @@
           "points": 20.0
         },
         "jitter": {
-          "score": 0.9957,
+          "score": 0.9989,
           "weight": 15.0,
-          "points": 14.94
+          "points": 14.98
         },
         "tcp": {
-          "score": 0.7738,
+          "score": 1.0,
           "weight": 10.0,
-          "points": 7.74
+          "points": 10.0
         },
         "speed": {
           "score": 1.0,
@@ -1865,14 +3035,14 @@
           "points": 25.0
         },
         "fingerprint_resistance": {
-          "score": 1.0,
+          "score": 0.1,
           "weight": 5.0,
-          "points": 5.0
+          "points": 0.5
         },
         "protocol_history": {
-          "score": 0.9176,
+          "score": 0.9705,
           "weight": 10.0,
-          "points": 9.18
+          "points": 9.7
         },
         "source_history": {
           "score": 1.0,
@@ -1881,21 +3051,21 @@
         }
       },
       "stability_bonus": 5.0,
-      "speed_kbps": 18438.2,
+      "speed_kbps": 24193.4,
       "speed_stage_kbps": [
-        415.8,
-        4785.0,
-        18438.2
+        455.1,
+        5977.5,
+        24193.4
       ],
       "speed_confidence": 1.0,
       "target_latency_ms": {
         "204-youtube": {
-          "p50": 28.67,
-          "p90": 172.01
+          "p50": 31.39,
+          "p90": 433.71
         },
         "204-google": {
-          "p50": 20.04,
-          "p90": 101.38
+          "p50": 31.8,
+          "p90": 114.92
         }
       },
       "target_status": {
@@ -1905,1192 +3075,8 @@
         "geo": "ok",
         "speed": "ok"
       },
-      "fingerprint_resistance": "high",
+      "fingerprint_resistance": "none",
       "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2180353794",
-      "server": "173.232.186.43",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 24.6,
-      "jitter_ms": 3.5,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9913,
-          "weight": 15.0,
-          "points": 14.87
-        },
-        "tcp": {
-          "score": 0.7749,
-          "weight": 10.0,
-          "points": 7.75
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 51161.7,
-      "speed_stage_kbps": [
-        669.4,
-        12846.0,
-        51161.7
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 23.05,
-          "p90": 93.77
-        },
-        "204-google": {
-          "p50": 26.18,
-          "p90": 139.51
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2191613407",
-      "server": "178.93.212.70",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 26.4,
-      "jitter_ms": 0.8,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9979,
-          "weight": 15.0,
-          "points": 14.97
-        },
-        "tcp": {
-          "score": 0.7737,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 0.9391,
-          "weight": 25.0,
-          "points": 23.48
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 7843.1,
-      "speed_stage_kbps": [
-        408.6,
-        5718.6,
-        7843.1
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 26.36,
-          "p90": 154.04
-        },
-        "204-google": {
-          "p50": 26.42,
-          "p90": 138.21
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2201148451",
-      "server": "178.93.212.7",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 26.7,
-      "jitter_ms": 0.9,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9977,
-          "weight": 15.0,
-          "points": 14.96
-        },
-        "tcp": {
-          "score": 0.7737,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 28137.3,
-      "speed_stage_kbps": [
-        431.8,
-        7003.0,
-        28137.3
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 26.87,
-          "p90": 163.83
-        },
-        "204-google": {
-          "p50": 26.58,
-          "p90": 142.26
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2176678184",
-      "server": "178.93.212.52",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 27.3,
-      "jitter_ms": 0.9,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9979,
-          "weight": 15.0,
-          "points": 14.97
-        },
-        "tcp": {
-          "score": 0.7736,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 35986.9,
-      "speed_stage_kbps": [
-        321.0,
-        5960.4,
-        35986.9
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 28.01,
-          "p90": 141.8
-        },
-        "204-google": {
-          "p50": 26.58,
-          "p90": 138.81
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2194715784",
-      "server": "176.116.32.7",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 28.0,
-      "jitter_ms": 2.5,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9938,
-          "weight": 15.0,
-          "points": 14.91
-        },
-        "tcp": {
-          "score": 0.7737,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 16710.2,
-      "speed_stage_kbps": [
-        420.3,
-        6687.2,
-        16710.2
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 26.15,
-          "p90": 129.23
-        },
-        "204-google": {
-          "p50": 29.8,
-          "p90": 134.46
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2204007006",
-      "server": "178.93.212.133",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 28.1,
-      "jitter_ms": 1.4,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9964,
-          "weight": 15.0,
-          "points": 14.95
-        },
-        "tcp": {
-          "score": 0.7736,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 4.0,
-      "speed_kbps": 15664.5,
-      "speed_stage_kbps": [
-        449.6,
-        7782.0,
-        15664.5
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 28.55,
-          "p90": 144.01
-        },
-        "204-google": {
-          "p50": 27.62,
-          "p90": 144.87
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2178649341",
-      "server": "178.93.212.142",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 28.3,
-      "jitter_ms": 1.9,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9951,
-          "weight": 15.0,
-          "points": 14.93
-        },
-        "tcp": {
-          "score": 0.7736,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 32784.9,
-      "speed_stage_kbps": [
-        263.9,
-        7366.0,
-        32784.9
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 28.14,
-          "p90": 145.95
-        },
-        "204-google": {
-          "p50": 28.45,
-          "p90": 152.09
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2182187926",
-      "server": "176.116.33.7",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 28.7,
-      "jitter_ms": 9.8,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9755,
-          "weight": 15.0,
-          "points": 14.63
-        },
-        "tcp": {
-          "score": 0.7748,
-          "weight": 10.0,
-          "points": 7.75
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 27770.8,
-      "speed_stage_kbps": [
-        516.5,
-        9646.4,
-        27770.8
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 21.92,
-          "p90": 95.98
-        },
-        "204-google": {
-          "p50": 35.44,
-          "p90": 140.04
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2192590971",
-      "server": "178.93.212.223",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 28.7,
-      "jitter_ms": 3.0,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9926,
-          "weight": 15.0,
-          "points": 14.89
-        },
-        "tcp": {
-          "score": 0.7737,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 15252.8,
-      "speed_stage_kbps": [
-        443.8,
-        6021.7,
-        15252.8
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 29.16,
-          "p90": 142.72
-        },
-        "204-google": {
-          "p50": 28.22,
-          "p90": 141.45
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2179119002",
-      "server": "38.64.138.149",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 28.8,
-      "jitter_ms": 3.2,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9919,
-          "weight": 15.0,
-          "points": 14.88
-        },
-        "tcp": {
-          "score": 0.7729,
-          "weight": 10.0,
-          "points": 7.73
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 25044.6,
-      "speed_stage_kbps": [
-        471.7,
-        5995.4,
-        25044.6
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 30.53,
-          "p90": 138.64
-        },
-        "204-google": {
-          "p50": 27.12,
-          "p90": 181.01
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2189697538",
-      "server": "40.27.216.7",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 29.0,
-      "jitter_ms": 1.8,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9956,
-          "weight": 15.0,
-          "points": 14.93
-        },
-        "tcp": {
-          "score": 0.7727,
-          "weight": 10.0,
-          "points": 7.73
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 35682.9,
-      "speed_stage_kbps": [
-        324.3,
-        7493.0,
-        35682.9
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 31.18,
-          "p90": 180.33
-        },
-        "204-google": {
-          "p50": 26.81,
-          "p90": 164.76
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2191580288",
-      "server": "178.93.212.16",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 29.4,
-      "jitter_ms": 1.8,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9954,
-          "weight": 15.0,
-          "points": 14.93
-        },
-        "tcp": {
-          "score": 0.7743,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 43132.4,
-      "speed_stage_kbps": [
-        345.9,
-        7301.0,
-        43132.4
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 31.96,
-          "p90": 187.44
-        },
-        "204-google": {
-          "p50": 26.87,
-          "p90": 167.35
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2192825814",
-      "server": "40.27.216.25",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 30.3,
-      "jitter_ms": 2.4,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9939,
-          "weight": 15.0,
-          "points": 14.91
-        },
-        "tcp": {
-          "score": 0.7728,
-          "weight": 10.0,
-          "points": 7.73
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 34827.3,
-      "speed_stage_kbps": [
-        393.1,
-        6464.0,
-        34827.3
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 29.87,
-          "p90": 159.51
-        },
-        "204-google": {
-          "p50": 30.63,
-          "p90": 160.48
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2175823970",
-      "server": "162.251.60.30",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 30.5,
-      "jitter_ms": 3.4,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9916,
-          "weight": 15.0,
-          "points": 14.87
-        },
-        "tcp": {
-          "score": 0.7736,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 20578.9,
-      "speed_stage_kbps": [
-        365.4,
-        6226.8,
-        20578.9
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 35.49,
-          "p90": 1164.53
-        },
-        "204-google": {
-          "p50": 25.54,
-          "p90": 195.94
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": true,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2200843218",
-      "server": "178.93.212.151",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 31.1,
-      "jitter_ms": 2.3,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9943,
-          "weight": 15.0,
-          "points": 14.91
-        },
-        "tcp": {
-          "score": 0.7739,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 32858.3,
-      "speed_stage_kbps": [
-        351.8,
-        4653.9,
-        32858.3
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 34.46,
-          "p90": 231.63
-        },
-        "204-google": {
-          "p50": 27.74,
-          "p90": 137.28
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
-      "chatgpt": true
-    },
-    {
-      "tag": "vless-2182420455",
-      "server": "178.93.212.61",
-      "type": "vless",
-      "source": "Au1rxx-base64",
-      "latency_ms": 31.5,
-      "jitter_ms": 2.3,
-      "score": 100.0,
-      "score_breakdown": {
-        "latency": {
-          "score": 1.0,
-          "weight": 20.0,
-          "points": 20.0
-        },
-        "jitter": {
-          "score": 0.9943,
-          "weight": 15.0,
-          "points": 14.91
-        },
-        "tcp": {
-          "score": 0.7737,
-          "weight": 10.0,
-          "points": 7.74
-        },
-        "speed": {
-          "score": 1.0,
-          "weight": 25.0,
-          "points": 25.0
-        },
-        "fingerprint_resistance": {
-          "score": 1.0,
-          "weight": 5.0,
-          "points": 5.0
-        },
-        "protocol_history": {
-          "score": 0.9176,
-          "weight": 10.0,
-          "points": 9.18
-        },
-        "source_history": {
-          "score": 1.0,
-          "weight": 15.0,
-          "points": 15.0
-        }
-      },
-      "stability_bonus": 5.0,
-      "speed_kbps": 35992.5,
-      "speed_stage_kbps": [
-        463.7,
-        6118.0,
-        35992.5
-      ],
-      "speed_confidence": 1.0,
-      "target_latency_ms": {
-        "204-youtube": {
-          "p50": 30.06,
-          "p90": 1115.67
-        },
-        "204-google": {
-          "p50": 32.89,
-          "p90": 158.52
-        }
-      },
-      "target_status": {
-        "204-youtube": "ok",
-        "204-google": "ok",
-        "cn-block": "ok",
-        "geo": "ok",
-        "speed": "ok"
-      },
-      "fingerprint_resistance": "high",
-      "netflix": false,
       "chatgpt": true
     }
   ],

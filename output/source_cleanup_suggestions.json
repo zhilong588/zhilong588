@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22 00:39:13",
+  "generated_at": "2026-12-22 06:05:11",
   "min_tested": 5,
   "disable_dead_threshold": 2,
   "summary": {
-    "disable": 1,
+    "disable": 2,
     "downweight": 0,
-    "prefer": 5,
-    "observe": 85
+    "prefer": 3,
+    "observe": 86
   },
   "suggestions": {
     "disable": [
@@ -18,21 +18,45 @@
         "tested": 0,
         "pass_rate": null,
         "parsed_nodes": 0,
-        "consecutive_dead": 12,
+        "consecutive_dead": 13,
         "reason": "连续死亡次数 >= 2",
         "url_digest": "2db003cbb8704b75"
+      },
+      {
+        "name": "tg-proxy_kafee",
+        "url": "https://t.me/s/proxy_kafee",
+        "score": 0.0,
+        "recommendation": "disable-candidate",
+        "tested": 0,
+        "pass_rate": null,
+        "parsed_nodes": 0,
+        "consecutive_dead": 2,
+        "reason": "连续死亡次数 >= 2",
+        "url_digest": "e2b48bca9446d08b"
       }
     ],
     "downweight": [],
     "prefer": [
       {
+        "name": "mheidari-all",
+        "url": "https://raw.githubusercontent.com/mheidari98/.proxy/main/all",
+        "score": 1.0,
+        "recommendation": "prefer",
+        "tested": 680,
+        "pass_rate": 0.937,
+        "parsed_nodes": 17048,
+        "consecutive_dead": 0,
+        "reason": "源评分较高",
+        "url_digest": "614e4787e18a54bf"
+      },
+      {
         "name": "Surfboard-tg-mixed",
         "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/mixed",
         "score": 1.0,
         "recommendation": "prefer",
-        "tested": 699,
-        "pass_rate": 0.95,
-        "parsed_nodes": 8302,
+        "tested": 566,
+        "pass_rate": 0.945,
+        "parsed_nodes": 8275,
         "consecutive_dead": 0,
         "reason": "源评分较高",
         "url_digest": "c26da5ecea1de831"
@@ -42,51 +66,27 @@
         "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
         "score": 1.0,
         "recommendation": "prefer",
-        "tested": 518,
-        "pass_rate": 0.986,
-        "parsed_nodes": 1995,
+        "tested": 542,
+        "pass_rate": 0.963,
+        "parsed_nodes": 1991,
         "consecutive_dead": 0,
         "reason": "源评分较高",
         "url_digest": "26c4b656bc5399f5"
-      },
-      {
-        "name": "mheidari-all",
-        "url": "https://raw.githubusercontent.com/mheidari98/.proxy/main/all",
-        "score": 1.0,
-        "recommendation": "prefer",
-        "tested": 419,
-        "pass_rate": 0.967,
-        "parsed_nodes": 16701,
-        "consecutive_dead": 0,
-        "reason": "源评分较高",
-        "url_digest": "614e4787e18a54bf"
-      },
-      {
-        "name": "0xRadikal-all",
-        "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt",
-        "score": 1.0,
-        "recommendation": "prefer",
-        "tested": 21,
-        "pass_rate": 1.0,
-        "parsed_nodes": 12928,
-        "consecutive_dead": 0,
-        "reason": "源评分较高",
-        "url_digest": "5a9bc62f793e54ea"
-      },
-      {
-        "name": "ermaozi",
-        "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
-        "score": 0.896,
-        "recommendation": "prefer",
-        "tested": 19,
-        "pass_rate": 0.947,
-        "parsed_nodes": 510,
-        "consecutive_dead": 0,
-        "reason": "源评分较高",
-        "url_digest": "d5d88452f7cb23eb"
       }
     ],
     "observe": [
+      {
+        "name": "0xRadikal-all",
+        "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt",
+        "score": 0.255,
+        "recommendation": "observe",
+        "tested": 0,
+        "pass_rate": null,
+        "parsed_nodes": 12878,
+        "consecutive_dead": 0,
+        "reason": "证据不足或评分中性",
+        "url_digest": "5a9bc62f793e54ea"
+      },
       {
         "name": "10ium-HighSpeed",
         "url": "https://raw.githubusercontent.com/10ium/free-config/refs/heads/main/HighSpeed.txt",
@@ -118,7 +118,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 1995,
+        "parsed_nodes": 1991,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "5104dd5ed3f57b0e"
@@ -142,7 +142,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 3992,
+        "parsed_nodes": 3995,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "d2099010f598f758"
@@ -174,11 +174,11 @@
       {
         "name": "Pawdroid",
         "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-        "score": 0.175,
+        "score": 0.176,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 6,
+        "parsed_nodes": 16,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "dca83f2b40d2c4c7"
@@ -186,11 +186,11 @@
       {
         "name": "SoliSpirit-all",
         "url": "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/all_configs.txt",
-        "score": 0.438,
+        "score": 0.255,
         "recommendation": "observe",
-        "tested": 3,
-        "pass_rate": 1.0,
-        "parsed_nodes": 14584,
+        "tested": 0,
+        "pass_rate": null,
+        "parsed_nodes": 14123,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "868c7dba1c83a9f2"
@@ -198,11 +198,11 @@
       {
         "name": "SoliSpirit-all_configs",
         "url": "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt",
-        "score": 0.186,
+        "score": 0.187,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 286,
+        "parsed_nodes": 299,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "13c9a1a21b4f7e91"
@@ -214,7 +214,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 4814,
+        "parsed_nodes": 4683,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "d8f8ef3b92924d0e"
@@ -226,7 +226,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 478,
+        "parsed_nodes": 481,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "ad01da7753b47a84"
@@ -238,7 +238,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 485,
+        "parsed_nodes": 469,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "053092b161ff40c7"
@@ -250,7 +250,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 5025,
+        "parsed_nodes": 4889,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "49cef99046d6c0be"
@@ -258,21 +258,33 @@
       {
         "name": "chromego_merge",
         "url": "https://raw.githubusercontent.com/Misaka-blog/chromego_merge/main/sub/merged_proxies_new.yaml",
-        "score": 0.197,
+        "score": 0.196,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 560,
+        "parsed_nodes": 527,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "ddcf89c121ad4e5b"
       },
       {
+        "name": "ermaozi",
+        "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
+        "score": 0.497,
+        "recommendation": "observe",
+        "tested": 6,
+        "pass_rate": 1.0,
+        "parsed_nodes": 510,
+        "consecutive_dead": 0,
+        "reason": "证据不足或评分中性",
+        "url_digest": "d5d88452f7cb23eb"
+      },
+      {
         "name": "ermaozi-get_subscribe",
         "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml",
-        "score": 0.377,
+        "score": 0.33,
         "recommendation": "observe",
-        "tested": 3,
+        "tested": 2,
         "pass_rate": 1.0,
         "parsed_nodes": 471,
         "consecutive_dead": 0,
@@ -294,11 +306,11 @@
       {
         "name": "lorenzazy7kenyon-clash",
         "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/clash.yaml",
-        "score": 0.204,
+        "score": 0.199,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 719,
+        "parsed_nodes": 603,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "7a29493e6c16eefd"
@@ -306,11 +318,11 @@
       {
         "name": "lorenzazy7kenyon-v2ray-base64",
         "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/v2ray-base64.txt",
-        "score": 0.204,
+        "score": 0.199,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 719,
+        "parsed_nodes": 603,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "97e9a91eccfd3da7"
@@ -378,11 +390,11 @@
       {
         "name": "peasoft-NoMoreWalls",
         "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml",
-        "score": 0.186,
+        "score": 0.321,
         "recommendation": "observe",
-        "tested": 0,
-        "pass_rate": null,
-        "parsed_nodes": 276,
+        "tested": 2,
+        "pass_rate": 1.0,
+        "parsed_nodes": 248,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "5477ba54aa58ffd9"
@@ -406,7 +418,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 148,
+        "parsed_nodes": 149,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "c0361df8823910f4"
@@ -450,11 +462,11 @@
       {
         "name": "tg-ConfigV2rayNG",
         "url": "https://t.me/s/ConfigV2rayNG",
-        "score": 0.183,
+        "score": 0.18,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 200,
+        "parsed_nodes": 134,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "ff3fa8073ed85e6a"
@@ -502,7 +514,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 192,
+        "parsed_nodes": 193,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "ef5cbd314b164262"
@@ -558,11 +570,11 @@
       {
         "name": "tg-LonUp_M",
         "url": "https://t.me/s/LonUp_M",
-        "score": 0.181,
+        "score": 0.18,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 146,
+        "parsed_nodes": 137,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "c744b4fd60b03649"
@@ -714,11 +726,11 @@
       {
         "name": "tg-VmessProtocol",
         "url": "https://t.me/s/VmessProtocol",
-        "score": 0.178,
+        "score": 0.177,
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 65,
+        "parsed_nodes": 62,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "28616035a41dadef"
@@ -742,7 +754,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 130,
+        "parsed_nodes": 135,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "a2178b666f5511a8"
@@ -802,7 +814,7 @@
         "recommendation": "observe",
         "tested": 3,
         "pass_rate": 1.0,
-        "parsed_nodes": 67,
+        "parsed_nodes": 73,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "0ea2846796876747"
@@ -818,18 +830,6 @@
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "7972e7cf214e93a7"
-      },
-      {
-        "name": "tg-proxy_kafee",
-        "url": "https://t.me/s/proxy_kafee",
-        "score": 0.025,
-        "recommendation": "observe",
-        "tested": 0,
-        "pass_rate": null,
-        "parsed_nodes": 0,
-        "consecutive_dead": 1,
-        "reason": "证据不足或评分中性",
-        "url_digest": "e2b48bca9446d08b"
       },
       {
         "name": "tg-proxy_mtm",
@@ -850,7 +850,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 138,
+        "parsed_nodes": 139,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "9781d3eb12bb1e45"
@@ -910,7 +910,7 @@
         "recommendation": "observe",
         "tested": 0,
         "pass_rate": null,
-        "parsed_nodes": 10,
+        "parsed_nodes": 12,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
         "url_digest": "2251ac12b73c2185"
@@ -1086,10 +1086,10 @@
       {
         "name": "xiaoji235-airport-v2ray-all",
         "url": "https://raw.githubusercontent.com/xiaoji235/airport-free/main/v2ray.txt",
-        "score": 0.287,
+        "score": 0.4,
         "recommendation": "observe",
-        "tested": 2,
-        "pass_rate": 0.5,
+        "tested": 4,
+        "pass_rate": 0.75,
         "parsed_nodes": 6732,
         "consecutive_dead": 0,
         "reason": "证据不足或评分中性",
