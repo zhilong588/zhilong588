@@ -109,9 +109,10 @@ jobs:
           2. cd 仓库目录
           3. git remote remove origin 2>/dev/null || true
           4. git remote add origin https://github.com/新用户名/新仓库名.git
-          5. git push origin --all
-          6. git push origin --tags
-          若 bundle 中 refs 显示为 origin/分支形式，先按清单创建本地分支：git branch 分支名 refs/remotes/origin/分支名，再推送。
+          5. 将 bundle 中的远程跟踪分支恢复为本地分支：while read -r ref; do name=\"\${ref#refs/remotes/origin/}\"; [ \"$name\" = HEAD ] || git branch \"$name\" \"$ref\"; done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
+          6. git push origin --all
+          7. git push origin --tags
+          注意：普通 git clone bundle 默认只检出 HEAD；必须先执行上面的分支恢复循环，才能把所有分支推送到新仓库。
           若仓库使用 Git LFS，先安装 git-lfs，再把对应 lfs-objects.tar.gz 解压到 .git/lfs/objects，然后执行 git lfs push --all origin。
 
           ## ruomeinode data 分支
