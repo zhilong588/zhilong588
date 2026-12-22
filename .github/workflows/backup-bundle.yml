@@ -18,6 +18,7 @@ jobs:
         with:
           fetch-depth: 1
           path: bundle/ruomeinode
+          persist-credentials: false
       - name: Capture ruomeinode data branch
         working-directory: bundle/ruomeinode
         run: |
@@ -37,6 +38,7 @@ jobs:
           ref: main
           fetch-depth: 1
           path: bundle/MyNodeLibrary
+          persist-credentials: false
       - name: Write recovery guide and manifest
         env:
           RUOMEINODE_SHA: ${{ github.sha }}
@@ -99,6 +101,7 @@ jobs:
       - name: Create archive
         run: |
           set -euo pipefail
+          rm -rf bundle/ruomeinode/.git bundle/MyNodeLibrary/.git
           cd bundle
           zip -qr ../two-projects-complete-backup.zip .
           cd ..
