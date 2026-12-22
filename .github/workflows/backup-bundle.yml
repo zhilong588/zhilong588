@@ -2,8 +2,6 @@ name: Build complete two-project backup
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/backup-bundle.yml"
   workflow_dispatch:
 permissions:
   contents: read
