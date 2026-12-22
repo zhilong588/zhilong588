@@ -1,0 +1,71 @@
+name: Full repository backup export
+
+on:
+  push:
+    branches:
+      - "backup/export-20261222"
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build source archive and Git mirror bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p backup-package
+          git archive --format=zip --output=backup-package/ruomeinode-source.zip HEAD
+          git bundle create backup-package/ruomeinode-git-history.bundle --all
+          cat > backup-package/RESTORE_GUIDE.txt <<'EOF'
+          ruomeinode full backup package
+
+          Contents:
+          - ruomeinode-source.zip: complete tracked source/config/workflow/test/output snapshot at the exported commit.
+          - ruomeinode-git-history.bundle: Git history and refs available to the checkout at export time.
+          - MANIFEST.txt: commit and archive checksums.
+
+          Restore source:
+          1. Extract ruomeinode-source.zip into a new repository working directory.
+          2. Create a new empty GitHub repository.
+          3. Upload/push the extracted files as the initial commit, or restore Git history using the bundle.
+
+          Restore Git history:
+          1. Run: git clone ruomeinode-git-history.bundle ruomeinode
+          2. Add the new repository as origin: git remote set-url origin YOUR_NEW_REPOSITORY_URL
+          3. Push branches and tags: git push --all origin && git push --tags origin
+
+          Important:
+          GitHub Actions Secrets and Variables are not readable through repository checkout and are NOT included.
+          Recreate required secret names and values in the new repository's Settings > Secrets and variables > Actions.
+          Never put plaintext tokens/passwords in this archive.
+          The snapshot includes tracked files only; ignored/untracked runner files are not included.
+          EOF
+          {
+            echo "Repository: ruomei9521/ruomeinode"
+            echo "Commit: $(git rev-parse HEAD)"
+            echo "Branch: $(git branch --show-current)"
+            echo "Created UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Tracked files: $(git ls-files | wc -l)"
+            echo
+            sha256sum backup-package/ruomeinode-source.zip backup-package/ruomeinode-git-history.bundle
+          } > backup-package/MANIFEST.txt
+          cd backup-package
+          zip -q -r ../ruomeinode-full-backup.zip .
+          cd ..
+          sha256sum ruomeinode-full-backup.zip
+
+      - name: Upload full backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruomeinode-full-backup
+          path: ruomeinode-full-backup.zip
+          if-no-files-found: error
+          retention-days: 90
