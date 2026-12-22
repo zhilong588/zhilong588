@@ -1,0 +1,115 @@
+name: Build complete two-project backup
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/backup-bundle.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout ruomeinode main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          path: bundle/ruomeinode
+      - name: Capture ruomeinode data branch
+        working-directory: bundle/ruomeinode
+        run: |
+          set -euo pipefail
+          if git fetch --depth=1 origin data; then
+            mkdir -p ../ruomeinode-data-branch
+            git archive FETCH_HEAD | tar -x -C ../ruomeinode-data-branch
+            echo "DATA_BRANCH_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          else
+            echo "No data branch found" > ../ruomeinode-data-branch-NOT-FOUND.txt
+            echo "DATA_BRANCH_SHA=not-found" >> "$GITHUB_ENV"
+          fi
+      - name: Checkout MyNodeLibrary
+        uses: actions/checkout@v4
+        with:
+          repository: ruomei9521/MyNodeLibrary
+          ref: main
+          fetch-depth: 1
+          path: bundle/MyNodeLibrary
+      - name: Write recovery guide and manifest
+        env:
+          RUOMEINODE_SHA: ${{ github.sha }}
+          LIBRARY_SHA: ${{ steps.library.outputs.sha }}
+        run: |
+          set -euo pipefail
+          cat > bundle/RECOVERY_GUIDE.md <<'EOF'
+          # 两项目完整恢复指南
+
+          本备份包含两个独立 Git 仓库的当前源代码快照，以及 ruomeinode 的 data 分支状态快照。
+
+          ## 项目关系
+          - ruomeinode：公共节点发现、抓取、解析、筛选、评分、测速、验证和多格式订阅生成。
+          - MyNodeLibrary：手动节点收藏 + 从 ruomeinode 的 verified 输出自动收集、历史归档、复测、保护与清理，再生成 Karing 订阅。
+          - MyNodeLibrary 的 lifecycle 工作流每 15 分钟检查 ruomeinode 的 output/stats.json 是否有新快照；有新结果才归档、复测和构建。
+          - MyNodeLibrary 的唯一手动输入文件是 database/original/my-nodes.txt。恢复后不要覆盖或清空它。
+
+          ## 目录
+          - ruomeinode/：main 分支完整当前快照（含源码、测试、配置、工作流、README 和订阅输出）。
+          - ruomeinode-data-branch/：data 分支完整当前快照（包含 output/all.urls、全量池、geo_cache、node_stability、china_cache、score_details 等状态）。
+          - MyNodeLibrary/：main 分支完整当前快照（含原始手动节点、自动归档状态、脚本、工作流、测试及订阅输出）。
+
+          ## 新账号恢复步骤
+          1. 在新 GitHub 账号创建两个同名或自定义仓库：ruomeinode、MyNodeLibrary；建议先分别将对应目录全部内容推送到各自 main 分支。
+          2. 在 ruomeinode 仓库另建 data 分支，把 ruomeinode-data-branch/ 的内容放在该分支根目录；否则全量节点池、缓存和稳定性历史不会恢复。
+          3. 确认两个仓库的默认分支为 main，并允许 Actions 执行。检查 Settings → Actions → General 中的工作流权限；ruomeinode 更新工作流需要写 contents 和 issues，MyNodeLibrary 工作流需要写 contents。
+          4. MyNodeLibrary/.github/workflows/lifecycle.yml 当前引用 ruomei9521/ruomeinode。若新账号仓库名或用户名不同，必须把该文件中 repository: ruomei9521/ruomeinode 改为新账号的实际仓库路径。
+          5. 检查并启用所有 Actions 工作流，分别手动运行 ruomeinode 的 Update Nodes，以及 MyNodeLibrary 的 Build subscriptions 和 Sync and maintain node library。
+          6. 先检查 workflow 成功、output/stats.json、database/archive/nodes.json、database/active/current.json，再测试 Karing 的 Clash/Mihomo YAML 订阅。
+          7. MyNodeLibrary 首选订阅：output/all.yaml。all.json 是项目结构化节点清单，不应当作 Sing-box 完整配置使用。
+
+          ## 重要设置与规则
+          - ruomeinode 更新计划：UTC 10:00、22:00（北京时间 18:00、次日 06:00）；另有每周自动发现来源工作流。
+          - MyNodeLibrary 自动轮询：每 15 分钟检查上游新快照；没有新结果时跳过重建。
+          - 自动节点仅从上游 verified 输出进入永久库；历史归档、日复测、保护名单和连续失败清理规则由 scripts/lifecycle.py 实现。
+          - Karing 订阅优先使用 output/all.yaml。
+          - 原始手动节点文件 database/original/my-nodes.txt 必须保留。该文件包含真实节点分享信息，备份属于敏感文件，不要公开分享。
+
+          ## 凭据与外部依赖
+          - 已检查当前两个仓库的主要 GitHub Actions 工作流，未发现显式引用 secrets.NAME 的仓库 Secret 变量。
+          - GitHub 账号级设置、安装授权、个人访问令牌、外部服务账户状态不会包含在仓库快照中；如新环境提示缺少权限，需要在新账号重新授权。
+          - 不要把 GitHub PAT、密码或其他密钥写入仓库或本备份的公开副本。
+          - 工作流依赖 GitHub Actions 托管运行器、GitHub 公共仓库、上游项目与外部测速/代理程序下载源；外部服务未来可能变化，恢复后需重新跑 CI 验证。
+          
+          ## 快照边界
+          这是仓库当前文件状态快照，不包含完整 .git 历史、PR 评论、Issues、账号设置、Actions 历史日志或不可读取的 GitHub Secrets。GitHub Actions 运行历史可在旧账号不可访问时丢失；本备份保留的是可重建项目的文件、配置、数据和说明。
+          EOF
+          cat > bundle/BACKUP_MANIFEST.txt <<EOF
+          Two-project backup bundle
+          Created: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          ruomeinode main commit: ${RUOMEINODE_SHA}
+          ruomeinode data branch commit: ${DATA_BRANCH_SHA}
+          MyNodeLibrary branch: main
+          Repositories:
+            https://github.com/ruomei9521/ruomeinode
+            https://github.com/ruomei9521/MyNodeLibrary
+          See RECOVERY_GUIDE.md for architecture and restore steps.
+          EOF
+          git -C bundle/MyNodeLibrary rev-parse HEAD > bundle/MYNODELIBRARY_COMMIT.txt
+      - name: Create archive
+        run: |
+          set -euo pipefail
+          cd bundle
+          zip -qr ../two-projects-complete-backup.zip .
+          cd ..
+          sha256sum two-projects-complete-backup.zip > two-projects-complete-backup.zip.sha256
+          ls -lh two-projects-complete-backup.zip two-projects-complete-backup.zip.sha256
+      - name: Upload backup archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: two-projects-complete-backup
+          path: |
+            two-projects-complete-backup.zip
+            two-projects-complete-backup.zip.sha256
+          if-no-files-found: error
+          retention-days: 90
