@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](requirements.txt)
 [![节点更新](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml)
 
-定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**每 6 小时一次（北京时间 02:00、08:00、14:00、20:00）**；GitHub Actions 可能受平台延迟影响而晚于计划时间启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
+定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**每天两次（北京时间 06:00、18:00；对应 UTC 22:00、10:00）**；GitHub Actions 可能受平台延迟影响而晚于计划时间启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
 
 > 仅供学习研究。公开节点来源不明、随时失效，可能记录流量，请勿用于登录重要账号或传输敏感信息，并自行评估合规风险。
 
@@ -195,7 +195,7 @@ https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 
 ## 自动运行
 
-- **时间**：workflow `Update Nodes` 计划每 6 小时触发一次（UTC 00:00 / 06:00 / 12:00 / 18:00）；GitHub Actions 定时任务可能因平台负载延迟启动，不能保证准点。一轮通常约 5 到 8 分钟。
+- **时间**：workflow `Update Nodes` 计划每天触发两次（UTC 10:00 / 22:00，即北京时间 18:00 / 次日 06:00）；GitHub Actions 定时任务可能因平台负载延迟启动，不能保证准点。一轮通常约 5 到 8 分钟。
 - **手动运行**：`Actions → Update Nodes → Run workflow`，可调 `top_n`（默认 300，上限 1000）、`test_limit`（默认 3000，上限 5000）、`min_retain_ratio`（默认 0.5，0 为关闭缩水保护）。
 - **每周自动发现新源**：`Actions → Discover Sources`，定时每周日 20:00 UTC（北京时间周一 04:00）运行。搜索 → 信誉 → 白名单 → 试抓净增量 → 抽样真测，全过才直推默认分支，单次最多 3 个、活跃源封顶 120 个。手动运行时 `dry_run` 默认开启，只评估不写盘。
 - **只有 main 分支的运行会提交结果**，在其他分支手动运行只做测试，不会推送。
@@ -305,7 +305,7 @@ tools/               审计与健康报告、源清理、每周新源发现、�
 config/              订阅源、过滤规则、评分模板
 docs/                筛选页、源健康面板、客户端指南、资源与发布说明
 tests/               Python 回归测试、前端导出测试与协议样例
-.github/workflows/update.yml           定时更新节点（每 6 小时 cron）
+.github/workflows/update.yml           定时更新节点（每天北京时间 06:00、18:00）
 .github/workflows/discover-sources.yml 每周自动发现新订阅源
 .github/workflows/ci.yml               测试、静态检查与真实客户端校验
 .github/workflows/security.yml         gitleaks / semgrep / trivy / zizmor / dependency-review / lint
