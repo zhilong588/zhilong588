@@ -3,120 +3,127 @@ allow-lan: false
 mode: rule
 x-insecure-explicit: true
 proxies:
-- name: 🇺🇸 [ 55.2ms +/-4ms] vless-2198262152
-  server: 173.232.182.124
-  port: 52014
+- name: '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
+  server: 201.24.203.196
+  port: 443
+  type: hysteria2
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  sni: ca-adapt.static-s3.org
+- name: '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
+  server: 187.54.13.69
+  port: 8443
+  type: hysteria2
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  sni: se02.static-s3.org
+- name: '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
+  server: noded13.gykisjdcth.top
+  port: 10022
+  type: anytls
+  password: ba8ae6ca-a28d-422d-8887-251c132f6f6d
+  sni: noded13.gykisjdcth.top
+  skip-cert-verify: true
+- name: '[186.9ms +/-12ms] vless-2165013015'
+  server: 104.21.0.1
+  port: 443
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  udp: true
+  tls: true
+  servername: jp3.yohototo.top
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: '[ 94.9ms +/-6ms] 🇩🇪'
+  server: 170.62.194.104
+  port: 443
+  type: vless
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
   udp: true
   flow: xtls-rprx-vision
   tls: true
-  servername: cloudflare.com
+  servername: anytype.io
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
     support-x25519mlkem768: true
   client-fingerprint: chrome
-- name: '[ 66.5ms +/-2ms] 🇺🇸 美国 | USA #2'
-  server: 76.9.109.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[144.2ms +/-1ms] 🇭🇰HK_2|1.0MB/s'
+- name: '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
   server: 5641sdds.df6h451rh.xin
   port: 443
   type: anytls
   password: 0324fbc29561
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: '[ 12.6ms +/-2ms] 🇫🇷FR_449|1.4MB/s|B007-260618 01'
-  server: 104.27.124.133
+- name: '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
+  server: 107.149.188.175
   port: 443
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-7bac159e3b40
+  uuid: 10bdeec5-e1b6-4a31-9e03-2061b8268317
   udp: true
+  flow: xtls-rprx-vision
   tls: true
-  servername: web-app-ji3j1z.app-wuuhuw.workers.dev
+  servername: www.17173.com
+  skip-cert-verify: true
+  reality-opts:
+    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
+    short-id: d775f62d2182fd20
+    support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/ws
-    headers:
-      Host: web-app-ji3j1z.app-wuuhuw.workers.dev
-- name: '[ 12.7ms +/-2ms] 🇫🇷FR_448|1.4MB/s|B007-260618 01'
-  server: 104.27.110.37
+- name: '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
+  server: 191.223.39.246
   port: 443
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-7bac159e3b40
+  uuid: 6115a219-1b32-4217-bbc3-af026fbac5af
   udp: true
+  flow: xtls-rprx-vision
   tls: true
-  servername: web-app-ji3j1z.app-wuuhuw.workers.dev
+  servername: www.17173.com
+  skip-cert-verify: true
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+    support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/ws
-    headers:
-      Host: web-app-ji3j1z.app-wuuhuw.workers.dev
-- name: '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
-  server: nl228.freeconnect.link
-  port: 9251
-  type: http
-  username: freeuser1
-  password: freeuser1
-  tls: true
-- name: '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
-  server: fr007.freeconnect.link
-  port: 9251
-  type: http
-  username: freeuser1
-  password: freeuser1
-  tls: true
-- name: '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
-  server: fr012.freeconnect.link
-  port: 9251
-  type: http
-  username: freeuser1
-  password: freeuser1
-  tls: true
 proxy-groups:
 - name: 🚀 Proxy
   type: select
   proxies:
   - ♻️ Auto
   - 其他
-  - 🇺🇸 [ 55.2ms +/-4ms] vless-2198262152
-  - '[ 66.5ms +/-2ms] 🇺🇸 美国 | USA #2'
-  - '[144.2ms +/-1ms] 🇭🇰HK_2|1.0MB/s'
-  - '[ 12.6ms +/-2ms] 🇫🇷FR_449|1.4MB/s|B007-260618 01'
-  - '[ 12.7ms +/-2ms] 🇫🇷FR_448|1.4MB/s|B007-260618 01'
-  - '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
-  - '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+  - '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
+  - '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
+  - '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
+  - '[186.9ms +/-12ms] vless-2165013015'
+  - '[ 94.9ms +/-6ms] 🇩🇪'
+  - '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
+  - '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
+  - '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
 - name: ♻️ Auto
   type: url-test
   proxies:
-  - 🇺🇸 [ 55.2ms +/-4ms] vless-2198262152
-  - '[ 66.5ms +/-2ms] 🇺🇸 美国 | USA #2'
-  - '[144.2ms +/-1ms] 🇭🇰HK_2|1.0MB/s'
-  - '[ 12.6ms +/-2ms] 🇫🇷FR_449|1.4MB/s|B007-260618 01'
-  - '[ 12.7ms +/-2ms] 🇫🇷FR_448|1.4MB/s|B007-260618 01'
-  - '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
-  - '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+  - '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
+  - '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
+  - '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
+  - '[186.9ms +/-12ms] vless-2165013015'
+  - '[ 94.9ms +/-6ms] 🇩🇪'
+  - '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
+  - '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
+  - '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
   url: https://www.gstatic.com/generate_204
   interval: 600
 - name: 其他
   type: url-test
   proxies:
-  - '[ 66.5ms +/-2ms] 🇺🇸 美国 | USA #2'
-  - '[144.2ms +/-1ms] 🇭🇰HK_2|1.0MB/s'
-  - '[ 12.6ms +/-2ms] 🇫🇷FR_449|1.4MB/s|B007-260618 01'
-  - '[ 12.7ms +/-2ms] 🇫🇷FR_448|1.4MB/s|B007-260618 01'
-  - '[144.3ms +/-2ms] 🔸39@oneclickvpnkeys'
-  - '[159.1ms +/-2ms] 🔸42@oneclickvpnkeys'
-  - '[158.3ms +/-4ms] 🔸71@oneclickvpnkeys'
+  - '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
+  - '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
+  - '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
+  - '[186.9ms +/-12ms] vless-2165013015'
+  - '[ 94.9ms +/-6ms] 🇩🇪'
+  - '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
+  - '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
+  - '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
   url: https://www.gstatic.com/generate_204
   interval: 600
 dns:
