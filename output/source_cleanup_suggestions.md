@@ -1,6 +1,6 @@
 # 订阅源清理建议
 
-生成时间：2026-12-23 02:25:58
+生成时间：2026-12-23 02:35:10
 
 本报告默认只读。修改 `config/sources.yaml` 前请人工复核。
 
@@ -28,11 +28,11 @@
 
 | 订阅源 | 评分 | 已测 | 通过率 | 解析数 | 连续死亡 | 原因 | URL |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| mheidari-all | 1.0 | 853 | 0.941 | 16610 | 0 | 源评分较高 | https://raw.githubusercontent.com/mheidari98/.proxy/main/all |
-| Au1rxx-base64 | 1.0 | 528 | 0.977 | 1995 | 0 | 源评分较高 | https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt |
-| Surfboard-tg-mixed | 1.0 | 434 | 0.954 | 7673 | 0 | 源评分较高 | https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/mixed |
-| Surfboard-tg-vless | 1.0 | 19 | 1.0 | 4571 | 0 | 源评分较高 | https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/vless |
-| 0xRadikal-all | 0.868 | 15 | 1.0 | 12972 | 0 | 源评分较高 | https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt |
+| mheidari-all | 1.0 | 879 | 0.941 | 16610 | 0 | 源评分较高 | https://raw.githubusercontent.com/mheidari98/.proxy/main/all |
+| Au1rxx-base64 | 1.0 | 519 | 0.958 | 1995 | 0 | 源评分较高 | https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt |
+| Surfboard-tg-mixed | 1.0 | 438 | 0.941 | 7673 | 0 | 源评分较高 | https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/mixed |
+| Surfboard-tg-vless | 0.909 | 19 | 0.895 | 4571 | 0 | 源评分较高 | https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/vless |
+| 0xRadikal-all | 0.868 | 15 | 1.0 | 12971 | 0 | 源评分较高 | https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt |
 
 ## 继续观察
 
@@ -52,8 +52,8 @@
 | barry-far-Sub2 | 0.194 | 0 | None | 479 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub2.txt |
 | barry-far-vless | 0.255 | 0 | None | 4765 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt |
 | chromego_merge | 0.025 | 0 | None | 0 | 1 | 证据不足或评分中性 | https://raw.githubusercontent.com/Misaka-blog/chromego_merge/main/sub/merged_proxies_new.yaml |
-| ermaozi | 0.332 | 2 | 1.0 | 512 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt |
-| ermaozi-get_subscribe | 0.338 | 4 | 0.75 | 462 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml |
+| ermaozi | 0.497 | 6 | 1.0 | 512 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt |
+| ermaozi-get_subscribe | 0.376 | 3 | 1.0 | 462 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml |
 | freefq | 0.176 | 0 | None | 14 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/freefq/free/master/v2 |
 | lorenzazy7kenyon-clash | 0.2 | 0 | None | 635 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/clash.yaml |
 | lorenzazy7kenyon-v2ray-base64 | 0.2 | 0 | None | 635 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/v2ray-base64.txt |
@@ -63,7 +63,7 @@
 | ninja-tuic | 0.175 | 0 | None | 1 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ninjastrikers/v2ray-configs/main/splitted/tuic.txt |
 | ninja-vless | 0.245 | 0 | None | 1757 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ninjastrikers/v2ray-configs/main/splitted/vless.txt |
 | peasoft-NoMoreWalls | 0.185 | 0 | None | 240 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml |
-| ripaojiedian-freenode | 0.294 | 5 | 0.6 | 22 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash |
+| ripaojiedian-freenode | 0.241 | 4 | 0.5 | 22 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash |
 | roosterkid-openproxylist-v2ray | 0.181 | 0 | None | 150 | 0 | 证据不足或评分中性 | https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt |
 | tg-Ahmedhamoomi_Servers | 0.175 | 0 | None | 2 | 0 | 证据不足或评分中性 | https://t.me/s/Ahmedhamoomi_Servers |
 | tg-An0nymousTeam | 0.177 | 0 | None | 42 | 0 | 证据不足或评分中性 | https://t.me/s/An0nymousTeam |
@@ -79,7 +79,7 @@
 | tg-ISVvpn | 0.175 | 0 | None | 6 | 0 | 证据不足或评分中性 | https://t.me/s/ISVvpn |
 | tg-LonUp_M | 0.181 | 0 | None | 142 | 0 | 证据不足或评分中性 | https://t.me/s/LonUp_M |
 | tg-OutlineReleasedKey | 0.177 | 0 | None | 41 | 0 | 证据不足或评分中性 | https://t.me/s/OutlineReleasedKey |
-| tg-Outline_Vpn | 0.025 | 0 | None | 0 | 1 | 证据不足或评分中性 | https://t.me/s/Outline_Vpn |
+| tg-Outline_Vpn | 0.177 | 0 | None | 52 | 0 | 证据不足或评分中性 | https://t.me/s/Outline_Vpn |
 | tg-PrivateVPNs | 0.176 | 0 | None | 14 | 0 | 证据不足或评分中性 | https://t.me/s/PrivateVPNs |
 | tg-SafeNet_Server | 0.176 | 0 | None | 18 | 0 | 证据不足或评分中性 | https://t.me/s/SafeNet_Server |
 | tg-ShadowsocksM | 0.175 | 0 | None | 8 | 0 | 证据不足或评分中性 | https://t.me/s/ShadowsocksM |
@@ -97,7 +97,7 @@
 | tg-freeiranianv2rey | 0.175 | 0 | None | 9 | 0 | 证据不足或评分中性 | https://t.me/s/freeiranianv2rey |
 | tg-freevpnconfigso | 0.175 | 0 | None | 2 | 0 | 证据不足或评分中性 | https://t.me/s/freevpnconfigso |
 | tg-mehduox_vpn | 0.175 | 0 | None | 5 | 0 | 证据不足或评分中性 | https://t.me/s/mehduox_vpn |
-| tg-oneclickvpnkeys | 0.025 | 0 | None | 0 | 1 | 证据不足或评分中性 | https://t.me/s/oneclickvpnkeys |
+| tg-oneclickvpnkeys | 0.403 | 4 | 1.0 | 72 | 0 | 证据不足或评分中性 | https://t.me/s/oneclickvpnkeys |
 | tg-proSSH | 0.175 | 0 | None | 4 | 0 | 证据不足或评分中性 | https://t.me/s/proSSH |
 | tg-proxy_mtm | 0.18 | 0 | None | 117 | 0 | 证据不足或评分中性 | https://t.me/s/proxy_mtm |
 | tg-prrofile_purple | 0.181 | 0 | None | 140 | 0 | 证据不足或评分中性 | https://t.me/s/prrofile_purple |

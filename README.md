@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](requirements.txt)
-[![节点更新](https://github.com/zhangruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/zhangruomei9521/ruomeinode/actions/workflows/update.yml)
+[![节点更新](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml/badge.svg)](https://github.com/ruomei9521/ruomeinode/actions/workflows/update.yml)
 
 定时从公开订阅源收集节点，用 sing-box 逐个做真实代理连接测试，再用海内探针检查能否连上，最后输出可直接导入客户端的订阅（Clash / mihomo、v2rayN、sing-box 1.12+ 等）。自动更新计划为**每天两次（北京时间 06:00、18:00；对应 UTC 22:00、10:00）**；GitHub Actions 可能受平台延迟影响而晚于计划时间启动，不能保证精确到分钟。也可在 Actions → Update Nodes → Run workflow 手动触发。
 
@@ -27,22 +27,22 @@
 jsDelivr（海内通常更快）：
 
 ```text
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@main/output/verified.yaml
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@main/output/verified.txt
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@main/output/verified.json
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@main/output/global.yaml
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@main/output/global.txt
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@main/output/global.json
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@data/output/all.yaml
-https://cdn.jsdelivr.net/gh/zhangruomei9521/ruomeinode@data/output/all.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/verified.json
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.txt
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@main/output/global.json
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@data/output/all.yaml
+https://cdn.jsdelivr.net/gh/ruomei9521/ruomeinode@data/output/all.txt
 ```
 
 GitHub Raw（jsDelivr 不可用时）：
 
 ```text
-https://raw.githubusercontent.com/zhangruomei9521/ruomeinode/main/output/verified.yaml
-https://raw.githubusercontent.com/zhangruomei9521/ruomeinode/main/output/global.yaml
-https://raw.githubusercontent.com/zhangruomei9521/ruomeinode/data/output/all.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/main/output/verified.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/main/output/global.yaml
+https://raw.githubusercontent.com/ruomei9521/ruomeinode/data/output/all.yaml
 ```
 
 > 文件名把 `verified` / `global` 换掉、扩展名换成需要的格式即可。另有按协议（`by_protocol/`）、按地区（`by_region/`）和每 100 个一块（`chunks/`）的拆分订阅，见 [输出文件](#输出文件)。订阅转换链接在 `output/*.converter.md`，第三方转换服务可能失效或记录订阅地址，能直接用本仓库文件就别转换。
@@ -62,16 +62,16 @@ https://raw.githubusercontent.com/zhangruomei9521/ruomeinode/data/output/all.yam
 
 | 指标 | 数值 |
 | --- | --- |
-| 更新时间 | 2026-12-23 10:25（北京时间） |
-| 订阅源（可用/总数） | 86/91 |
-| 原始节点 → 去重后 | 95269 → 29823 |
-| 送入测试 → 探活通过 → 真测通过 | 3000 → 1862 → 1776 |
-| 国内可达 / 不可达 / 未知 | 8 / 192 / 1574 |
-| 国内检查缓存命中 | 14 |
-| **verified 输出** | 8 |
+| 更新时间 | 2026-12-23 10:35（北京时间） |
+| 订阅源（可用/总数） | 88/91 |
+| 原始节点 → 去重后 | 95392 → 29828 |
+| 送入测试 → 探活通过 → 真测通过 | 3000 → 1889 → 1784 |
+| 国内可达 / 不可达 / 未知 | 12 / 188 / 1578 |
+| 国内检查缓存命中 | 151 |
+| **verified 输出** | 12 |
 | **global 输出** | 300 |
-| all 全量池 | 29823 |
-| 本轮耗时 | 376.8 秒 |
+| all 全量池 | 29828 |
+| 本轮耗时 | 377.0 秒 |
 
 > 输出保护：无。完整报告见 `output/health_report.md`、`output/stats.json`。
 
@@ -79,20 +79,20 @@ https://raw.githubusercontent.com/zhangruomei9521/ruomeinode/data/output/all.yam
 
 | 评分 | 协议 | 延迟(ms) | 来源 |
 | --- | --- | --- | --- |
-| 100.0 | vless | 4.1 | Au1rxx-base64 |
-| 100.0 | vless | 10.1 | Au1rxx-base64 |
-| 100.0 | vless | 11.2 | Au1rxx-base64 |
-| 100.0 | vless | 15.6 | Au1rxx-base64 |
-| 100.0 | vless | 17.9 | Au1rxx-base64 |
+| 100.0 | vless | 4.5 | Au1rxx-base64 |
+| 100.0 | vless | 5.0 | Au1rxx-base64 |
+| 100.0 | vless | 6.1 | Au1rxx-base64 |
+| 100.0 | vless | 11.1 | Au1rxx-base64 |
+| 100.0 | vless | 12.0 | Au1rxx-base64 |
 
 ### Top 来源质量
 
 | 来源 | 评分 | 测试数 | 建议 |
 | --- | --- | --- | --- |
-| Au1rxx-base64 | 1.0 | 528 | prefer |
-| Surfboard-tg-mixed | 1.0 | 434 | prefer |
-| Surfboard-tg-vless | 1.0 | 19 | prefer |
-| mheidari-all | 1.0 | 853 | prefer |
+| Au1rxx-base64 | 1.0 | 519 | prefer |
+| Surfboard-tg-mixed | 1.0 | 438 | prefer |
+| mheidari-all | 1.0 | 879 | prefer |
+| Surfboard-tg-vless | 0.909 | 19 | prefer |
 | 0xRadikal-all | 0.868 | 15 | prefer |
 
 <!-- AUTONODES_STATS_END -->
@@ -208,7 +208,7 @@ https://raw.githubusercontent.com/zhangruomei9521/ruomeinode/data/output/all.yam
 ## 本地运行
 
 ```bash
-git clone https://github.com/zhangruomei9521/ruomeinode.git
+git clone https://github.com/ruomei9521/ruomeinode.git
 cd ruomeinode
 pip install -r requirements.txt   # 依赖按哈希锁定，面向 Python 3.12 / Linux x86_64
 # 把 sing-box（1.12+，CI 固定 v1.14.9）可执行文件放到仓库根目录，然后：
@@ -273,7 +273,7 @@ python tools/discover_new_sources.py --singbox ./sing-box
 
 确认结果后再加 `--apply` 才会写 `config/sources.yaml` 和长期日志 `output/source_discovery_log.json`。路径不在命令行传入：工具只读写这三个仓库内文件。
 
-> `--repo` 默认是 `zhangruomei9521/ruomeinode`。如果部署到其他仓库，请显式传 `--repo <owner>/<repo>`，让生成的订阅链接和历史数据都指向自己的仓库。
+> `--repo` 默认是 `ruomei9521/ruomeinode`。如果部署到其他仓库，请显式传 `--repo <owner>/<repo>`，让生成的订阅链接和历史数据都指向自己的仓库。
 
 两类记录别混：
 

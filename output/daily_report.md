@@ -1,6 +1,6 @@
 # AutoNodes 每日报告
 
-生成时间：2026-12-23 02:26:25
+生成时间：2026-12-23 02:35:37
 
 ## 摘要
 
@@ -8,69 +8,71 @@
 | --- | --- |
 | 健康状态 | warning |
 | 健康检查通过 | True |
-| 健康源数量 | 86/91 |
+| 健康源数量 | 88/91 |
 | 清理建议：禁用/降权 | 2/0 |
 | 清理建议：优先/观察 | 5/84 |
-| 原始节点数 | 95269 |
-| 去重后节点数 | 29823 |
+| 原始节点数 | 95392 |
+| 去重后节点数 | 29828 |
 | TCP 可达数 | 3000 |
-| 真测通过数 | 1776 |
-| verified 输出数 | 8 |
+| 真测通过数 | 1784 |
+| verified 输出数 | 12 |
 | global 输出数 | 300 |
-| all 输出数 | 29823 |
+| all 输出数 | 29828 |
 | all 输出模式 | full |
 
 ## 阶段耗时
 
 | 阶段 | 秒 |
 | --- | --- |
-| china_check | 23.7 |
-| fetch | 8.6 |
-| generate | 16.8 |
-| geo | 1.5 |
-| probe | 97.3 |
-| real_test | 168.0 |
-| tcp | 60.8 |
+| china_check | 18.3 |
+| fetch | 8.3 |
+| generate | 16.7 |
+| geo | 1.6 |
+| probe | 103.6 |
+| real_test | 168.8 |
+| tcp | 59.7 |
 | write_verified | 0.0 |
 
 ## 协议通过率
 
 | 协议 | 已测 | 通过 | 失败 | 通过率 |
 | --- | --- | --- | --- | --- |
-| anytls | 4 | 3 | 1 | 75.0% |
-| hysteria2 | 14 | 13 | 1 | 92.9% |
-| shadowsocks | 1436 | 1365 | 71 | 95.1% |
-| socks | 3 | 2 | 1 | 66.7% |
-| vless | 405 | 393 | 12 | 97.0% |
+| anytls | 4 | 4 | 0 | 100.0% |
+| http | 3 | 3 | 0 | 100.0% |
+| hysteria2 | 9 | 8 | 1 | 88.9% |
+| shadowsocks | 1412 | 1336 | 76 | 94.6% |
+| socks | 7 | 6 | 1 | 85.7% |
+| vless | 454 | 427 | 27 | 94.1% |
 
 ## 主要真测错误
 
 | 错误 | 数量 |
 | --- | --- |
-| test_one_timeout:15.0s | 86 |
+| test_one_timeout:15.0s | 104 |
+| 204:all-targets-unavailable | 1 |
 
 ## TCP 预筛选错误
 
 | 错误 | 数量 |
 | --- | --- |
-| ResolutionError | 5412 |
-| TimeoutError | 3277 |
-| ConnectionRefusedError | 817 |
-| OSError | 234 |
+| ResolutionError | 4985 |
+| TimeoutError | 3345 |
+| ConnectionRefusedError | 858 |
+| OSError | 242 |
 | SSRFBlocked | 3 |
 
 ## 高评分订阅源
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过率 | 解析数 |
 | --- | --- | --- | --- | --- | --- |
-| mheidari-all | 1.0 | prefer | 853 | 0.941 | 16610 |
-| Au1rxx-base64 | 1.0 | prefer | 528 | 0.977 | 1995 |
-| Surfboard-tg-mixed | 1.0 | prefer | 434 | 0.954 | 7673 |
-| Surfboard-tg-vless | 1.0 | prefer | 19 | 1.0 | 4571 |
-| 0xRadikal-all | 0.868 | prefer | 15 | 1.0 | 12972 |
-| ermaozi-get_subscribe | 0.338 | observe | 4 | 0.75 | 462 |
-| ermaozi | 0.332 | observe | 2 | 1.0 | 512 |
-| ripaojiedian-freenode | 0.294 | observe | 5 | 0.6 | 22 |
+| mheidari-all | 1.0 | prefer | 879 | 0.941 | 16610 |
+| Au1rxx-base64 | 1.0 | prefer | 519 | 0.958 | 1995 |
+| Surfboard-tg-mixed | 1.0 | prefer | 438 | 0.941 | 7673 |
+| Surfboard-tg-vless | 0.909 | prefer | 19 | 0.895 | 4571 |
+| 0xRadikal-all | 0.868 | prefer | 15 | 1.0 | 12971 |
+| ermaozi | 0.497 | observe | 6 | 1.0 | 512 |
+| tg-oneclickvpnkeys | 0.403 | observe | 4 | 1.0 | 72 |
+| ermaozi-get_subscribe | 0.376 | observe | 3 | 1.0 | 462 |
 | xiaoji235-airport-v2ray-all | 0.287 | observe | 2 | 0.5 | 6732 |
 | 10ium-ScrapeCategorize-Vless | 0.255 | observe | 0 | None | 4860 |
 
@@ -81,13 +83,13 @@
 | tg-golestan_vpn | 0.0 | disable-candidate | 0 | None | 14 | 0 |
 | tg-proxy_kafee | 0.0 | disable-candidate | 0 | None | 3 | 0 |
 | chromego_merge | 0.025 | observe | 0 | None | 1 | 0 |
-| tg-Outline_Vpn | 0.025 | observe | 0 | None | 1 | 0 |
-| tg-oneclickvpnkeys | 0.025 | observe | 0 | None | 1 | 0 |
 | Mr8AHAL | 0.175 | observe | 0 | None | 0 | 1 |
 | Pawdroid | 0.175 | observe | 0 | None | 0 | 3 |
 | ninja-hy2 | 0.175 | observe | 0 | None | 0 | 3 |
 | ninja-tuic | 0.175 | observe | 0 | None | 0 | 1 |
 | tg-Ahmedhamoomi_Servers | 0.175 | observe | 0 | None | 0 | 2 |
+| tg-BESTFORBEST66 | 0.175 | observe | 0 | None | 0 | 8 |
+| tg-DarkVPNpro | 0.175 | observe | 0 | None | 0 | 11 |
 
 ## 订阅源清理建议
 
@@ -101,29 +103,30 @@
 | 订阅源 | 通过率 | 通过 | 失败 | 已测 |
 | --- | --- | --- | --- | --- |
 | xiaoji235-airport-v2ray-all | 0.5 | 1 | 1 | 2 |
-| ripaojiedian-freenode | 0.6 | 3 | 2 | 5 |
-| ermaozi-get_subscribe | 0.75 | 3 | 1 | 4 |
-| mheidari-all | 0.941 | 803 | 50 | 853 |
-| Surfboard-tg-mixed | 0.954 | 414 | 20 | 434 |
-| Au1rxx-base64 | 0.977 | 516 | 12 | 528 |
-| ermaozi | 1.0 | 2 | 0 | 2 |
+| ripaojiedian-freenode | 0.5 | 2 | 2 | 4 |
+| Surfboard-tg-vless | 0.895 | 17 | 2 | 19 |
+| Surfboard-tg-mixed | 0.941 | 412 | 26 | 438 |
+| mheidari-all | 0.941 | 827 | 52 | 879 |
+| Au1rxx-base64 | 0.958 | 497 | 22 | 519 |
+| ermaozi-get_subscribe | 1.0 | 3 | 0 | 3 |
+| tg-oneclickvpnkeys | 1.0 | 4 | 0 | 4 |
+| ermaozi | 1.0 | 6 | 0 | 6 |
 | 0xRadikal-all | 1.0 | 15 | 0 | 15 |
-| Surfboard-tg-vless | 1.0 | 19 | 0 | 19 |
 
 ## 解析节点数较高的订阅源
 
 | 订阅源 | 节点数 | 是否正常 | 耗时 | 连续死亡 |
 | --- | --- | --- | --- | --- |
-| mheidari-all | 16610 | yes | 5.98 | 0 |
-| SoliSpirit-all | 14061 | yes | 5.18 | 0 |
-| 0xRadikal-all | 12972 | yes | 0.97 | 0 |
-| Surfboard-tg-mixed | 7673 | yes | 6.22 | 0 |
-| xiaoji235-airport-v2ray-all | 6732 | yes | 6.28 | 0 |
-| 10ium-ScrapeCategorize-Vless | 4860 | yes | 3.97 | 0 |
-| barry-far-vless | 4765 | yes | 4.19 | 0 |
-| mahdibland-V2RayAggregator | 4632 | yes | 0.77 | 0 |
-| Surfboard-tg-vless | 4571 | yes | 5.38 | 0 |
-| MatinGhanbari-all-sub | 3993 | yes | 4.65 | 0 |
+| mheidari-all | 16610 | yes | 6.98 | 0 |
+| SoliSpirit-all | 14061 | yes | 6.43 | 0 |
+| 0xRadikal-all | 12971 | yes | 1.0 | 0 |
+| Surfboard-tg-mixed | 7673 | yes | 6.0 | 0 |
+| xiaoji235-airport-v2ray-all | 6732 | yes | 3.39 | 0 |
+| 10ium-ScrapeCategorize-Vless | 4860 | yes | 4.57 | 0 |
+| barry-far-vless | 4765 | yes | 0.32 | 0 |
+| mahdibland-V2RayAggregator | 4632 | yes | 4.29 | 0 |
+| Surfboard-tg-vless | 4571 | yes | 5.75 | 0 |
+| MatinGhanbari-all-sub | 3993 | yes | 5.52 | 0 |
 
 ## 趋势报警
 
@@ -134,4 +137,5 @@
 ### 真测错误报警
 | 错误 | 数量 |
 | --- | --- |
-| test_one_timeout | 86 |
+| test_one_timeout | 104 |
+| 204 | 1 |

@@ -3,39 +3,72 @@ allow-lan: false
 mode: rule
 x-insecure-explicit: true
 proxies:
-- name: '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
+- name: '[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1'
   server: 201.24.203.196
   port: 443
   type: hysteria2
   password: 0c89122e-8757-4e76-bae2-c3b47d581b53
   sni: ca-adapt.static-s3.org
-- name: '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
+- name: '[136.4ms +/-6ms] 4FreeIran-7b6caa1020'
   server: 187.54.13.69
   port: 8443
   type: hysteria2
   password: 0c89122e-8757-4e76-bae2-c3b47d581b53
   sni: se02.static-s3.org
-- name: '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
+- name: '[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15'
   server: noded13.gykisjdcth.top
   port: 10022
   type: anytls
   password: ba8ae6ca-a28d-422d-8887-251c132f6f6d
   sni: noded13.gykisjdcth.top
   skip-cert-verify: true
-- name: '[186.9ms +/-12ms] vless-2165013015'
-  server: 104.21.0.1
-  port: 443
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  udp: true
+- name: '[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn'
+  server: noded16.gykisjdcth.top
+  port: 10022
+  type: anytls
+  password: b1685d32-6be0-4274-9625-323109811173
+  sni: noded16.gykisjdcth.top
+- name: '[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys'
+  server: nl228.freeconnect.link
+  port: 9251
+  type: http
+  username: freeuser1
+  password: freeuser1
   tls: true
-  servername: jp3.yohototo.top
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: '[ 94.9ms +/-6ms] 🇩🇪'
+- name: '[103.3ms +/-9ms] 🔸42@oneclickvpnkeys'
+  server: fr007.freeconnect.link
+  port: 9251
+  type: http
+  username: freeuser1
+  password: freeuser1
+  tls: true
+- name: '[100.3ms +/-10ms] 🔸71@oneclickvpnkeys'
+  server: fr012.freeconnect.link
+  port: 9251
+  type: http
+  username: freeuser1
+  password: freeuser1
+  tls: true
+- name: '[213.0ms +/-1ms] 4Sarina-c5389d18c4'
+  server: 204.115.18.151
+  port: 8443
+  type: hysteria2
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  sni: hk01.static-s3.org
+- name: '[223.9ms +/-1ms] 4Jadi-6301b36fbf'
+  server: 217.60.149.150
+  port: 443
+  type: hysteria2
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  sni: in-hy2.static-s3.org
+- name: '[216.8ms +/-4ms] 🇭🇰 香港 | HKG'
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 0324fbc29561
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: '[ 92.9ms +/-1ms] 🇩🇪'
   server: 170.62.194.104
   port: 443
   type: vless
@@ -49,29 +82,7 @@ proxies:
     short-id: eb3f70d5c2adb308
     support-x25519mlkem768: true
   client-fingerprint: chrome
-- name: '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 0324fbc29561
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-- name: '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
-  server: 107.149.188.175
-  port: 443
-  type: vless
-  uuid: 10bdeec5-e1b6-4a31-9e03-2061b8268317
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.17173.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
-    short-id: d775f62d2182fd20
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-- name: '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
+- name: '[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian'
   server: 191.223.39.246
   port: 443
   type: vless
@@ -92,38 +103,50 @@ proxy-groups:
   proxies:
   - ♻️ Auto
   - 其他
-  - '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
-  - '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
-  - '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
-  - '[186.9ms +/-12ms] vless-2165013015'
-  - '[ 94.9ms +/-6ms] 🇩🇪'
-  - '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
-  - '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
-  - '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
+  - '[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1'
+  - '[136.4ms +/-6ms] 4FreeIran-7b6caa1020'
+  - '[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15'
+  - '[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn'
+  - '[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys'
+  - '[103.3ms +/-9ms] 🔸42@oneclickvpnkeys'
+  - '[100.3ms +/-10ms] 🔸71@oneclickvpnkeys'
+  - '[213.0ms +/-1ms] 4Sarina-c5389d18c4'
+  - '[223.9ms +/-1ms] 4Jadi-6301b36fbf'
+  - '[216.8ms +/-4ms] 🇭🇰 香港 | HKG'
+  - '[ 92.9ms +/-1ms] 🇩🇪'
+  - '[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian'
 - name: ♻️ Auto
   type: url-test
   proxies:
-  - '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
-  - '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
-  - '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
-  - '[186.9ms +/-12ms] vless-2165013015'
-  - '[ 94.9ms +/-6ms] 🇩🇪'
-  - '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
-  - '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
-  - '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
+  - '[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1'
+  - '[136.4ms +/-6ms] 4FreeIran-7b6caa1020'
+  - '[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15'
+  - '[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn'
+  - '[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys'
+  - '[103.3ms +/-9ms] 🔸42@oneclickvpnkeys'
+  - '[100.3ms +/-10ms] 🔸71@oneclickvpnkeys'
+  - '[213.0ms +/-1ms] 4Sarina-c5389d18c4'
+  - '[223.9ms +/-1ms] 4Jadi-6301b36fbf'
+  - '[216.8ms +/-4ms] 🇭🇰 香港 | HKG'
+  - '[ 92.9ms +/-1ms] 🇩🇪'
+  - '[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian'
   url: https://www.gstatic.com/generate_204
   interval: 600
 - name: 其他
   type: url-test
   proxies:
-  - '[ 30.7ms +/-2ms] 4Sarina-4f2689d2d1'
-  - '[107.1ms +/-1ms] 4FreeIran-7b6caa1020'
-  - '[ 72.0ms +/-5ms] 🇺🇸 美国 | USA 15'
-  - '[186.9ms +/-12ms] vless-2165013015'
-  - '[ 94.9ms +/-6ms] 🇩🇪'
-  - '[252.6ms +/-13ms] 🇭🇰 香港 | HKG'
-  - '[383.3ms +/-24ms] 🇸🇬 新加坡|@ripaojiedian'
-  - '[403.1ms +/-37ms] 🇭🇰 香港2|@ripaojiedian'
+  - '[ 38.6ms +/-2ms] 4Sarina-4f2689d2d1'
+  - '[136.4ms +/-6ms] 4FreeIran-7b6caa1020'
+  - '[ 65.4ms +/-1ms] 🇺🇸 美国 | USA 15'
+  - '[ 68.0ms +/-140ms] 🇺🇸22@exclavevpn'
+  - '[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys'
+  - '[103.3ms +/-9ms] 🔸42@oneclickvpnkeys'
+  - '[100.3ms +/-10ms] 🔸71@oneclickvpnkeys'
+  - '[213.0ms +/-1ms] 4Sarina-c5389d18c4'
+  - '[223.9ms +/-1ms] 4Jadi-6301b36fbf'
+  - '[216.8ms +/-4ms] 🇭🇰 香港 | HKG'
+  - '[ 92.9ms +/-1ms] 🇩🇪'
+  - '[359.2ms +/-16ms] 🇭🇰 香港2|@ripaojiedian'
   url: https://www.gstatic.com/generate_204
   interval: 600
 dns:

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 02:25:49",
+  "updated_at": "2026-12-23 02:35:00",
   "keep": 30,
   "runs": [
     {
@@ -844,23 +844,24 @@
       }
     },
     {
-      "timestamp": "2026-12-23 02:25:49",
-      "duration_sec": 376.8,
-      "nodes_raw": 95269,
-      "nodes_dedup": 29823,
+      "timestamp": "2026-12-23 02:35:00",
+      "duration_sec": 377.0,
+      "nodes_raw": 95392,
+      "nodes_dedup": 29828,
       "nodes_tcp_ok": 3000,
-      "nodes_real_ok": 1776,
-      "nodes_verified_output": 8,
+      "nodes_real_ok": 1784,
+      "nodes_verified_output": 12,
       "nodes_global_output": 300,
       "nodes_global_extra_from_cn_block": 0,
       "real_test_errors": {
-        "test_one_timeout": 86
+        "test_one_timeout": 104,
+        "204": 1
       },
       "output_guard": {
         "verified": {
           "preserved": false,
           "previous_count": 8,
-          "proposed_count": 8
+          "proposed_count": 12
         },
         "global": {
           "preserved": false,

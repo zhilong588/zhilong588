@@ -1,6 +1,6 @@
 # 订阅源质量评分
 
-生成时间：2026-12-23 02:25:58
+生成时间：2026-12-23 02:35:10
 
 ## 摘要
 
@@ -16,11 +16,11 @@
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过 | 失败 | 通过率 | 解析数 | 连续死亡 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mheidari-all | 1.0 | prefer | 853 | 803 | 50 | 0.941 | 16610 | 0 |
-| Au1rxx-base64 | 1.0 | prefer | 528 | 516 | 12 | 0.977 | 1995 | 0 |
-| Surfboard-tg-mixed | 1.0 | prefer | 434 | 414 | 20 | 0.954 | 7673 | 0 |
-| Surfboard-tg-vless | 1.0 | prefer | 19 | 19 | 0 | 1.0 | 4571 | 0 |
-| 0xRadikal-all | 0.868 | prefer | 15 | 15 | 0 | 1.0 | 12972 | 0 |
+| mheidari-all | 1.0 | prefer | 879 | 827 | 52 | 0.941 | 16610 | 0 |
+| Au1rxx-base64 | 1.0 | prefer | 519 | 497 | 22 | 0.958 | 1995 | 0 |
+| Surfboard-tg-mixed | 1.0 | prefer | 438 | 412 | 26 | 0.941 | 7673 | 0 |
+| Surfboard-tg-vless | 0.909 | prefer | 19 | 17 | 2 | 0.895 | 4571 | 0 |
+| 0xRadikal-all | 0.868 | prefer | 15 | 15 | 0 | 1.0 | 12971 | 0 |
 
 ## 建议降权
 
@@ -37,14 +37,14 @@
 
 | 订阅源 | 评分 | 建议 | 已测 | 通过 | 失败 | 通过率 | 解析数 | 连续死亡 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mheidari-all | 1.0 | prefer | 853 | 803 | 50 | 0.941 | 16610 | 0 |
-| Au1rxx-base64 | 1.0 | prefer | 528 | 516 | 12 | 0.977 | 1995 | 0 |
-| Surfboard-tg-mixed | 1.0 | prefer | 434 | 414 | 20 | 0.954 | 7673 | 0 |
-| Surfboard-tg-vless | 1.0 | prefer | 19 | 19 | 0 | 1.0 | 4571 | 0 |
-| 0xRadikal-all | 0.868 | prefer | 15 | 15 | 0 | 1.0 | 12972 | 0 |
-| ermaozi-get_subscribe | 0.338 | observe | 4 | 3 | 1 | 0.75 | 462 | 0 |
-| ermaozi | 0.332 | observe | 2 | 2 | 0 | 1.0 | 512 | 0 |
-| ripaojiedian-freenode | 0.294 | observe | 5 | 3 | 2 | 0.6 | 22 | 0 |
+| mheidari-all | 1.0 | prefer | 879 | 827 | 52 | 0.941 | 16610 | 0 |
+| Au1rxx-base64 | 1.0 | prefer | 519 | 497 | 22 | 0.958 | 1995 | 0 |
+| Surfboard-tg-mixed | 1.0 | prefer | 438 | 412 | 26 | 0.941 | 7673 | 0 |
+| Surfboard-tg-vless | 0.909 | prefer | 19 | 17 | 2 | 0.895 | 4571 | 0 |
+| 0xRadikal-all | 0.868 | prefer | 15 | 15 | 0 | 1.0 | 12971 | 0 |
+| ermaozi | 0.497 | observe | 6 | 6 | 0 | 1.0 | 512 | 0 |
+| tg-oneclickvpnkeys | 0.403 | observe | 4 | 4 | 0 | 1.0 | 72 | 0 |
+| ermaozi-get_subscribe | 0.376 | observe | 3 | 3 | 0 | 1.0 | 462 | 0 |
 | xiaoji235-airport-v2ray-all | 0.287 | observe | 2 | 1 | 1 | 0.5 | 6732 | 0 |
 | SoliSpirit-all | 0.255 | observe | 0 | 0 | 0 | None | 14061 | 0 |
 | 10ium-ScrapeCategorize-Vless | 0.255 | observe | 0 | 0 | 0 | None | 4860 | 0 |
@@ -53,6 +53,7 @@
 | MatinGhanbari-all-sub | 0.255 | observe | 0 | 0 | 0 | None | 3993 | 0 |
 | Au1rxx-clash | 0.255 | observe | 0 | 0 | 0 | None | 1995 | 0 |
 | ninja-vless | 0.245 | observe | 0 | 0 | 0 | None | 1757 | 0 |
+| ripaojiedian-freenode | 0.241 | observe | 4 | 2 | 2 | 0.5 | 22 | 0 |
 | moneyfly1-collectSub | 0.22 | observe | 0 | 0 | 0 | None | 1127 | 0 |
 | 10ium-HighSpeed | 0.209 | observe | 0 | 0 | 0 | None | 839 | 0 |
 | lorenzazy7kenyon-clash | 0.2 | observe | 0 | 0 | 0 | None | 635 | 0 |
@@ -66,7 +67,6 @@
 | MatinGhanbari-super-sub | 0.183 | observe | 0 | 0 | 0 | None | 200 | 0 |
 | ts-sf | 0.183 | observe | 0 | 0 | 0 | None | 200 | 0 |
 | tg-Farah_VPN | 0.183 | observe | 0 | 0 | 0 | None | 189 | 0 |
-| roosterkid-openproxylist-v2ray | 0.181 | observe | 0 | 0 | 0 | None | 150 | 0 |
 
 ## 综合后 30
 
@@ -75,8 +75,6 @@
 | tg-golestan_vpn | 0.0 | disable-candidate | 0 | 0 | 0 | None | 0 | 14 |
 | tg-proxy_kafee | 0.0 | disable-candidate | 0 | 0 | 0 | None | 0 | 3 |
 | chromego_merge | 0.025 | observe | 0 | 0 | 0 | None | 0 | 1 |
-| tg-Outline_Vpn | 0.025 | observe | 0 | 0 | 0 | None | 0 | 1 |
-| tg-oneclickvpnkeys | 0.025 | observe | 0 | 0 | 0 | None | 0 | 1 |
 | Mr8AHAL | 0.175 | observe | 0 | 0 | 0 | None | 1 | 0 |
 | ninja-tuic | 0.175 | observe | 0 | 0 | 0 | None | 1 | 0 |
 | tg-GrizzlyVPN | 0.175 | observe | 0 | 0 | 0 | None | 1 | 0 |
@@ -102,6 +100,8 @@
 | tg-DirectVPN | 0.176 | observe | 0 | 0 | 0 | None | 14 | 0 |
 | tg-PrivateVPNs | 0.176 | observe | 0 | 0 | 0 | None | 14 | 0 |
 | tg-VlessConfig | 0.176 | observe | 0 | 0 | 0 | None | 14 | 0 |
+| tg-freedomofinfor | 0.176 | observe | 0 | 0 | 0 | None | 14 | 0 |
+| tg-CryptoGuardVPN | 0.176 | observe | 0 | 0 | 0 | None | 16 | 0 |
 
 ## 说明
 

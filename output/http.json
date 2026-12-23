@@ -34,19 +34,19 @@
       "outbounds": [
         "♻️ Auto",
         "其他",
-        "[144.3ms +/-2ms] 🔸39@oneclickvpnkeys",
-        "[159.1ms +/-2ms] 🔸42@oneclickvpnkeys",
-        "[158.3ms +/-4ms] 🔸71@oneclickvpnkeys"
+        "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
+        "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
+        "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys"
       ],
-      "default": "[144.3ms +/-2ms] 🔸39@oneclickvpnkeys"
+      "default": "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys"
     },
     {
       "type": "urltest",
       "tag": "♻️ Auto",
       "outbounds": [
-        "[144.3ms +/-2ms] 🔸39@oneclickvpnkeys",
-        "[159.1ms +/-2ms] 🔸42@oneclickvpnkeys",
-        "[158.3ms +/-4ms] 🔸71@oneclickvpnkeys"
+        "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
+        "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
+        "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
@@ -55,9 +55,9 @@
       "type": "urltest",
       "tag": "其他",
       "outbounds": [
-        "[144.3ms +/-2ms] 🔸39@oneclickvpnkeys",
-        "[159.1ms +/-2ms] 🔸42@oneclickvpnkeys",
-        "[158.3ms +/-4ms] 🔸71@oneclickvpnkeys"
+        "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
+        "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
+        "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "600s"
@@ -71,7 +71,7 @@
         "insecure": false
       },
       "type": "http",
-      "tag": "[144.3ms +/-2ms] 🔸39@oneclickvpnkeys",
+      "tag": "[ 93.9ms +/-4ms] 🔸39@oneclickvpnkeys",
       "server": "nl228.freeconnect.link",
       "server_port": 9251
     },
@@ -84,7 +84,7 @@
         "insecure": false
       },
       "type": "http",
-      "tag": "[159.1ms +/-2ms] 🔸42@oneclickvpnkeys",
+      "tag": "[103.3ms +/-9ms] 🔸42@oneclickvpnkeys",
       "server": "fr007.freeconnect.link",
       "server_port": 9251
     },
@@ -97,7 +97,7 @@
         "insecure": false
       },
       "type": "http",
-      "tag": "[158.3ms +/-4ms] 🔸71@oneclickvpnkeys",
+      "tag": "[100.3ms +/-10ms] 🔸71@oneclickvpnkeys",
       "server": "fr012.freeconnect.link",
       "server_port": 9251
     },

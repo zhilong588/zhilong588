@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23 02:18:39",
-  "generated_at_utc": "2026-12-23 02:18:39",
+  "generated_at": "2026-12-23 02:27:51",
+  "generated_at_utc": "2026-12-23 02:27:51",
   "sources_total": 91,
-  "healthy": 86,
-  "broken": 5,
+  "healthy": 88,
+  "broken": 3,
   "auto_disable_candidates": [
     {
       "url": "https://t.me/s/golestan_vpn",
@@ -11,8 +11,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 0,
-      "bytes": 139233,
-      "duration": 3.73,
+      "bytes": 139235,
+      "duration": 3.17,
       "error": "",
       "consecutive_dead": 14
     },
@@ -22,8 +22,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 0,
-      "bytes": 21162,
-      "duration": 0.17,
+      "bytes": 21164,
+      "duration": 0.18,
       "error": "",
       "consecutive_dead": 3
     }
@@ -37,7 +37,7 @@
       "ok": true,
       "nodes": 16610,
       "bytes": 6047328,
-      "duration": 5.98,
+      "duration": 6.98,
       "error": "",
       "consecutive_dead": 0
     },
@@ -48,7 +48,7 @@
       "ok": true,
       "nodes": 14061,
       "bytes": 5152374,
-      "duration": 5.18,
+      "duration": 6.43,
       "error": "",
       "consecutive_dead": 0
     },
@@ -57,9 +57,9 @@
       "name": "0xRadikal-all",
       "dynamic": false,
       "ok": true,
-      "nodes": 12972,
-      "bytes": 4028118,
-      "duration": 0.97,
+      "nodes": 12971,
+      "bytes": 4027845,
+      "duration": 1.0,
       "error": "",
       "consecutive_dead": 0
     },
@@ -70,7 +70,7 @@
       "ok": true,
       "nodes": 7673,
       "bytes": 2619565,
-      "duration": 6.22,
+      "duration": 6.0,
       "error": "",
       "consecutive_dead": 0
     },
@@ -81,7 +81,7 @@
       "ok": true,
       "nodes": 6732,
       "bytes": 15597144,
-      "duration": 6.28,
+      "duration": 3.39,
       "error": "",
       "consecutive_dead": 0
     },
@@ -92,7 +92,7 @@
       "ok": true,
       "nodes": 4860,
       "bytes": 1376690,
-      "duration": 3.97,
+      "duration": 4.57,
       "error": "",
       "consecutive_dead": 0
     },
@@ -103,7 +103,7 @@
       "ok": true,
       "nodes": 4765,
       "bytes": 1330436,
-      "duration": 4.19,
+      "duration": 0.32,
       "error": "",
       "consecutive_dead": 0
     },
@@ -114,7 +114,7 @@
       "ok": true,
       "nodes": 4632,
       "bytes": 1141163,
-      "duration": 0.77,
+      "duration": 4.29,
       "error": "",
       "consecutive_dead": 0
     },
@@ -125,7 +125,7 @@
       "ok": true,
       "nodes": 4571,
       "bytes": 1713029,
-      "duration": 5.38,
+      "duration": 5.75,
       "error": "",
       "consecutive_dead": 0
     },
@@ -136,7 +136,7 @@
       "ok": true,
       "nodes": 3993,
       "bytes": 1256347,
-      "duration": 4.65,
+      "duration": 5.52,
       "error": "",
       "consecutive_dead": 0
     },
@@ -146,8 +146,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 1995,
-      "bytes": 623008,
-      "duration": 2.76,
+      "bytes": 623044,
+      "duration": 3.09,
       "error": "",
       "consecutive_dead": 0
     },
@@ -157,8 +157,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 1995,
-      "bytes": 734368,
-      "duration": 2.47,
+      "bytes": 732723,
+      "duration": 2.03,
       "error": "",
       "consecutive_dead": 0
     },
@@ -169,7 +169,7 @@
       "ok": true,
       "nodes": 1757,
       "bytes": 641364,
-      "duration": 4.75,
+      "duration": 4.67,
       "error": "",
       "consecutive_dead": 0
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "nodes": 1127,
       "bytes": 133758,
-      "duration": 4.55,
+      "duration": 4.18,
       "error": "",
       "consecutive_dead": 0
     },
@@ -191,7 +191,7 @@
       "ok": true,
       "nodes": 839,
       "bytes": 249969,
-      "duration": 2.51,
+      "duration": 3.12,
       "error": "",
       "consecutive_dead": 0
     },
@@ -202,7 +202,7 @@
       "ok": true,
       "nodes": 635,
       "bytes": 176111,
-      "duration": 0.63,
+      "duration": 0.57,
       "error": "",
       "consecutive_dead": 0
     },
@@ -213,7 +213,7 @@
       "ok": true,
       "nodes": 635,
       "bytes": 176765,
-      "duration": 0.1,
+      "duration": 0.61,
       "error": "",
       "consecutive_dead": 0
     },
@@ -224,7 +224,7 @@
       "ok": true,
       "nodes": 512,
       "bytes": 93223,
-      "duration": 0.06,
+      "duration": 0.07,
       "error": "",
       "consecutive_dead": 0
     },
@@ -235,7 +235,7 @@
       "ok": true,
       "nodes": 485,
       "bytes": 78368,
-      "duration": 2.63,
+      "duration": 4.2,
       "error": "",
       "consecutive_dead": 0
     },
@@ -246,7 +246,7 @@
       "ok": true,
       "nodes": 479,
       "bytes": 54010,
-      "duration": 2.4,
+      "duration": 4.19,
       "error": "",
       "consecutive_dead": 0
     },
@@ -257,7 +257,7 @@
       "ok": true,
       "nodes": 462,
       "bytes": 767031,
-      "duration": 3.7,
+      "duration": 3.03,
       "error": "",
       "consecutive_dead": 0
     },
@@ -268,7 +268,7 @@
       "ok": true,
       "nodes": 298,
       "bytes": 65572,
-      "duration": 0.07,
+      "duration": 0.58,
       "error": "",
       "consecutive_dead": 0
     },
@@ -279,7 +279,7 @@
       "ok": true,
       "nodes": 240,
       "bytes": 468995,
-      "duration": 0.63,
+      "duration": 3.63,
       "error": "",
       "consecutive_dead": 0
     },
@@ -290,7 +290,7 @@
       "ok": true,
       "nodes": 217,
       "bytes": 138813,
-      "duration": 3.74,
+      "duration": 3.08,
       "error": "",
       "consecutive_dead": 0
     },
@@ -301,7 +301,7 @@
       "ok": true,
       "nodes": 201,
       "bytes": 88244,
-      "duration": 3.7,
+      "duration": 4.18,
       "error": "",
       "consecutive_dead": 0
     },
@@ -312,7 +312,7 @@
       "ok": true,
       "nodes": 200,
       "bytes": 247382,
-      "duration": 4.53,
+      "duration": 3.95,
       "error": "",
       "consecutive_dead": 0
     },
@@ -323,7 +323,7 @@
       "ok": true,
       "nodes": 200,
       "bytes": 84452,
-      "duration": 7.01,
+      "duration": 4.19,
       "error": "",
       "consecutive_dead": 0
     },
@@ -333,8 +333,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 189,
-      "bytes": 164254,
-      "duration": 2.0,
+      "bytes": 164257,
+      "duration": 1.6,
       "error": "",
       "consecutive_dead": 0
     },
@@ -345,7 +345,7 @@
       "ok": true,
       "nodes": 150,
       "bytes": 28198,
-      "duration": 3.7,
+      "duration": 4.15,
       "error": "",
       "consecutive_dead": 0
     },
@@ -355,8 +355,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 142,
-      "bytes": 154527,
-      "duration": 3.66,
+      "bytes": 154529,
+      "duration": 3.14,
       "error": "",
       "consecutive_dead": 0
     },
@@ -366,8 +366,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 140,
-      "bytes": 201911,
-      "duration": 3.61,
+      "bytes": 201908,
+      "duration": 3.05,
       "error": "",
       "consecutive_dead": 0
     },
@@ -377,8 +377,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 138,
-      "bytes": 156122,
-      "duration": 3.59,
+      "bytes": 156121,
+      "duration": 3.21,
       "error": "",
       "consecutive_dead": 0
     },
@@ -388,8 +388,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 134,
-      "bytes": 152933,
-      "duration": 0.38,
+      "bytes": 152931,
+      "duration": 0.79,
       "error": "",
       "consecutive_dead": 0
     },
@@ -399,8 +399,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 117,
-      "bytes": 175537,
-      "duration": 3.64,
+      "bytes": 175535,
+      "duration": 3.23,
       "error": "",
       "consecutive_dead": 0
     },
@@ -410,8 +410,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 113,
-      "bytes": 98688,
-      "duration": 3.7,
+      "bytes": 98685,
+      "duration": 3.0,
       "error": "",
       "consecutive_dead": 0
     },
@@ -422,7 +422,18 @@
       "ok": true,
       "nodes": 76,
       "bytes": 26905,
-      "duration": 1.06,
+      "duration": 1.04,
+      "error": "",
+      "consecutive_dead": 0
+    },
+    {
+      "url": "https://t.me/s/oneclickvpnkeys",
+      "name": "tg-oneclickvpnkeys",
+      "dynamic": false,
+      "ok": true,
+      "nodes": 72,
+      "bytes": 160189,
+      "duration": 3.01,
       "error": "",
       "consecutive_dead": 0
     },
@@ -432,8 +443,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 66,
-      "bytes": 153310,
-      "duration": 2.63,
+      "bytes": 153312,
+      "duration": 2.97,
       "error": "",
       "consecutive_dead": 0
     },
@@ -443,8 +454,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 59,
-      "bytes": 187475,
-      "duration": 0.78,
+      "bytes": 187472,
+      "duration": 0.74,
       "error": "",
       "consecutive_dead": 0
     },
@@ -455,7 +466,18 @@
       "ok": true,
       "nodes": 55,
       "bytes": 150594,
-      "duration": 3.58,
+      "duration": 3.11,
+      "error": "",
+      "consecutive_dead": 0
+    },
+    {
+      "url": "https://t.me/s/Outline_Vpn",
+      "name": "tg-Outline_Vpn",
+      "dynamic": false,
+      "ok": true,
+      "nodes": 52,
+      "bytes": 189707,
+      "duration": 3.2,
       "error": "",
       "consecutive_dead": 0
     },
@@ -465,8 +487,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 52,
-      "bytes": 118051,
-      "duration": 3.54,
+      "bytes": 118054,
+      "duration": 3.18,
       "error": "",
       "consecutive_dead": 0
     },
@@ -477,7 +499,7 @@
       "ok": true,
       "nodes": 50,
       "bytes": 138285,
-      "duration": 0.73,
+      "duration": 0.71,
       "error": "",
       "consecutive_dead": 0
     },
@@ -487,8 +509,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 42,
-      "bytes": 158514,
-      "duration": 3.57,
+      "bytes": 158519,
+      "duration": 3.15,
       "error": "",
       "consecutive_dead": 0
     },
@@ -498,8 +520,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 41,
-      "bytes": 118200,
-      "duration": 2.49,
+      "bytes": 118198,
+      "duration": 2.5,
       "error": "",
       "consecutive_dead": 0
     },
@@ -509,8 +531,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 34,
-      "bytes": 119047,
-      "duration": 3.53,
+      "bytes": 119050,
+      "duration": 3.09,
       "error": "",
       "consecutive_dead": 0
     },
@@ -520,8 +542,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 33,
-      "bytes": 179349,
-      "duration": 3.7,
+      "bytes": 179350,
+      "duration": 3.14,
       "error": "",
       "consecutive_dead": 0
     },
@@ -532,7 +554,7 @@
       "ok": true,
       "nodes": 33,
       "bytes": 108153,
-      "duration": 0.2,
+      "duration": 0.24,
       "error": "",
       "consecutive_dead": 0
     },
@@ -543,7 +565,7 @@
       "ok": true,
       "nodes": 28,
       "bytes": 8701,
-      "duration": 0.09,
+      "duration": 6.47,
       "error": "",
       "consecutive_dead": 0
     },
@@ -554,7 +576,7 @@
       "ok": true,
       "nodes": 27,
       "bytes": 25010,
-      "duration": 0.67,
+      "duration": 0.11,
       "error": "",
       "consecutive_dead": 0
     },
@@ -564,8 +586,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 26,
-      "bytes": 87585,
-      "duration": 2.66,
+      "bytes": 87587,
+      "duration": 2.93,
       "error": "",
       "consecutive_dead": 0
     },
@@ -576,7 +598,7 @@
       "ok": true,
       "nodes": 22,
       "bytes": 197041,
-      "duration": 2.7,
+      "duration": 4.15,
       "error": "",
       "consecutive_dead": 0
     },
@@ -586,8 +608,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 20,
-      "bytes": 218748,
-      "duration": 2.84,
+      "bytes": 218749,
+      "duration": 3.04,
       "error": "",
       "consecutive_dead": 0
     },
@@ -597,8 +619,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 20,
-      "bytes": 133857,
-      "duration": 2.64,
+      "bytes": 133856,
+      "duration": 2.61,
       "error": "",
       "consecutive_dead": 0
     },
@@ -608,8 +630,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 20,
-      "bytes": 129758,
-      "duration": 0.94,
+      "bytes": 129757,
+      "duration": 0.41,
       "error": "",
       "consecutive_dead": 0
     },
@@ -619,8 +641,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 19,
-      "bytes": 100569,
-      "duration": 2.57,
+      "bytes": 100330,
+      "duration": 2.94,
       "error": "",
       "consecutive_dead": 0
     },
@@ -630,8 +652,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 19,
-      "bytes": 120021,
-      "duration": 2.48,
+      "bytes": 120019,
+      "duration": 1.81,
       "error": "",
       "consecutive_dead": 0
     },
@@ -641,8 +663,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 18,
-      "bytes": 100570,
-      "duration": 2.75,
+      "bytes": 100568,
+      "duration": 2.86,
       "error": "",
       "consecutive_dead": 0
     },
@@ -652,8 +674,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 18,
-      "bytes": 91162,
-      "duration": 1.12,
+      "bytes": 91160,
+      "duration": 0.78,
       "error": "",
       "consecutive_dead": 0
     },
@@ -663,7 +685,7 @@
       "dynamic": false,
       "ok": true,
       "nodes": 18,
-      "bytes": 118515,
+      "bytes": 118503,
       "duration": 0.23,
       "error": "",
       "consecutive_dead": 0
@@ -675,7 +697,7 @@
       "ok": true,
       "nodes": 17,
       "bytes": 136545,
-      "duration": 1.95,
+      "duration": 1.55,
       "error": "",
       "consecutive_dead": 0
     },
@@ -686,7 +708,7 @@
       "ok": true,
       "nodes": 16,
       "bytes": 89595,
-      "duration": 1.16,
+      "duration": 0.92,
       "error": "",
       "consecutive_dead": 0
     },
@@ -697,7 +719,7 @@
       "ok": true,
       "nodes": 14,
       "bytes": 6708,
-      "duration": 2.51,
+      "duration": 4.15,
       "error": "",
       "consecutive_dead": 0
     },
@@ -707,8 +729,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 14,
-      "bytes": 115577,
-      "duration": 0.39,
+      "bytes": 115579,
+      "duration": 0.9,
       "error": "",
       "consecutive_dead": 0
     },
@@ -718,8 +740,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 14,
-      "bytes": 155151,
-      "duration": 0.83,
+      "bytes": 155149,
+      "duration": 0.84,
       "error": "",
       "consecutive_dead": 0
     },
@@ -729,7 +751,7 @@
       "dynamic": false,
       "ok": true,
       "nodes": 14,
-      "bytes": 113201,
+      "bytes": 113199,
       "duration": 0.2,
       "error": "",
       "consecutive_dead": 0
@@ -741,7 +763,7 @@
       "ok": true,
       "nodes": 14,
       "bytes": 117102,
-      "duration": 0.23,
+      "duration": 0.71,
       "error": "",
       "consecutive_dead": 0
     },
@@ -751,8 +773,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 11,
-      "bytes": 125061,
-      "duration": 3.68,
+      "bytes": 127968,
+      "duration": 3.02,
       "error": "",
       "consecutive_dead": 0
     },
@@ -773,8 +795,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 117941,
-      "duration": 6.58,
+      "bytes": 117942,
+      "duration": 5.27,
       "error": "",
       "consecutive_dead": 0
     },
@@ -784,8 +806,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 170521,
-      "duration": 0.28,
+      "bytes": 170520,
+      "duration": 0.23,
       "error": "",
       "consecutive_dead": 0
     },
@@ -795,8 +817,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 115025,
-      "duration": 0.21,
+      "bytes": 115023,
+      "duration": 0.19,
       "error": "",
       "consecutive_dead": 0
     },
@@ -806,8 +828,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 8,
-      "bytes": 105954,
-      "duration": 0.19,
+      "bytes": 105952,
+      "duration": 0.73,
       "error": "",
       "consecutive_dead": 0
     },
@@ -817,8 +839,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 6,
-      "bytes": 136404,
-      "duration": 0.26,
+      "bytes": 135540,
+      "duration": 0.73,
       "error": "",
       "consecutive_dead": 0
     },
@@ -829,7 +851,7 @@
       "ok": true,
       "nodes": 5,
       "bytes": 2260,
-      "duration": 4.53,
+      "duration": 4.15,
       "error": "",
       "consecutive_dead": 0
     },
@@ -840,7 +862,7 @@
       "ok": true,
       "nodes": 5,
       "bytes": 1156,
-      "duration": 4.2,
+      "duration": 3.03,
       "error": "",
       "consecutive_dead": 0
     },
@@ -850,8 +872,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 5,
-      "bytes": 119579,
-      "duration": 0.71,
+      "bytes": 119581,
+      "duration": 0.73,
       "error": "",
       "consecutive_dead": 0
     },
@@ -862,7 +884,7 @@
       "ok": true,
       "nodes": 5,
       "bytes": 67478,
-      "duration": 0.68,
+      "duration": 0.7,
       "error": "",
       "consecutive_dead": 0
     },
@@ -872,8 +894,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 4,
-      "bytes": 113419,
-      "duration": 0.7,
+      "bytes": 113484,
+      "duration": 0.71,
       "error": "",
       "consecutive_dead": 0
     },
@@ -883,8 +905,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 4,
-      "bytes": 114190,
-      "duration": 0.69,
+      "bytes": 114192,
+      "duration": 0.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -895,7 +917,7 @@
       "ok": true,
       "nodes": 3,
       "bytes": 744,
-      "duration": 3.7,
+      "duration": 3.08,
       "error": "",
       "consecutive_dead": 0
     },
@@ -906,7 +928,7 @@
       "ok": true,
       "nodes": 3,
       "bytes": 1108,
-      "duration": 2.47,
+      "duration": 0.07,
       "error": "",
       "consecutive_dead": 0
     },
@@ -917,7 +939,7 @@
       "ok": true,
       "nodes": 2,
       "bytes": 111468,
-      "duration": 0.76,
+      "duration": 0.68,
       "error": "",
       "consecutive_dead": 0
     },
@@ -927,8 +949,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 2,
-      "bytes": 99214,
-      "duration": 0.7,
+      "bytes": 99215,
+      "duration": 0.71,
       "error": "",
       "consecutive_dead": 0
     },
@@ -938,7 +960,7 @@
       "dynamic": false,
       "ok": true,
       "nodes": 2,
-      "bytes": 46434,
+      "bytes": 46435,
       "duration": 0.66,
       "error": "",
       "consecutive_dead": 0
@@ -950,7 +972,7 @@
       "ok": true,
       "nodes": 1,
       "bytes": 336,
-      "duration": 3.7,
+      "duration": 3.12,
       "error": "",
       "consecutive_dead": 0
     },
@@ -961,7 +983,7 @@
       "ok": true,
       "nodes": 1,
       "bytes": 445,
-      "duration": 2.75,
+      "duration": 4.18,
       "error": "",
       "consecutive_dead": 0
     },
@@ -972,7 +994,7 @@
       "ok": true,
       "nodes": 1,
       "bytes": 97060,
-      "duration": 0.69,
+      "duration": 0.66,
       "error": "",
       "consecutive_dead": 0
     },
@@ -983,29 +1005,7 @@
       "ok": true,
       "nodes": 0,
       "bytes": 845,
-      "duration": 0.05,
-      "error": "",
-      "consecutive_dead": 1
-    },
-    {
-      "url": "https://t.me/s/oneclickvpnkeys",
-      "name": "tg-oneclickvpnkeys",
-      "dynamic": false,
-      "ok": true,
-      "nodes": 0,
-      "bytes": 19918,
-      "duration": 3.51,
-      "error": "",
-      "consecutive_dead": 1
-    },
-    {
-      "url": "https://t.me/s/Outline_Vpn",
-      "name": "tg-Outline_Vpn",
-      "dynamic": false,
-      "ok": true,
-      "nodes": 0,
-      "bytes": 19456,
-      "duration": 3.48,
+      "duration": 3.08,
       "error": "",
       "consecutive_dead": 1
     },
@@ -1015,8 +1015,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 0,
-      "bytes": 139233,
-      "duration": 3.73,
+      "bytes": 139235,
+      "duration": 3.17,
       "error": "",
       "consecutive_dead": 14
     },
@@ -1026,8 +1026,8 @@
       "dynamic": false,
       "ok": true,
       "nodes": 0,
-      "bytes": 21162,
-      "duration": 0.17,
+      "bytes": 21164,
+      "duration": 0.18,
       "error": "",
       "consecutive_dead": 3
     }
