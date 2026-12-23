@@ -1094,7 +1094,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="verified/global 本轮数量低于上一轮该比例时保留上一轮输出；设为 0 可关闭（默认 0.5）")
     p.add_argument("--all-output-mode", choices=("full", "light"), default=os.environ.get("AUTONODES_ALL_OUTPUT_MODE", "full"),
                    help="all.* 输出模式: full=全格式兼容旧 URL; light=只保留 txt/urls/converter, 降低大文件成本")
-    p.add_argument("--repo", default="ruomei9521/ruomeinode",
+    p.add_argument("--repo", default="zhangruomei9521/ruomeinode",
                    help="用于生成 jsDelivr 订阅转换链接的 owner/repo")
     p.add_argument("--branch", default=os.environ.get("AUTONODES_BRANCH", "main"),
                    help="用于生成 jsDelivr 订阅转换链接的分支名 (默认 main; CI 传入 ${{ github.event.repository.default_branch }})")
