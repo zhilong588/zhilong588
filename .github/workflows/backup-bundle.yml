@@ -45,7 +45,7 @@ jobs:
       - name: Checkout MyNodeLibrary with full history
         uses: actions/checkout@v4
         with:
-          repository: ruomei9521/MyNodeLibrary
+          repository: zhangruomei9521/MyNodeLibrary
           ref: main
           fetch-depth: 0
           fetch-tags: true
@@ -119,7 +119,7 @@ jobs:
           bundle 包含所有分支历史；另附 data 分支文件快照作为额外保险。恢复历史时优先从 bundle 推送 data 分支，不要只用快照覆盖它。
 
           ## 关联配置与首次运行
-          - MyNodeLibrary 的 lifecycle.yml 目前指向 ruomei9521/ruomeinode。若新账号用户名或仓库名改变，需更新上游仓库地址。
+          - MyNodeLibrary 的 lifecycle.yml 目前指向 zhangruomei9521/ruomeinode。若新账号用户名或仓库名改变，需更新上游仓库地址。
           - 在新账号启用 GitHub Actions，并检查 Settings → Actions → General 的工作流权限。运行 CI、安全检查、Update Nodes，再运行 MyNodeLibrary 的 Build subscriptions 和 Sync and maintain node library。
           - Karing 首选订阅为 MyNodeLibrary 的 output/all.yaml。
           - 自动归档、复测、保护和连续失败清理规则均在 MyNodeLibrary 源码、配置与工作流中；请先检查 database/archive、database/active 和 database/original。
@@ -137,8 +137,8 @@ jobs:
           Created UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)
           ruomeinode triggering main commit: ${RUOMEINODE_SHA}
           Repositories:
-            https://github.com/ruomei9521/ruomeinode
-            https://github.com/ruomei9521/MyNodeLibrary
+            https://github.com/zhangruomei9521/ruomeinode
+            https://github.com/zhangruomei9521/MyNodeLibrary
           Git bundles are authoritative for complete available Git history and refs.
           See RECOVERY_GUIDE.md.
           EOF
