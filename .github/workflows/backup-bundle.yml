@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout ruomeinode with full history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -43,7 +43,7 @@ jobs:
             git archive --format=tar.gz --output=../../ruomeinode-data-snapshot.tar.gz data
           fi
       - name: Checkout MyNodeLibrary with full history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: zhangruomei9521/MyNodeLibrary
           ref: main
@@ -149,7 +149,7 @@ jobs:
           sha256sum two-projects-full-git-backup.zip > two-projects-full-git-backup.zip.sha256
           ls -lh two-projects-full-git-backup.zip two-projects-full-git-backup.zip.sha256
       - name: Upload full backup
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: two-projects-full-git-backup
           path: |
