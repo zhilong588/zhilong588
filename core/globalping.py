@@ -101,7 +101,7 @@ class RateLimited(Exception):
 def _headers(token: str = "") -> dict[str, str]:
     headers = {
         "Content-Type": "application/json",
-        "User-Agent": "ruomeinode (+https://github.com/ruomei9521/ruomeinode)",
+        "User-Agent": "ruomeinode (+https://github.com/zhangruomei9521/ruomeinode)",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
